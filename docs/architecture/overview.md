@@ -1,6 +1,6 @@
 # LTM v1 — Canonical Architecture
 
-> Normative contract: [LTM-ARCH-1.2](architecture-lock-v1.md). This overview is
+> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md). This overview is
 > a concise explanatory view.
 
 ## Status
@@ -48,7 +48,7 @@ flowchart LR
     H --> I["G5 coverage and widening"]
     I --> J{"Registered execution lane"}
     J -->|"Exact proof/search"| X["G6 exact propagation"]
-    J -->|"Fixed acyclic equilibrium"| Y["L7 synchronous satisfaction"]
+    J -->|"Fixed acyclic equilibrium"| Y["L7/L9 synchronous satisfaction"]
     X --> K["G7 soft reconciliation + G8 reduction"]
     Y --> K
     K --> L["G9 independent verification"]
@@ -117,6 +117,10 @@ optimizes positive, negative and tension activations to an independently
 reproduced equilibrium. Exact keys validate constraints and paths but do not
 procedurally activate outcomes.
 
+L9 adds a separate request-scoped controlled-English policy compiler. Its
+canonical signed overlay configures only allowlisted satisfaction-law terms;
+it cannot mutate factual bodies, supply candidates or bypass verification.
+
 ## Components and evidence
 
 | Component | Current implementation/evidence | Product status |
@@ -136,7 +140,7 @@ procedurally activate outcomes.
 | Relation-free latent inference | I2.3 summary-dependent development prototype | promising controlled traversal; not frozen or certified |
 | Mathematical realities | I3.1 exact search plus L1 capacity audit | 64-hop grounded capacity observed; not general mathematics |
 | Fixed-law equilibrium | L7 `r3` | controlled 512-body acyclic pass through 20 applications; scaling/cycles open |
-| Policy-conditioned equilibrium | L8 reduced probe | provisional 16-observation causal mechanism evidence; full suite open |
+| Policy-conditioned equilibrium | L8 / L9 | L8 provisional; L9 controlled 80-observation signed-policy composition through depth 20 |
 
 ## Relation-free inference boundary
 

@@ -1,4 +1,4 @@
-# LTM-ARCH-1.2 — Normative Architecture Lock
+# LTM-ARCH-1.3 — Normative Architecture Lock
 
 **Evidence cutoff:** 2026-08-09
 **Status:** normative for the first controlled LTM build  
@@ -63,7 +63,7 @@ flowchart LR
     I --> J["G5 coverage certificate"]
     J --> K{"Registered execution law"}
     K -->|"Exact proof/search"| L["G6 hard execution"]
-    K -->|"Fixed acyclic equilibrium"| Q["L7 synchronous factor satisfaction"]
+    K -->|"Fixed acyclic equilibrium"| Q["L7/L9 synchronous factor satisfaction"]
     L --> M["G7 soft reconciliation + G8 reduction"]
     Q --> M
     M --> N["G9 independent verification"]
@@ -80,6 +80,7 @@ The primary post-transformer computational cycle is:
 ```text
 compiled persistent reality
 → immutable prompt anchor
+→ optional compiled reasoning-policy overlay
 → ephemeral latent activation state
 → topology-constrained energy/satisfaction optimization
 → verified equilibrium or exact conclusion
@@ -89,6 +90,31 @@ compiled persistent reality
 Exact execution remains a first-class lane for registered hard transitions.
 The architecture is internally hybrid between exact structure and continuous
 energy, not a hybrid of LTM reasoning plus transformer reasoning.
+
+### 2.1 Controlled reasoning-policy overlay
+
+A bounded controlled-English policy is a compiler product distinct from factual
+Mumbrane ingestion. It is canonicalized into signed, allowlisted numeric
+opcodes and bound to one request, reality, scope and profile revision:
+
+```text
+controlled reasoning instructions
+→ bounded policy compiler
+→ canonical allowlisted opcodes
+→ signed reality/scope binding
+→ immutable request policy overlay
+→ fixed-law equilibrium
+→ independent full-state and objective verification
+```
+
+The policy may weight source classes, require independent-source quorum,
+discount path depth, choose all-premise or quorum conjunction, set an
+alternative margin, narrow scope/time applicability, and require opposition or
+certificate disclosure. It MUST NOT add a factual body, identify a candidate,
+name a route or body, change literal polarity, cross a reality or scope
+boundary, execute arbitrary code, or weaken verification. Semantically
+equivalent instruction order yields the same policy hash. Unsupported or
+conflicting instructions clarify or quarantine atomically.
 
 ## 3. The five planes
 
@@ -301,7 +327,7 @@ This lane is controlled evidence, not the default product reasoner. It is
 authorized only for bounded acyclic fields whose equilibrium and mathematical
 paths can be reproduced by an independent solver.
 
-### 8.4.1 Provisional policy-conditioned equilibrium evidence
+### 8.4.1 Policy-conditioned equilibrium evidence
 
 L8 is **development-only** evidence, not a completed L-series pass. Its
 reduced 16-observation supplied-formal probe used zero trainable parameters
@@ -311,6 +337,22 @@ mechanism claim that a compiled, validated policy can alter a fixed-law
 equilibrium without changing the persistent field. It does not validate the
 complete planned L8 suite, general reasoning instructions, scaled fields,
 cycles, or general post-transformer capability.
+
+### 8.4.2 Controlled compositional policy equilibrium
+
+L9 is a **controlled reduced-probe pass**. It compiled one-to-four bounded
+controlled-English instructions into a signed request overlay without factual
+operations. Across 80 observations over four query-independent 64-factor
+acyclic realities, its independent evaluator reproduced the final signed atom
+state, factor activation state and registered objective at `1.00`. The same
+field and prompt selected opposite signed conclusions when the policy preferred
+audited rather than community sources; both outcomes retained opposition and
+tension. Positive and negative paths each propagated through 20 applications.
+
+This authorizes only the narrow L9 claim: bounded controlled-English policy
+composition can causally govern a supplied-formal signed equilibrium. It does
+not authorize arbitrary instructions, persistent default-policy lifecycle,
+cyclic equilibrium, scaled retrieval, or unrestricted mathematics.
 
 ### 8.5 Ordinary mathematical language
 
@@ -328,7 +370,8 @@ Every request follows these steps:
 3. Open a bounded G4 frontier from exact indexes and declared bridges.
 4. Use G5 to certify all answer-changing regions, widen, or abstain.
 5. Select the registered execution lane: execute G6 exact relations, or run
-   the L7 fixed-law equilibrium on a validated bounded acyclic factor graph.
+   fixed-law equilibrium on a validated bounded acyclic factor graph. The L9
+   variant first compiles an immutable request-scoped policy overlay.
 6. Reconcile G7 evidence, preferences, uncertainty and reference alternatives
    without changing an exact hard feasible set or a certified L7 fixed point.
 7. Reduce memory-bounded contributions through G8 independently of batch and
@@ -444,7 +487,7 @@ size.
 
 ## 13. Safety and verification invariants
 
-An implementation conforming to LTM-ARCH-1.2:
+An implementation conforming to LTM-ARCH-1.3:
 
 - MUST commit semantic transactions atomically;
 - MUST preserve relation direction, named roles, arity, scope and provenance;
@@ -476,6 +519,12 @@ An implementation conforming to LTM-ARCH-1.2:
   conclusions;
 - MUST independently reproduce an accepted L7 fixed point and its exact
   supporting paths.
+- MUST keep a reasoning-policy overlay separate from factual field bodies and
+  bind it to the selected reality, scope and profile revision;
+- MUST reject policy text that supplies answers, routes, body IDs, literal
+  polarity, arbitrary code, cross-reality access or weakened verification;
+- MUST independently reproduce an accepted L9 policy equilibrium's complete
+  signed state, factor activations and registered objective.
 
 ## 14. Complexity and economics
 
@@ -524,6 +573,7 @@ states and may abstain at their budget.
 | Development-only | L2 conservative arithmetic baseline; I2.3, I3 and I3.1 development-only evidence |
 | Controlled mathematical-reality evidence | L3 exact controlled compilation through a 50,000-body field to verified 45-hop proofs; not learned branching discovery |
 | Controlled fixed-law equilibrium | L7 acyclic 512-body field through 20 applications; zero learned parameters and independently reproduced fixed points |
+| Controlled policy equilibrium | L9 four 64-factor acyclic fields, 80 observations, signed depth-20 paths and independently reproduced policy-conditioned states/objectives |
 
 ## 17. Unresolved boundaries
 
@@ -561,3 +611,7 @@ the architecture appear stronger.
   continuous and verification mechanisms, records L8 only as provisional
   reduced-probe evidence, and does not claim general post-transformer
   capability.
+- `LTM-ARCH-1.3` (2026-08-09): adds L9's bounded controlled-English,
+  request-scoped reasoning-policy overlay as controlled evidence. It preserves
+  L8 as provisional and does not claim arbitrary instructions, persistent
+  policy lifecycle, cycles, scaled retrieval or general reasoning.

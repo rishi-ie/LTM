@@ -1,0 +1,12 @@
+{
+  "revision": "parasite-l9-v1",
+  "maximum_sweeps": 64,
+  "residual_tolerance": 1e-8,
+  "objective_tolerance": 1e-10,
+  "candidate_threshold": 0.5,
+  "alternative_margin": 0.1,
+  "realities": 4,
+  "factors_per_reality": 64,
+  "trainable_parameters": 0,
+  "network": false
+}

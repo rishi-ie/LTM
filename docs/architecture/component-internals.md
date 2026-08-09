@@ -1,7 +1,7 @@
 # LTM Component Internals
 
 **Companion to:** [LTM Mother Architecture](mother-architecture.md)  
-**Normative authority:** [LTM-ARCH-1.2](architecture-lock-v1.md)
+**Normative authority:** [LTM-ARCH-1.3](architecture-lock-v1.md)
 **Evidence cutoff:** 2026-08-09
 
 This document explains the four principal runtime components: the compiler,
@@ -9,7 +9,7 @@ latent dynamic field, latent optimization, and decoder. It uses the maturity
 labels **Validated**, **Provisional**, and **Planned** exactly as defined in the
 Mother Architecture.
 
-LTM-ARCH-1.2 defines these four components as a post-transformer core. A
+LTM-ARCH-1.3 defines these four components as a post-transformer core. A
 transformer may temporarily sit at either language boundary, but no transformer
 state is the persistent reality, the reasoning authority, or the verifier.
 
@@ -79,6 +79,29 @@ quarantine:
     source hash and failure evidence
     no active semantic mutation
 ```
+
+### 1.3.1 Controlled reasoning-policy compiler
+
+**Validated at L9's reduced boundary.** This is a separate compiler lane, not
+factual Mumbrane compilation:
+
+```text
+controlled instruction text
+→ exact grammar
+→ opcode/value validation
+→ conflict and injection rejection
+→ canonical ordering
+→ policy hash
+→ signed request overlay
+```
+
+One to four instructions may set allowlisted source weighting, independent
+source quorum, path discount, conjunction/quorum, alternative margin,
+scope/time filtering, opposition disclosure or certificate inclusion. The
+compiler returns `accept`, `clarification_required` or `quarantine` atomically.
+It rejects answer IDs, routes, body IDs, polarity directives, arbitrary code,
+unknown wording and cross-reality/scope overrides. Equivalent sentence order
+has the same policy hash; a policy has no factual operations.
 
 ### 1.4 Archive ingestion
 
@@ -735,6 +758,23 @@ It also requires authority-swap reversal, decisive-body sensitivity,
 duplicate-source invariance, missing-conjunction response, expiry/rescope
 response, reality isolation, and irrelevant-body invariance.
 
+### 3.15.1 L9 policy-conditioned fixed law
+
+**Validated only for four 64-factor supplied-formal acyclic fields.** L9 adds
+an immutable request-scoped policy overlay to the L7 equation; the field and
+prompt stay fixed. It applies a source-class multiplier and path decay to
+
+\[
+W_b=authority_b\cdot confidence_b\cdot base_b\cdot
+policyMultiplier_b\cdot pathDecay^{depth_b}.
+\]
+
+Signed input literals are symmetric: negative activation can satisfy a later
+negative premise. The evaluator imports neither the runtime compiler nor
+optimizer and reproduces policy interpretation, full atom/factor state and
+objective. L9 verified policy-induced opposite winners, depth-20 positive and
+negative propagation, storage-order invariance and zero factual operations.
+
 ### 3.16 Failure modes
 
 | Failure | Disposition |
@@ -782,6 +822,18 @@ tension = 0
 independent fixed-point agreement = pass
 ```
 
+### 3.20 Policy-twin trace
+
+```text
+same field + same prompt
+prefer audited sources   → positive candidate, negative opposition retained
+prefer community sources → negative candidate, positive opposition retained
+wide alternative margin  → alternatives with explicit tension
+```
+
+The policy changes factor interpretation only. It cannot insert, remove or
+rename a factual field body.
+
 ---
 
 ## 4. The Decoder
@@ -800,6 +852,7 @@ authorized claim IDs and exact values
 proof or equilibrium certificate
 supporting and opposing sources
 confidence, margin, residual, and tension
+compiled policy hash and authorized policy summary
 required uncertainty/qualification
 permitted archive labels
 forbidden claims
@@ -835,8 +888,14 @@ Support: <activation or proof summary>
 Opposition: <authorized losing mode>
 Uncertainty: <required wording>
 Sources: <permitted provenance labels>
+Policy: <authorized policy summary>
 Verification: <verified / incomplete>
 ```
+
+For L9-style equilibrium, the decoder must disclose the selected conclusion,
+opposing conclusion, signed activation, tension, active policy summary,
+supporting/opposing sources and verification status. It must not reinterpret or
+silently omit an authorization-relevant policy clause.
 
 This is the safest baseline and should remain available when a language model
 is unavailable or fails validation.
@@ -2146,10 +2205,10 @@ the causal function of exact factor data and source law.
 
 | Component | Validated | Provisional | Planned |
 |---|---|---|---|
-| Compiler | G2.14 supplied-span conversation gate | G2.5 typed reasoning proposals | raw segmentation, ordinary math, canonical G2.14 writer |
+| Compiler | G2.14 supplied-span conversation gate; L9 bounded policy grammar | G2.5 typed reasoning proposals | raw segmentation, ordinary math, canonical G2.14 writer, persistent policy lifecycle |
 | Field | Mumbrane/FieldIR audits, G3–G5, G11–G13 controlled boundaries | isolated Mumbrane promotion work | large materialized equilibrium retrieval and production tenancy |
-| Optimization | G7 registered soft law; L7 bounded acyclic fixed law | none promoted from learned L5/L6 | cycles, >20 equilibrium, minimap equilibrium scale |
-| Decoder | G10.1 strict realization | controlled templates and research renderers | fluent audited general renderer |
+| Optimization | G7 registered soft law; L7 fixed law; L9 signed policy overlay | none promoted from learned L5/L6 | cycles, >20 equilibrium, minimap equilibrium scale |
+| Decoder | G10.1 strict realization; L9 policy/tension disclosure | controlled templates and research renderers | fluent audited general renderer |
 
 The implementation strategy is to close each planned cell without expanding a
 validated cell's claim. A canonical writer does not automatically validate raw
@@ -2171,7 +2230,8 @@ field.*           partition, row, index, cache, and summary bounds
 retrieval.*       frontier, reopening, and coverage policy
 exact.*           operator, proof-state, proposal, beam, and step limits
 soft.*            G7 registered objective and convergence
-equilibrium.*     L7 source law, objective, sweeps, margins, and tolerances
+equilibrium.*     L7/L9 source law, objective, sweeps, margins, and tolerances
+policy.*          allowlisted instruction grammar, canonical hash and request binding
 verification.*    replay, regret, provenance, and capability policy
 decoder.*         realization grammar, model artifact, claim audit, and limits
 lifecycle.*       overlay, expiry, deletion, retention, and replay
@@ -2294,6 +2354,22 @@ A component is ready for controlled integration when its contracts, failure
 codes, deterministic replay, resource counters, and independent tests pass. It
 is ready for a capability claim only after the corresponding frozen experiment
 passes. It is ready for production only after G15-style operational evidence.
+
+## 16.11 Post-L9 evidence boundary
+
+The post-L9 prototype and benchmark work did not change the four-component
+contract. It sharpened its failure rules. PARASITE-P1 is a bounded integration
+pass. L10's non-monotonic objective and L10.1's 19 incorrect authorized answers
+show that a compiler accepting a grammar, a field containing relevant
+primitives, and a low-energy candidate are each insufficient on their own.
+
+For the **compiler**, L10.1's low deduction result shows syntax acceptance is
+not semantic coverage. For the **field**, B1–B3 show that declarative prior
+names without complete executable/replayable semantics do not create visual
+reasoning. For the **optimizer**, L10 shows objective telemetry must be a real
+registered law. For the **decoder/verifier**, L10.1 requires abstention unless
+an independent process reproduces the complete state and objective. These are
+development lessons, not validated general-benchmark capabilities.
 
 ## 17. Component-interface glossary
 

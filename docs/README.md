@@ -7,7 +7,7 @@ authority.
 ## Architecture
 
 - [Architecture index](architecture/README.md)
-- [Normative LTM-ARCH-1.2 lock](architecture/architecture-lock-v1.md)
+- [Normative LTM-ARCH-1.3 lock](architecture/architecture-lock-v1.md)
 - [Mother Architecture thesis](architecture/mother-architecture.md)
 - [Compiler, field, optimization, and decoder internals](architecture/component-internals.md)
 - [Canonical LTM architecture](architecture/overview.md)
@@ -39,7 +39,7 @@ authority.
 
 ## Limit studies
 
-- [Complete 51-experiment series summary](experiments/series-summary.md)
+- [Complete 75-experiment series summary](experiments/series-summary.md)
 - L1 frozen multihop capacity: [specification](experiments/limits/l01/specification.md) · [report](experiments/limits/l01/report.md) — observed grounded formal and opaque traversal capacity through 64 hops; not arbitrary mathematics
 - L2 controlled mathematical-language compilation: [specification](experiments/limits/l02/specification.md) · [report](experiments/limits/l02/report.md) — development-only
 - L3 controlled mathematical ingestion and replay: [specification](experiments/limits/l03/specification.md) · [report](experiments/limits/l03/report.md) — controlled indexed 45-step evidence
@@ -47,7 +47,11 @@ authority.
 - L5 compiled multi-hypothesis equilibrium: [specification](experiments/limits/l05/specification.md) · [report](experiments/limits/l05/report.md) — pending authoritative execution; unclassified
 - L6 causal learned-equilibrium attempt: [specification](experiments/limits/l06/specification.md) · [report](experiments/limits/l06/report.md) — development-only historical attempt
 - L7 fixed-law mathematical equilibrium: [specification](experiments/limits/l07/specification.md) · [report](experiments/limits/l07/report.md) — `L7-A` controlled acyclic depth-20 pass
-- L8 compiled reasoning-policy equilibrium: [specification](experiments/limits/l08/specification.md) · [report](experiments/limits/l08/report.md) — reduced isolated probe `L8-A`; full suite remains open
+- L8 compiled reasoning-policy equilibrium: [specification](experiments/limits/l08/specification.md) · [report](experiments/limits/l08/report.md) — development-only reduced isolated probe; full suite remains open
+- L9 compositional reasoning-policy equilibrium: [specification](experiments/limits/l09/specification.md) · [report](experiments/limits/l09/report.md) — `L9-A` reduced controlled-English signed-policy probe
+- L10 compiled benchmark knowledge: [specification](experiments/limits/l10/specification.md) · [report](experiments/limits/l10/report.md) — FAILED objective-law gate
+- L10.1 global-energy benchmark probe: [specification](experiments/limits/l10-1/specification.md) · [report](experiments/limits/l10-1/report.md) — DEVELOPMENT ONLY; not benchmark mastery
+- [Post-L9 prototype, benchmark, and scaling reconciliation](experiments/series-summary.md#post-l9-evidence-reconciliation)
 - [Machine-readable experiment registry](experiments/registry.json)
 - [Human series index](experiments/README.md)
 

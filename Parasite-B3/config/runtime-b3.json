@@ -1,0 +1,11 @@
+{
+  "revision": "parasite-b3/0.1",
+  "trainable_parameters": 0,
+  "maximum_prior_bodies": 1024,
+  "maximum_generic_primitives": 160,
+  "maximum_macros": 512,
+  "maximum_operations": 10,
+  "maximum_candidates": 100000,
+  "maximum_handoff_rounds": 64,
+  "network": false
+}

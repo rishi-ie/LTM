@@ -1,6 +1,6 @@
 # LTM v1 Build Plan
 
-Normative architecture: [LTM-ARCH-1.2](../architecture/architecture-lock-v1.md).
+Normative architecture: [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md).
 
 ## Current starting point
 
@@ -25,6 +25,8 @@ component evidence. Do not modify historical experiment packages.
 9. Run G15 serving, isolation, crash recovery and operational fault testing.
 10. Run L2 as a separate ordinary-math compiler gate; do not fold compiler
     errors into proof-search measurements.
+11. Add persistent default-policy lifecycle only after request-scoped policy
+    correction, supersession, scope binding and replay are separately tested.
 
 ## First vertical slice
 

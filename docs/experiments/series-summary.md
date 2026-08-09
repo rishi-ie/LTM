@@ -2,10 +2,10 @@
 
 > **Evidence cutoff:** 2026-08-09
 > **Registry:** [`registry.json`](registry.json)  
-> **Normative architecture:** [LTM-ARCH-1.2](../architecture/architecture-lock-v1.md)
+> **Normative architecture:** [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md)
 > **Explanatory architecture:** [Mother Architecture](../architecture/mother-architecture.md)
 
-This document is the human-readable history of the 52 experiments registered at
+This document is the human-readable history of the 75 experiments registered at
 the evidence cutoff. The registry is the machine-readable status authority; the
 linked reports are the sole authority for measured results. A specification says
 what an experiment intended to test. It is never evidence that the test passed.
@@ -47,14 +47,29 @@ flowchart LR
     L5 --> L6["L6: development-only equilibrium"]
     L6 --> L7["L7: fixed-law equilibrium pass"]
     L7 --> L8["L8: provisional policy equilibrium"]
-    GX --> A["Architecture audit and LTM-ARCH-1.2"]
-    L8 --> A
+    GX --> A["Architecture audit and LTM-ARCH-1.3"]
+    L8 --> L9["L9: compositional policy equilibrium"]
+    L9 --> L10["L10: objective-law failure"]
+    L10 --> L101["L10.1: development benchmark probe"]
+    P1["P1: bounded Parasite acceptance"]
+    B1["B1: ARC preflight failure"] --> B2["B2: handoff preflight failure"] --> B3["B3: prior completeness failure"]
+    S["S1–S16: scaling implementations, not measurements"]
+    L9 --> A
 ```
 
 The dependency graph is not a ladder of monotonically improving scores. Several
 branches test different mechanisms. In particular, L1's verified 64-step search,
 L3's controlled 45-step compiled path, and L7's 20-body fixed equilibrium are
 different capabilities and must not be merged into one “hop count.”
+
+## Post-L9 evidence reconciliation
+
+The entries below were added after the ARCH-1.3 lock. They update the evidence
+record without changing the normative architecture. P1 is a bounded controlled
+runtime acceptance pass. B1–B3 are negative ARC-style development results.
+L10 is a negative objective-law result; L10.1 is development-only because its
+planned independent complete-state verification was not implemented. S1–S16
+have configurations but no authoritative scaling measurements.
 
 ## 3. MICRO series — early latent-mechanism studies
 
@@ -164,24 +179,43 @@ product execution package whose evidence comes from the integration experiment.
 | **L6** — Causal mathematical reality equilibrium | DEVELOPMENT_ONLY | Bounded smoke implementation only; authoritative training, locked field, independent oracle, and causal run remain pending. | Learned-geometry equilibrium was not established. | [Spec](limits/l06/specification.md) · [Report](limits/l06/report.md) |
 | **L7** — Fixed-law mathematical reality equilibrium | CONTROLLED_PASS / `L7-A` | On the supplied-formal acyclic 512-body probe, all 240 cases were exact, depth-20 cases passed, contradictions and alternatives agreed with the independent oracle, and execution completed in 27.34 seconds. | Validates a zero-parameter fixed-law equilibrium through 20 bodies within this field. It does not validate cycles, minimap scale, raw language, literal counterfactual arithmetic chains, or unrestricted mathematics. | [Spec](limits/l07/specification.md) · [Report](limits/l07/report.md) |
 | **L8** — Compiled reasoning-policy equilibrium | DEVELOPMENT_ONLY / reduced probe | Sixteen opaque supplied-formal observations with zero trainable parameters reached 1.00 independent equilibrium agreement, 1.00 policy-twin divergence and zero incorrect accepted conclusions. | Provisional support that compiled policy can change a fixed-law equilibrium without mutating the field. It is not the complete L8 suite or general post-transformer evidence. | [Spec](limits/l08/specification.md) · [Report](limits/l08/report.md) |
+| **L9** — Compositional reasoning-policy equilibrium | CONTROLLED_PASS / `L9-A` reduced probe | Eighty observations over four query-independent 64-factor fields reached 1.00 compiler exactness, independent full-state/objective agreement, policy-winner reversal and signed depth-20 propagation. | Validates bounded controlled-English request-policy overlays, not arbitrary language, persistent policy lifecycle, cycles or scaling. | [Spec](limits/l09/specification.md) · [Report](limits/l09/report.md) |
+| **L10** — Compiled benchmark-knowledge mastery | FAILED / `L10-D` | Generated endpoint accuracy was 1.00, but the registered objective increased. | Correct labels cannot validate an energy mechanism when its own objective law fails. | [Spec](limits/l10/specification.md) · [Report](limits/l10/report.md) |
+| **L10.1** — Global-energy benchmark-knowledge probe | DEVELOPMENT_ONLY | Generated accuracy was 1.00 only with both field knowledge and policy; local official results were Boolean 1.00, tracking 1.00, deduction 0.1467, with 19 incorrect authorized outputs. | Independent full-state/objective replay and process separation were absent, so this is not an authoritative benchmark result. | [Spec](limits/l10-1/specification.md) · [Report](limits/l10-1/report.md) |
 
 The L-series chain is therefore:
 
 ```text
-L1 → L2 → L3 → L4 → L5 → L6 → L7 → L8
+L1 → L2 → L3 → L4 → L5 → L6 → L7 → L8 → L9 → L10 → L10.1
 ```
 
 It records a scientific course correction: from measuring exact search depth, to
 testing compilation, to exposing branching weakness, to distinguishing learned
 geometry from a deterministic field-satisfaction law.
 
-## 9. Architecture-audit series
+## 9. Prototype and benchmark series
+
+| ID | Status / classification | Result and limit | Sources |
+|---|---|---|---|
+| **PARASITE-P1** — Bounded prototype acceptance | CONTROLLED_PASS / `PARASITE-P1-A` | 72/72 supplied-formal acyclic cases were exact with zero incorrect accepted conclusions. | [Spec](prototype/p01/specification.md) · [Report](prototype/p01/report.md) |
+| **B1** — ARC prior field | FAILED / `B1-PREFLIGHT-FAIL` | 5% shadow pass@2; public evaluation was not authorized. | [Spec](benchmarks/b01/specification.md) · [Report](benchmarks/b01/report.md) |
+| **B2** — ARC reasoning handoffs | FAILED / `B2-PREFLIGHT-FAIL` | All four shadow tracks were 0%; public evaluation was not authorized. | [Spec](benchmarks/b02/specification.md) · [Report](benchmarks/b02/report.md) |
+| **B3** — Comprehensive visual knowledge | FAILED / `B3-B` | Executable prior coverage was incomplete and zero macros were accepted; generated/shadow/public evaluation did not run. | [Spec](benchmarks/b03/specification.md) · [Report](benchmarks/b03/report.md) |
+
+## 10. S series — local scaling-law implementations
+
+S1–S16 are DEVELOPMENT_ONLY. Their configurations exist, but the required
+dedicated corpora, independent evaluators, frozen repetitions, and S16 surface
+were not completed. Therefore no scaling coefficient, pricing law, or safe
+multidimensional envelope is evidence. [Status report](scaling/s-series.md).
+
+## 11. Architecture-audit series
 
 | ID | Status / classification | Result | Sources |
 |---|---|---|---|
 | **LTM-A2** — Full architecture evidence audit | CONTROLLED_PASS / bounded audit | Reconciled repository evidence and open boundaries. It is an audit, not a new capability experiment. | [Spec](../audits/2026-08-06-ltm-architecture-viability-audit-specification.md) · [Report](../audits/2026-08-06-ltm-architecture-viability-audit.md) |
 
-## 10. Cross-series decision trace
+## 12. Cross-series decision trace
 
 | Architectural concern | Evidence trace | Current decision |
 |---|---|---|
@@ -189,12 +223,12 @@ geometry from a deterministic field-satisfaction law.
 | Compiler | G2–G2.13 failures → G2.14 pass | Use narrow, calibrated, fail-closed compiler modules. Supplied-span conversation routing is validated; raw segmentation and unrestricted reasoning compilation are open. |
 | Retrieval | G3–G5, G13, I2 sequence | Use indexes, bounded frontiers, coverage certificates, and explicit cache validity. Do not call deterministic successor traversal “latent inference.” |
 | Exact reasoning | G6, I3/I3.1, L1, L3, L4 | Exact transitions and proof replay are authoritative. Grounded linear depth is strong; unseen branching selection remains weak. |
-| Equilibrium | MICRO failures, G7, L5/L6, L7, L8 | Keep G7 soft reconciliation separate. For bounded acyclic user realities, L7's fixed unlearned satisfaction law is validated; L8 provisionally supports policy-conditioned equilibrium. |
+| Equilibrium | MICRO failures, G7, L5/L6, L7, L8, L9 | Keep G7 soft reconciliation separate. For bounded acyclic user realities, L7's fixed unlearned satisfaction law is validated; L8 is provisional and L9 validates a reduced controlled-English policy overlay. |
 | Verification | G9, G10.1, formal/equilibrium evaluators | Independent replay or fixed-point verification authorizes claims; internal confidence never does. |
 | Decoder | G10 → G10.1 | Render only an authorized result bundle. A language model may phrase, but may not add facts. |
 | Persistence and scale | G11–G13 | Use session isolation, assistant non-evidence, atomic transactions, replay, deletion, and indexed storage. Production serving remains G15. |
 
-## 11. Failed approaches and what they ruled out
+## 13. Failed approaches and what they ruled out
 
 1. **Similarity is not topology.** G2.1–G2.2 rejected the assumption that frozen
    sentence embeddings alone reliably determine exact operator, role, direction,
@@ -212,8 +246,11 @@ geometry from a deterministic field-satisfaction law.
 6. **State movement is not causal evidence by itself.** L5 and L6 were not
    promoted; L7 instead tested whether an explicit, fixed satisfaction law makes
    the field data causally determine the equilibrium.
+7. **Generated success is not benchmark mastery.** L10.1 reached 1.00 on its
+   generated panel but authorized 19 incorrect local-official outputs; a low
+   energy state must still be independently reproduced before authorization.
 
-## 12. Current adopted architecture
+## 14. Current adopted architecture
 
 The evidence-backed architecture is post-transformer and internally hybrid
 between exact topology and continuous energy:
@@ -238,7 +275,7 @@ Validated components are never allowed to lend authority to an unvalidated
 neighbor. For example, G2.14 does not validate raw span extraction, L1 does not
 validate L7 at 64 bodies, and L7 does not validate a general-purpose decoder.
 
-## 13. Open experimental questions
+## 15. Open experimental questions
 
 - Can raw conversational and mathematical language be compiled with exact spans,
   context, provenance, and canonical Mumbrane output at acceptable coverage?
@@ -250,8 +287,11 @@ validate L7 at 64 bodies, and L7 does not validate a general-purpose decoder.
 - Can a production G15 service enforce tenant, reality, evaluator, and cache
   isolation under load?
 - What renderer provides fluent answers while maintaining exact claim audit?
+- Can an independently verified global factor representation cover logical
+  deduction without unsafe authorization?
+- Can S1–S16 be completed before any API cost or scaling claim is made?
 
-## 14. Compact registry appendix
+## 16. Compact registry appendix
 
 This appendix is intentionally one row per registered experiment. Detailed
 metrics remain in the linked reports.
@@ -309,4 +349,27 @@ metrics remain in the linked reports.
 | L6 | L | DEVELOPMENT_ONLY | no locked result |
 | L7 | L | CONTROLLED_PASS | L7-A |
 | L8 | L | DEVELOPMENT_ONLY | reduced probe; provisional mechanism evidence |
+| L9 | L | CONTROLLED_PASS | L9-A reduced controlled-English policy composition probe |
+| L10 | L | FAILED | L10-D objective nonincrease failure |
+| L10.1 | L | DEVELOPMENT_ONLY | incomplete verification harness; 19 incorrect authorized answers |
+| PARASITE-P1 | P | CONTROLLED_PASS | PARASITE-P1-A bounded prototype acceptance |
+| B1 | B | FAILED | B1-PREFLIGHT-FAIL |
+| B2 | B | FAILED | B2-PREFLIGHT-FAIL |
+| B3 | B | FAILED | B3-B visual representation/prior failure |
+| S1 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S2 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S3 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S4 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S5 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S6 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S7 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S8 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S9 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S10 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S11 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S12 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S13 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S14 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S15 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
+| S16 | S | DEVELOPMENT_ONLY | no authoritative scaling measurement |
 | LTM-A2 | AUDIT | CONTROLLED_PASS | bounded audit |

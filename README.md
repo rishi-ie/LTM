@@ -9,7 +9,7 @@ verification, and authorized surface realization.
 ## Start here
 
 1. [Documentation index](docs/README.md)
-2. [Normative LTM-ARCH-1.2 lock](docs/architecture/architecture-lock-v1.md)
+2. [Normative LTM-ARCH-1.3 lock](docs/architecture/architecture-lock-v1.md)
 3. [Mother Architecture thesis](docs/architecture/mother-architecture.md)
 4. [Component internals](docs/architecture/component-internals.md)
 5. [Experiment-series evidence compendium](docs/experiments/series-summary.md)
@@ -19,6 +19,8 @@ verification, and authorized surface realization.
 9. [Authoritative results ledger](docs/roadmap/results-ledger.md)
 10. [Parasite v0.1 persistent modular runtime](Parasite/README.md)
 11. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
+12. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
+13. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
 
 Current status: G1, G3–G9, G10.1, and G11–G13 pass on their registered
 controlled boundaries. G2 is engineering-complete through a modular boundary:
@@ -41,12 +43,26 @@ selection and stopped before lock: accepted proofs were exact, while answerable
 success was 33.3% and proposal recall@16 was 27.4%. Learned branching proof
 discovery remains open; see the [L4 report](docs/experiments/limits/l04/report.md).
 
-L7 `r3` adds the latest controlled architecture result: a zero-parameter fixed
+L7 `r3` adds the foundational fixed-law controlled architecture result: a zero-parameter fixed
 satisfaction law reached independently reproduced equilibria on 240 supplied-
 formal prompts over a 512-body acyclic field, including contradictions,
 conjunctions, scope and time, through 20 body applications. This does not yet
 cover cyclic fields, scaling, 64-hop equilibrium or natural-language input;
 see the [L7 report](docs/experiments/limits/l07/report.md).
+
+L9 adds a reduced controlled-English policy-equilibrium pass: a signed policy
+overlay changed outcomes on the same supplied-formal field and prompt while an
+independent evaluator reproduced full state and objective through signed
+depth-20 paths. It remains bounded evidence, not arbitrary language or scaled
+reasoning; see the [L9 report](docs/experiments/limits/l09/report.md).
+
+Post-L9 work does not advance the normative architecture. PARASITE-P1 is a
+bounded supplied-formal runtime pass. B1–B3 are ARC-style preflight/component
+failures. L10 failed its objective-law gate, and L10.1 is development-only:
+its generated knowledge-plus-policy panel was exact, but its local official
+run authorized 19 incorrect answers and did not implement independent complete
+state verification. S1–S16 have no measured scaling laws. See the
+[evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation).
 
 The [LTM-R2 representation audit](docs/experiments/representation/r02/report.md)
 authorizes Mumbrane IR v1 as the canonical future compiler target: one numeric
@@ -63,6 +79,10 @@ while Mumbrane IR is promoted from its isolated validated package.
 - `configs/` — one frozen configuration per experiment;
 - `Parasite/` — the persistent four-component prototype runtime and its tests;
 - `Parasite-L8/` — isolated compiled-policy equilibrium experiment (state ignored);
+- `Parasite-L9/` — isolated compositional signed-policy equilibrium experiment (state ignored);
+- `Parasite-L10/` and `Parasite-L10-1/` — negative/development benchmark probes (state ignored);
+- `Parasite-B1/`–`Parasite-B3/` — failed ARC-style development probes (state ignored);
+- `Parasite-Scale/` — unmeasured scaling-law implementations;
 - `workspaces/` — ignored local suites, manifests, checkpoints, and raw runs.
 
 See the [repository layout convention](docs/conventions/repository-layout.md)

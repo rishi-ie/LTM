@@ -1,0 +1,10 @@
+{
+  "revision": "parasite-l10-v1",
+  "trainable_parameters": 0,
+  "maximum_depth": 20,
+  "maximum_sweeps": 64,
+  "knowledge_body_cap": 128,
+  "network_calls": 0,
+  "official_task_files": 7,
+  "expected_official_examples": 1750
+}

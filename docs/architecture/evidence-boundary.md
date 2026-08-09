@@ -1,6 +1,6 @@
 # LTM v1 Evidence Boundary
 
-> Normative contract: [LTM-ARCH-1.2](architecture-lock-v1.md).
+> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md).
 
 The results ledger is the only status authority. Experiment reports remain the
 source of measured details. This document states what the architecture may
@@ -37,6 +37,11 @@ claim from those results.
   depth-20 success and independent fixed-point agreement, with zero incorrect
   accepted conclusions. This is bounded equilibrium evidence, not general
   mathematical reasoning.
+- L9 `r19` reduced controlled-English policy equilibrium over 80 observations,
+  four 64-factor supplied-formal acyclic fields and signed depth-20 paths:
+  compiler exactness, full-state agreement, objective agreement and
+  policy-winner reversal were `1.00`, with zero trainable parameters and zero
+  network calls. It validates only request-scoped allowlisted policy overlays.
 
 The architecture is therefore supported as a controlled post-transformer core:
 its persistent field, exact execution, fixed-law optimization and verification
@@ -78,6 +83,24 @@ do not require transformer state as reasoning authority.
   trainable parameters and zero incorrect accepted conclusions. It supports
   the policy-conditioned mechanism provisionally, not general post-transformer
   reasoning or the full L8 suite.
+- L9 does not establish arbitrary natural-language instructions, persistent
+  default-policy lifecycle, cyclic fields, scaled retrieval or unrestricted
+  mathematics. A policy changes registered factor interpretation, never field
+  facts or verification authority.
+- PARASITE-P1 is a controlled supplied-formal prototype pass, not a production
+  runtime authorization.
+- B1–B3 are negative ARC-style development results; none reached public
+  evaluation. They supply no visual-reasoning or benchmark-performance claim.
+- L10 failed its objective-law gate. L10.1 is development-only: its generated
+  panel reached 1.00 only with both knowledge and policy, but its local official
+  run was 0.6343 macro accuracy and authorized 19 incorrect answers. Its
+  evaluator did not independently reproduce the complete state/objective and
+  was not process-separated. Neither experiment establishes benchmark mastery,
+  arbitrary instructions, or general intelligence.
+- This is not benchmark mastery: it is bounded development evidence with an
+  explicit unsafe-authorization failure.
+- S1–S16 have no authoritative measurements. No scaling coefficient, API price,
+  safe envelope, or extrapolation law is currently supported by the S series.
 
 ## Safety policy
 

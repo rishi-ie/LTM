@@ -15,6 +15,13 @@ __pycache__/
 .ruff_cache/
 Parasite/var/
 Parasite-L8/var/
+Parasite-L9/var/
+Parasite-Scale/var/
+Parasite-B1/var/
+Parasite-B2/var/
+Parasite-B3/var/
+Parasite-L10/var/
+Parasite-L10-1/var/
 
 # Operating-system metadata.
 .DS_Store

@@ -1,6 +1,6 @@
 # LTM Mother Architecture
 
-**Canonical explanatory companion to:** [LTM-ARCH-1.2](architecture-lock-v1.md)
+**Canonical explanatory companion to:** [LTM-ARCH-1.3](architecture-lock-v1.md)
 **Evidence cutoff:** 2026-08-09
 **Normative authority:** the architecture lock, registered configurations, and
 measured experiment reports  
@@ -59,6 +59,9 @@ The present architecture has two reasoning lanes:
    a zero-parameter synchronous satisfaction law moves non-prompt activation
    from a neutral state to an independently reproduced fixed point.
 
+L9 adds controlled evidence that a bounded compiled reasoning policy can
+configure that second lane without becoming a fact, a route, or an answer.
+
 The compiler boundary is less mature. Supplied-span conversational routing is
 validated, while unrestricted semantic extraction and general reasoning
 compilation remain open. Consequently, the architecture is credible as a
@@ -82,6 +85,7 @@ The thesis decomposes into falsifiable claims:
 | A supplied-span conversational event can be routed with zero incorrect accepted mutations | **Validated** | [G2.14](../experiments/gaps/g02-14/report.md) |
 | A fixed unlearned law can resolve an acyclic mathematical reality through 20 bodies | **Validated** | [L7](../experiments/limits/l07/report.md) |
 | A compiled reasoning policy can alter a fixed-law equilibrium without changing the field | **Provisional** | [L8 reduced probe](../experiments/limits/l08/report.md), 16 observations only |
+| Controlled-English policies can compose and reverse signed winners through 20 applications | **Validated** | [L9 reduced probe](../experiments/limits/l09/report.md), 80 observations over four 64-factor fields |
 | Indexed exact search can replay grounded paths through 64 steps | **Validated** | [L1](../experiments/limits/l01/report.md), not equilibrium |
 | Raw language can be compiled reliably into universal semantics | **Planned** | no passing unrestricted compiler |
 | Fixed equilibrium scales to cyclic or 64-hop fields | **Planned** | not established by L7 or L1 |
@@ -94,6 +98,7 @@ LTM's primary computational cycle is not transformer-context processing:
 ```text
 compiled persistent reality
 → immutable prompt anchor
+→ compiled request-scoped reasoning policy when supplied
 → ephemeral latent activation state
 → topology-constrained energy/satisfaction optimization
 → verified equilibrium or exact conclusion
@@ -578,6 +583,30 @@ performance collapse.
 **Planned:** cyclic fixed points, 64-hop equilibrium, indexed large fields,
 literal counterfactual arithmetic tables, and raw-language input.
 
+### 15.7 L9 reasoning-policy overlay
+
+**Validated only at L9's controlled boundary.** A policy is compiled from one
+to four bounded English instructions into canonical allowlisted opcodes. It is
+hash-bound to the request, reality, scope and profile; it is not a Mumbrane
+body and cannot mutate the factual field. Supported opcodes govern source
+class weighting, independent-source quorum, path discount, all-premise or
+quorum conjunction, alternative margin, scope/time filtering, and required
+opposition/certificate disclosure. Answer IDs, route or body IDs, polarity
+commands, arbitrary code and cross-reality overrides are rejected.
+
+For factor (b), the controlled policy extends the source mass only through
+registered terms:
+
+\[
+W_b=authority_b\,confidence_b\,base_b\,policyMultiplier_b\,pathDecay^{depth_b}.
+\]
+
+Signed literals propagate symmetrically: a negative intermediate can satisfy a
+later negative premise. L9 independently reproduced the complete atom state,
+factor state and objective at `1.00` across its reduced 80-observation probe.
+It did not establish arbitrary language, persistent policy lifecycle, cyclic
+equilibrium, scaled retrieval or population-level generalization.
+
 ## 16. Contradiction, authority, and uncertainty
 
 Contradiction is paraconsistent: positive and negative channels coexist. No
@@ -807,6 +836,15 @@ alternatives. If no candidate crosses confidence, it returns unknown. If
 coverage or convergence is uncertified, it returns incomplete rather than a
 best guess.
 
+### 24.7 L9 policy twin
+
+The field and prompt are identical in each run. A policy preferring audited
+sources selects the positive conclusion; a policy preferring community sources
+selects the negative conclusion. A policy that widens the alternative margin
+returns both modes as alternatives. The losing mode remains visible as
+opposition and tension. The independent evaluator checks the compiled policy,
+every signed atom and factor activation, the objective and the certificate.
+
 ## 25. Correctness arguments
 
 ### 25.1 Semantic preservation
@@ -854,19 +892,21 @@ into a candidate plus certificate.
 | formal search | I3/L1/L3/L4 | grounded long paths; branching selection unresolved |
 | learned latent equilibrium | L5/L6 | pending/development only |
 | fixed equilibrium | L7 | validated bounded acyclic depth-20 mechanism |
+| policy-conditioned equilibrium | L8 / L9 | L8 provisional; L9 validates a reduced controlled-English signed-policy probe |
 | serving | G15 | planned |
 
 ## 27. Current limits and next tests
 
 Priority experiments are:
 
-1. freeze the L7 law and test cyclic fixed-point uniqueness;
-2. combine the same law with indexed large-field coverage;
-3. test 64-body equilibrium separately from L1 exact search;
-4. compile literal custom arithmetic tables and downstream operations;
-5. complete the canonical G2.14 Mumbrane writer;
-6. improve raw semantic compilation without weakening abstention;
-7. run G15 production isolation and failure recovery.
+1. test persistent default-policy lifecycle, correction and supersession;
+2. freeze the L7/L9 law and test cyclic fixed-point uniqueness;
+3. combine the same law with indexed large-field coverage;
+4. test 64-body equilibrium separately from L1 exact search;
+5. compile literal custom arithmetic tables and downstream operations;
+6. complete the canonical G2.14 Mumbrane writer;
+7. improve raw semantic compilation without weakening abstention;
+8. run G15 production isolation and failure recovery.
 
 ## 28. Related work
 
@@ -954,14 +994,14 @@ proves the LTM architecture.
 
 ## 31. Final architectural statement
 
-LTM-ARCH-1.2 is a post-transformer energy-based latent architecture with an
+LTM-ARCH-1.3 is a post-transformer energy-based latent architecture with an
 incomplete language boundary. Its strongest contribution is not a claim that
 one latent vector replaces reasoning. It is the separation of persistent
 semantic reality, exact topology, registered continuous influence, ephemeral
 request computation, independent verification, and constrained realization.
-L7 validates bounded fixed-law satisfaction; L8 provisionally shows that a
-compiled reasoning policy can change that equilibrium without mutating the
-field. The architecture becomes a general system only if future work preserves
+L7 validates bounded fixed-law satisfaction; L8 provisionally and L9 at a
+reduced controlled boundary show that a compiled reasoning policy can change
+that equilibrium without mutating the field. The architecture becomes a general system only if future work preserves
 these authority boundaries while solving compilation, retrieval, cycles,
 scaling, and production isolation.
 
@@ -2167,7 +2207,7 @@ point. The architecture therefore takes from energy-based work the idea of
 configuration-level satisfaction while rejecting the claim that low learned
 energy alone constitutes truth.
 
-In ARCH-1.2 this is the post-transformer core: registered topology supplies the
+In ARCH-1.3 this is the post-transformer core: registered topology supplies the
 variables and legal constraints, the profile supplies the law, request-time
 optimization supplies ephemeral activation, and verification authorizes the
 result. Transformer components may remain at input/output boundaries during
@@ -2544,6 +2584,24 @@ boundaries. The general API—with raw compilation, canonical writing, fluent
 audited decoding, materialized equilibrium scale, operational tenancy, and G15
 evidence—is **Planned**. No current report authorizes describing that product as
 complete.
+
+### 44.9 Post-L9 benchmark and scaling evidence
+
+**Validated:** PARASITE-P1 accepted 72 supplied-formal, acyclic prototype
+cases within its declared boundary. This is integration evidence for a bounded
+prototype, not a production or general-reasoning claim.
+
+**Development/failed:** L10's generated endpoint success did not survive its
+objective-law gate. L10.1 showed joint field-and-policy causality on generated
+Boolean, tracking, and deduction fixtures, but its local official run was only
+0.6343 macro accuracy: Boolean and tracking were 1.00 while deduction was
+0.1467, and 19 incorrect answers were authorized. Its evaluator did not
+independently reproduce complete state and objective and was not
+process-separated. B1–B3 never reached public ARC evaluation.
+
+**Not authorized:** benchmark mastery, general intelligence, arbitrary
+instructions, or benchmark scaling. S1–S16 currently define intended axes,
+not measured scaling laws.
 
 ## 45. Reference API and contract inventory
 

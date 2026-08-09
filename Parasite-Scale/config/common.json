@@ -1,0 +1,10 @@
+{
+  "revision": "parasite-scale/0.1",
+  "semantic_cases": 8,
+  "warmups": 2,
+  "timed_repetitions": 7,
+  "maximum_parallel_workers": 3,
+  "maximum_rss_gib": 6,
+  "maximum_seconds": 3600,
+  "network": false
+}

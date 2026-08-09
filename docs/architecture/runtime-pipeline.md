@@ -1,6 +1,6 @@
 # LTM v1 Runtime Pipeline
 
-> Normative contract: [LTM-ARCH-1.2](architecture-lock-v1.md).
+> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md).
 
 ## Compilation
 
@@ -33,6 +33,8 @@ are not the reasoning substrate or verification authority.
 1. Compile the selected signed topology profile into frozen numeric opcodes.
 2. Encode the prompt into goal, entities, predicates, scope, time, polarity,
    modality, conversation references and resource limits.
+   Optionally compile bounded controlled-English reasoning instructions into a
+   canonical, reality- and scope-bound request policy overlay.
 3. Resolve starting addresses from Mumbrane region and identity indexes.
 4. Derive the read-only FieldIR v2 execution view for the selected factors.
 5. Construct a bounded G4 frontier from exact ports and registered bridges.
@@ -40,7 +42,9 @@ are not the reasoning substrate or verification authority.
 7. Select the registered reasoning lane:
    - run G6 exact propagation/search for hard relations and branching proofs; or
    - for a validated bounded acyclic field, clamp the supplied-formal prompt
-     and run L7 synchronous fixed-law satisfaction from a neutral state.
+     and run L7 synchronous fixed-law satisfaction from a neutral state; L9's
+     controlled overlay may alter only registered source, path, conjunction,
+     margin and disclosure terms.
 8. Run profile-defined G7 soft reconciliation over the immutable verified
    state, then use G8 order-independent reduction. In the L7 lane, retain both
    polarity channels and residual contradiction tension.
@@ -72,6 +76,11 @@ Exact identity, reality, scope and time may mask invalid factors. They may not
 procedurally fire an outcome. This lane currently inherits L7's evidence
 boundary: supplied formal inputs, acyclic graphs, 512 bodies and paths through
 20 body applications.
+
+L9 separately validates a reduced request-policy boundary: 80 observations,
+four 64-factor fields, signed positive/negative depth-20 paths and independent
+full-state/objective replay. It does not establish persistent policy lifecycle
+or scaled equilibrium retrieval.
 
 ## Memory lifecycle
 

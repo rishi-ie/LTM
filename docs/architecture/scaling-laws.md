@@ -1,17 +1,30 @@
 # LTM Scaling Laws and Runtime Metrics
 
 > This is non-normative background. The bounded current contract is
-> [LTM-ARCH-1.2](architecture-lock-v1.md).
+> [LTM-ARCH-1.3](architecture-lock-v1.md).
 
 ## 1. Purpose and claim boundary
 
 LTM is positioned as a post-transformer energy-based latent architecture.
+
+L9 measures a complete compatible 64-factor partition per request; it is a
+policy-equilibrium mechanism result, not evidence that policy overlays have
+bounded retrieval cost in large fields. Scaling a policy-conditioned field
+requires the same frontier and coverage proof as any other execution profile.
 Scaling measurements therefore separate persistent field work, request-time
 optimization, exact execution and verification from optional transformer
 adapter cost at compilation or realization boundaries.
 
 This document defines how a Latent Topology Model (LTM) reports size, storage,
 compute, quality, and scaling behavior.
+
+## Current S-series evidence status
+
+S1–S16 have isolated configurations but no authoritative dedicated corpus,
+independent evaluator, frozen repetitions, or multidimensional surface run.
+Accordingly, this document contains measurement hypotheses and reporting
+contracts only. It contains no measured Parasite scaling coefficient, safe
+envelope, API cost, or pricing law. See the [S-series status](../experiments/scaling/s-series.md).
 
 It is primarily a measurement specification. The equations are hypotheses or
 reporting contracts until they are fitted to runs at multiple scales. The

@@ -1405,7 +1405,21 @@ reasoning policy can causally affect fixed-law equilibrium without mutating the
 field. It does not validate the complete L8 suite, raw language, cyclic or
 scaled fields, or general post-transformer reasoning.
 
-## LTM-ARCH-1.2 — Post-transformer architecture lock
+## L9 — Compositional reasoning-policy equilibrium
+
+L9 is a controlled pass on the reduced isolated `Parasite-L9` probe. Four
+query-independent 64-factor realities and 80 observations used controlled
+English policies, signed positive/negative literals, 20-application paths and
+an independent full-state evaluator. Compiler exactness, invalid-policy
+recall, equilibrium agreement, full-state agreement, positive and negative
+depth-20 propagation, policy winner reversal, decisive-body response,
+storage-order invariance and objective non-increase were all `1.00`; zero
+parameters and zero network calls were used. This supports bounded
+compositional policy influence, not arbitrary language, cyclic equilibrium,
+scaled retrieval or unrestricted mathematics. The permanent report is
+[L9](../experiments/limits/l09/report.md).
+
+## LTM-ARCH-1.3 — Compositional reasoning-policy architecture lock
 
 The normative [architecture lock](../architecture/architecture-lock-v1.md) now
 uses the `2026-08-09` evidence cutoff. It positions LTM as an independent
@@ -1413,7 +1427,11 @@ post-transformer energy-based latent architecture: persistent field and
 registered satisfaction/exact laws are the primary computation; transformer
 components are optional, replaceable compiler or renderer adapters and cannot
 be factual, reasoning, or verification authority. L7 remains the validated
-bounded equilibrium result; L8 remains provisional mechanism evidence.
+bounded equilibrium result; L8 remains provisional mechanism evidence; and L9
+adds controlled evidence that a bounded controlled-English policy overlay can
+causally govern signed depth-20 equilibrium without mutating field facts. This
+does not authorize arbitrary language, persistent policy lifecycle, cycles,
+scaling or general reasoning.
 
 ## LTM-ARCH-1.1 — Architecture lock
 
@@ -1424,3 +1442,26 @@ lane for bounded supplied-formal acyclic fields: immutable prompt clamps,
 neutral non-prompt state, synchronous source-normalized factor satisfaction,
 explicit polarity/tension, candidate discovery, and independent fixed-point
 plus path verification. Cyclic, scaled and 64-hop equilibrium remain open.
+
+## Post-L9 reconciliation — no architecture revision
+
+`PARASITE-P1` is a controlled bounded prototype acceptance pass: 72/72
+supplied-formal acyclic cases were exact with zero incorrect accepted outputs.
+It does not promote Parasite into the normative product runtime.
+
+`B1`, `B2`, and `B3` are failed ARC-style development studies. B1 reached 5%
+shadow pass@2 and B2's four tracks were all 0%; neither public evaluation was
+opened. B3 stopped at an executable-prior completeness failure with zero
+accepted macros. These are negative evidence, not visual benchmark scores.
+
+`L10` failed as `L10-D`: generated endpoint accuracy was 1.00 but the
+registered objective increased. `L10.1` remains DEVELOPMENT_ONLY. Its local
+generated panel was 1.00 only with knowledge and policy; its local official
+macro accuracy was 0.6343 (Boolean 1.00, tracking 1.00, deduction 0.1467) and
+it authorized 19 incorrect answers. Complete independent state/objective
+replay and process separation were not implemented.
+
+`S1`, `S2`, `S3`, `S4`, `S5`, `S6`, `S7`, `S8`, `S9`, `S10`, `S11`, `S12`,
+`S13`, `S14`, `S15`, and `S16` are development-only scaling implementations.
+There are no authoritative coefficients, pricing laws, or safe scaling
+envelopes. The normative architecture therefore remains `LTM-ARCH-1.3`.

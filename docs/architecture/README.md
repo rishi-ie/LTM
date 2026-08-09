@@ -1,6 +1,6 @@
 # Architecture documents
 
-- [Normative LTM-ARCH-1.2 lock](architecture-lock-v1.md)
+- [Normative LTM-ARCH-1.3 lock](architecture-lock-v1.md)
 - [Mother Architecture thesis](mother-architecture.md) — canonical comprehensive explanatory companion
 - [Component internals](component-internals.md) — compiler, field, optimization, and decoder
 - [Canonical LTM v1 architecture](overview.md)
@@ -13,3 +13,10 @@
 The architecture lock is normative. The Mother Architecture and component
 internals are its protected explanatory companions. The other documents are explanatory views
 and background; experiment reports remain authoritative for measurements.
+
+## Post-L9 evidence status
+
+`LTM-ARCH-1.3` remains normative. PARASITE-P1 is a bounded prototype pass;
+B1–B3 and L10 are negative results; L10.1 is development-only and authorized
+19 incorrect local-official answers; S1–S16 have no authoritative scaling
+measurements. See the [series reconciliation](../experiments/series-summary.md#post-l9-evidence-reconciliation).

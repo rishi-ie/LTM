@@ -1,0 +1,11 @@
+{
+  "revision": "parasite-b1/0.1",
+  "trainable_parameters": 0,
+  "maximum_grid_side": 30,
+  "maximum_program_length": 6,
+  "maximum_candidates": 5000,
+  "maximum_modes": 64,
+  "maximum_seconds_per_task": 60,
+  "attempts_per_test_input": 2,
+  "network": false
+}

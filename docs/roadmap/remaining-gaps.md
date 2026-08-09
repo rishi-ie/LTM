@@ -4,7 +4,7 @@ The architecture foundation is now defined. The remaining work is product
 integration and reliability, not another unbounded sequence of G2 kernel
 experiments.
 
-The normative boundary is [LTM-ARCH-1.2](../architecture/architecture-lock-v1.md).
+The normative boundary is [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md).
 
 ## Current truth
 
@@ -18,9 +18,15 @@ The normative boundary is [LTM-ARCH-1.2](../architecture/architecture-lock-v1.md
 - G15 has not run.
 - L7 passes the bounded zero-parameter acyclic equilibrium boundary through 20
   body applications; cyclic, scaled and 64-hop equilibrium remain open.
-- L8 provides development-only reduced-probe evidence that compiled reasoning
-  policy can change an equilibrium without mutating the field; the full suite
-  and informal-policy compilation remain open.
+- L8 provides development-only reduced-probe evidence. L9 validates a bounded
+  controlled-English request policy overlay over signed depth-20 equilibrium;
+  arbitrary language, persistent policy lifecycle and scaled retrieval remain
+  open.
+- PARASITE-P1 is bounded prototype integration evidence only. B1–B3 failed
+  before public ARC evaluation; L10 failed its objective law; and L10.1's 19
+  incorrect authorized answers block any benchmark or general-reasoning claim.
+- S1–S16 have no final scaling measurements; API pricing and capacity claims
+  remain unsupported.
 
 ## Build gaps
 

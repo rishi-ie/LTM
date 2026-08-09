@@ -1,6 +1,6 @@
 # LTM v1 Mumbrane Semantic Topology
 
-> Normative contract: [LTM-ARCH-1.2](architecture-lock-v1.md).
+> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md).
 
 This is the normative representation architecture for the first LTM build.
 LTM-R2 authorizes **Mumbrane IR v1** as the canonical future compiler target.
@@ -89,6 +89,11 @@ profiles cannot execute arbitrary Python. The initial locked profiles are:
 
 A profile changes how captured semantics are used, not what the source said.
 Inactive operators have no influence.
+
+L9's reasoning-policy overlay is request-scoped compiled profile data, not a
+new semantic unit or field mutation. It is hash-bound to the reality and scope,
+may select only allowlisted fixed-law terms, and cannot introduce an outcome,
+route, polarity or cross-reality reference.
 
 ## Configuration changes
 
