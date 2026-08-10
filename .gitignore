@@ -20,8 +20,16 @@ Parasite-Scale/var/
 Parasite-B1/var/
 Parasite-B2/var/
 Parasite-B3/var/
+Parasite-B4/var/
 Parasite-L10/var/
 Parasite-L10-1/var/
+Parasite-G2-15/var/
+Parasite-G2-16/var/
+Parasite-G2-17/var/
+Parasite-G2-18/var/
+Parasite-G2-19/var/
+Parasite-G2-20/var/
+Parasite-G2-22/var/
 
 # Operating-system metadata.
 .DS_Store

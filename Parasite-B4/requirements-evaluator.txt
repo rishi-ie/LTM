@@ -1,0 +1,3 @@
+# Evaluator-only dependency.  It is intentionally not part of the canonical
+# repository environment or Parasite runtime.
+z3-solver==4.16.0.0

@@ -6,6 +6,11 @@ latent architecture with a persistent universal Mumbrane topology,
 profile-configured satisfaction laws, exact typed reasoning, independent
 verification, and authorized surface realization.
 
+The primary LTM size metric is **Mumbrane count**: the number of canonical
+content and operator `MumbraneUnit` records compiled into the complete active
+persistent generation. Structural and request-time work are reported
+separately.
+
 ## Start here
 
 1. [Documentation index](docs/README.md)
@@ -20,12 +25,21 @@ verification, and authorized surface realization.
 10. [Parasite v0.1 persistent modular runtime](Parasite/README.md)
 11. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
 12. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
-13. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
+13. [Parasite-A3 semantic policy-compatibility experiment](docs/experiments/prototype/a3p/report.md)
+14. [Candidate Parasite v0.2 runtime](Parasite-v0.2/README.md)
+15. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
 
 Current status: G1, G3–G9, G10.1, and G11–G13 pass on their registered
 controlled boundaries. G2 is engineering-complete through a modular boundary:
 G2.14 passes supplied-span conversational routing, while safety-gated G2.5
-remains the provisional reasoning compiler. G14 is a controlled composition
+remains the provisional reasoning compiler. G2.15–G2.17 safely failed their
+independent raw-text coverage boundaries. G2.18 retains development-only
+source-faithful paragraph storage evidence; G2.19 failed its attention-
+causality boundary, G2.20 is a bounded proposition-index prototype, and G2.21
+is development-only exact mathematical source-compilation evidence. None
+authorizes a compiler upgrade. G2.22 is tracked unregistered work only; its
+independent panel has not executed.
+G14 is a controlled composition
 pass with a raw-language product verdict of `NOT_READY`. G15 has not run. These
 results do not establish unrestricted language reasoning, raw semantic
 segmentation, fluent general decoding, or production readiness.
@@ -56,9 +70,17 @@ independent evaluator reproduced full state and objective through signed
 depth-20 paths. It remains bounded evidence, not arbitrary language or scaled
 reasoning; see the [L9 report](docs/experiments/limits/l09/report.md).
 
+A3P preserves that frozen L9 policy behavior when the tested exact policy text
+is stored and retrieved through a MiniLM semantic index, then interpreted by
+the unchanged exact policy adapter. Retrieval recall@10, adapter agreement and
+full optimized-state agreement were each `1.00` on the 80-case panel. This is
+controlled compatibility evidence, not arbitrary instruction understanding or
+embedding authority; see the [A3P report](docs/experiments/prototype/a3p/report.md).
+
 Post-L9 work does not advance the normative architecture. PARASITE-P1 is a
 bounded supplied-formal runtime pass. B1–B3 are ARC-style preflight/component
-failures. L10 failed its objective-law gate, and L10.1 is development-only:
+failures. B4-R2 stopped at a label-blind FOLIO formal-fragment eligibility gate
+(7/226 protected conclusions); it has no official score. L10 failed its objective-law gate, and L10.1 is development-only:
 its generated knowledge-plus-policy panel was exact, but its local official
 run authorized 19 incorrect answers and did not implement independent complete
 state verification. S1–S16 have no measured scaling laws. See the
@@ -80,8 +102,10 @@ while Mumbrane IR is promoted from its isolated validated package.
 - `Parasite/` — the persistent four-component prototype runtime and its tests;
 - `Parasite-L8/` — isolated compiled-policy equilibrium experiment (state ignored);
 - `Parasite-L9/` — isolated compositional signed-policy equilibrium experiment (state ignored);
+- `Parasite-A3/` — isolated semantic-index and A3P policy-compatibility audit (state ignored);
 - `Parasite-L10/` and `Parasite-L10-1/` — negative/development benchmark probes (state ignored);
-- `Parasite-B1/`–`Parasite-B3/` — failed ARC-style development probes (state ignored);
+- `Parasite-G2-15/`–`Parasite-G2-20/` — isolated raw-text compiler experiments and negative/development evidence;
+- `Parasite-B1/`–`Parasite-B4/` — failed benchmark development probes (state ignored);
 - `Parasite-Scale/` — unmeasured scaling-law implementations;
 - `workspaces/` — ignored local suites, manifests, checkpoints, and raw runs.
 

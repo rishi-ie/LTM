@@ -1,0 +1,18 @@
+{
+  "experiment": "G2.20",
+  "revision": "g2.20-r1",
+  "compiler_boundary": "source_faithful_proposition_index",
+  "encoder": "all-MiniLM-L6-v2",
+  "maximum_parameters": 1000000000,
+  "target_parameters": 750000000,
+  "maximum_wordpieces": 512,
+  "normal_encoder_passes": 2,
+  "maximum_ambiguity_passes": 5,
+  "second_neural_model": false,
+  "maximum_propositions": 64,
+  "maximum_direct_relations": 32,
+  "allowed_relations": ["supports", "opposes", "before", "after", "causes", "implies", "supersedes", "equals", "refers_to"],
+  "trainable_parameters": 0,
+  "network_calls_during_evaluation": 0,
+  "tracks": ["A", "B", "C", "D", "E", "F"]
+}

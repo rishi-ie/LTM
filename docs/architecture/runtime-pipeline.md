@@ -58,6 +58,11 @@ The active frontier and FieldIR execution view are ephemeral. Objects keep
 stable references back to the Mumbrane substrate; a request does not create a
 second authoritative topology.
 
+The persistent generation reports its primary size as `M_g`, the count of
+canonical Mumbrane units in that complete generation. Frontier size and
+evaluated-factor count are request workload metrics; they do not redefine the
+size of the LTM.
+
 ## Fixed-law equilibrium lane
 
 ```text

@@ -292,6 +292,13 @@ The canonical G1/FieldIR/Mumbrane writer remains an implementation gap. G2.14
 does not authorize raw span extraction, deep reasoning or factual promotion of
 ordinary user assertions.
 
+G2.15–G2.17 provide negative raw-text evidence: verification failed closed, but
+their independent answerable coverage remained zero. G2.18 provides
+development-only source-faithful paragraph storage evidence.
+G2.19 did not advance this boundary: its hidden-state shuffle changed no
+semantic selections, so the attempted attention path was non-causal and no
+compiler component was adopted.
+
 ### 8.2 Controlled reasoning
 
 G2.5 is the provisional compiler selected by engineering decision. Its locked
@@ -471,6 +478,27 @@ three-family mixed-axiom diagnostic remains open.
 
 ## 12. Memory, persistence and scaling
 
+### 12.1 Canonical LTM size metric
+
+The primary scalar size of an LTM field is its **Mumbrane count**:
+
+```text
+M_g = |U_g|
+```
+
+Here `U_g` is the set of canonical `MumbraneUnit` records in one active,
+tenant/reality-bound persistent generation `g`. Content units and operator
+units each count as one Mumbrane. Ports, coordinates, vectors, indexes,
+provenance bytes and ephemeral request activations do not add to `M_g`; they
+are reported as secondary structural, storage and workload descriptors.
+
+For a deployment containing several isolated active generations, total
+persistent size is `M_deployment = sum(M_g)`, with base and session-overlay
+counts shown separately. Request-time compatible or evaluated Mumbranes MAY be
+reported for compute analysis, but MUST NOT replace total Mumbrane count as the
+architecture's primary size metric. Mumbrane count measures compiled field
+size, not intelligence, quality or reasoning depth.
+
 Base knowledge and session memory have separate ownership, versions and hashes.
 The base layer is immutable except through certified migration. The session
 overlay is transactional and clearable. Corrections supersede rather than erase
@@ -525,6 +553,11 @@ An implementation conforming to LTM-ARCH-1.3:
   polarity, arbitrary code, cross-reality access or weakened verification;
 - MUST independently reproduce an accepted L9 policy equilibrium's complete
   signed state, factor activations and registered objective.
+- MUST report persistent LTM field size primarily as canonical Mumbrane count
+  `M_g = |U_g|`, with ports, bytes, topology and request work reported
+  separately;
+- MUST NOT use learned parameter count, source-token count or request-active
+  count as a substitute for persistent Mumbrane count.
 
 ## 14. Complexity and economics
 

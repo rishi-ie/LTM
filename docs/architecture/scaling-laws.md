@@ -34,9 +34,25 @@ distribution.
 
 The central rule is:
 
-> LTM size is multidimensional. Learned weights, compiled knowledge, topology
-> structure, active inference work, storage bandwidth, and answer quality must
-> be reported separately.
+> The primary scalar size of an LTM is the number of canonical Mumbranes in
+> its persistent field. Structural density, storage, request work, learned
+> adapters and quality remain separate companion measurements.
+
+For one active tenant/reality generation `g`:
+
+```text
+M_g = |U_g|
+```
+
+Here `U_g` contains its canonical `MumbraneUnit` records. Both content and
+operator units count. Ports, coordinates, vectors, indexes, provenance rows
+and ephemeral request activations do not count as additional Mumbranes. A
+deployment reports `M_deployment = sum(M_g)`, with base and session-overlay
+counts separated.
+
+Mumbrane count is the primary scale axis, not a complete predictor of cost or
+quality. Learned weights, topology structure, active inference work, storage
+bandwidth and answer quality must still be reported separately.
 
 A single parameter count is insufficient because an LTM may have a relatively
 small learned core and a very large mutable compiled latent field.
@@ -45,17 +61,26 @@ The architecture described here is the general topology with hierarchical
 domain regions, typed bridges, nested event/reasoning capsules, latent
 optimization, verification, and a bounded decoder.
 
-## 2. The LTM size vector
+## 2. Primary Mumbrane count and the LTM size vector
+
+Every release leads with:
+
+```text
+Persistent LTM size: M Mumbranes
+```
+
+It then reports the companion vector needed to interpret that count.
 
 Every release reports the persistent size vector:
 
 \[
 \mathbf S_{\mathrm{LTM}}=
-(P_L,B_K,T_E,N_F,N_C,N_D,N_B,B_P).
+(M,P_L,B_K,T_E,N_F,N_C,N_D,N_B,B_P).
 \]
 
 | Symbol | Name | Meaning |
 | --- | --- | --- |
+| \(M\) | Mumbrane count | Canonical content and operator `MumbraneUnit` records in the complete active generation |
 | \(P_L\) | Learned parameters | Encoder, field evaluator, controller, adapter, and decoder weights |
 | \(B_K\) | Compiled knowledge state | Bytes used by compiled field, topology, factors, indexes, and summaries |
 | \(T_E\) | Source token equivalent | Accepted source material represented by the topology |
@@ -77,7 +102,8 @@ P_{\mathrm{compiler}}
 +P_{\mathrm{decoder}}.
 \]
 
-This is the number most comparable to an LLM parameter count.
+This is the adapter-weight number most comparable to an LLM parameter count,
+but it is not the primary LTM size metric. LTM persistent size is `M`.
 
 It excludes mutable facts, capsules, relations, topology edges, field
 coefficients generated from user data, indexes, and provenance.
@@ -317,12 +343,12 @@ the response may take much longer because the field is streamed sequentially.
 
 ## 7. Storage scaling laws
 
-Let (N) represent compiled objects and let the separate structural counts be
-(N_F,N_C,N_B). A basic storage model is:
+Let `M` represent canonical Mumbranes and let the separate structural counts
+be `(N_F,N_C,N_B)`. A basic storage model is:
 
 \[
-B_K(N)=B_0
-+b_O N_O
+B_K(M)=B_0
++b_M M
 +b_F N_F
 +b_C N_C
 +b_B N_B
@@ -333,7 +359,7 @@ B_K(N)=B_0
 The expected asymptotic law is:
 
 \[
-B_K(N)=\Theta(N)
+B_K(M)=\Theta(M)
 \]
 
 when average factor degree and metadata size remain bounded.
@@ -341,7 +367,7 @@ when average factor degree and metadata size remain bounded.
 Fit the empirical exponent:
 
 \[
-B_K(N)=aN^{\alpha_B}.
+B_K(M)=aM^{\alpha_B}.
 \]
 
 Interpretation:
@@ -353,18 +379,18 @@ Interpretation:
 Report both total bytes and bytes per accepted object:
 
 \[
-b_{\mathrm{object}}=B_K/N_O.
+b_{\mathrm{Mumbrane}}=B_K/M.
 \]
 
 ## 8. Compilation scaling laws
 
-Let (T_S) be source tokens and (N_F,N_C,N_B) be factors, capsules, and
-bridges:
+Let `T_S` be source tokens, `M_new` be newly compiled Mumbranes, and
+`(N_F,N_C,N_B)` be factors, capsules, and bridges:
 
 \[
 C_{\mathrm{compile}}
 \approx
-aT_S+bN_O+cN_F+dN_C+eN_B+C_{\mathrm{validation}}.
+aT_S+bM_{\mathrm{new}}+cN_F+dN_C+eN_B+C_{\mathrm{validation}}.
 \]
 
 Measure:
@@ -386,11 +412,11 @@ quadratic behavior.
 
 ## 9. Incremental-update scaling
 
-For (m) new validated objects in a topology containing (N) objects:
+For `m` new validated Mumbranes in a topology containing `M` Mumbranes:
 
 \[
 C_{\mathrm{update}}=
-O(m\log N)
+O(m\log M)
 +C_{\mathrm{link}}
 +C_{\mathrm{affected\ summaries}}
 +C_{\mathrm{verification}}.
@@ -449,7 +475,8 @@ sequential blocks.
 
 Let:
 
-- (S_F): total field size;
+- `M`: total persistent Mumbrane count;
+- `S_F`: total packed field bytes associated with those Mumbranes;
 - (M_U): usable memory after the decoder, operating system, and working state;
 - (S_{mathrm{block}}): actual block size;
 - (B): number of sequential blocks;

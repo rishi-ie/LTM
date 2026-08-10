@@ -4,6 +4,31 @@
   "normative_document": "docs/architecture/architecture-lock-v1.md",
   "architecture_class": "post_transformer_energy_based_latent",
   "primary_computation": "topology_constrained_request_time_equilibrium",
+  "scaling_definition": {
+    "primary_size_metric": "mumbrane_count",
+    "symbol": "M",
+    "counted_unit": "canonical_mumbrane_unit",
+    "generation_definition": "number_of_canonical_MumbraneUnit_records_in_one_active_tenant_reality_generation",
+    "deployment_definition": "sum_of_active_generation_mumbrane_counts_with_base_and_session_overlays_reported_separately",
+    "includes": [
+      "content_units",
+      "operator_units"
+    ],
+    "secondary_descriptors": [
+      "port_count",
+      "coordinate_count",
+      "vector_count",
+      "index_bytes",
+      "provenance_bytes",
+      "topology_degree",
+      "compatible_mumbranes",
+      "evaluated_factors",
+      "optimizer_sweeps",
+      "verification_work"
+    ],
+    "request_active_count_redefines_architecture_size": false,
+    "mumbrane_count_implies_intelligence_or_quality": false
+  },
   "transformer_dependency_policy": {
     "compiler": "transitional_replaceable_non_authoritative_adapter",
     "latent_dynamic_field": "transformer_independent",
@@ -30,6 +55,7 @@
   "compiler_lanes": {
     "conversation": "G2.14 supplied-span gate; canonical writer pending",
     "reasoning": "G2.5 provisional, validation and confirmation gated",
+    "raw_paragraph": "G2.15-G2.17 safe low-coverage failures; G2.18 development-only storage path; G2.19 attention-causality failure; not adopted",
     "formal_mathematics": "I3.1/L1 exact-search lane plus L7 fixed-law acyclic equilibrium",
     "ordinary_mathematical_language": "L2 planned"
   },

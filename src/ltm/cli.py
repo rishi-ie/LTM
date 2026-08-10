@@ -6,6 +6,7 @@ from pathlib import Path
 from .audit import assert_clean, write_architecture_manifest, write_audit
 from .local_archive import execute as archive_execute
 from .local_archive import plan as archive_plan
+from .local_archive import reconcile_root_devices as archive_reconcile
 from .local_archive import restore as archive_restore
 from .local_archive import verify as archive_verify
 
@@ -25,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     command.add_argument("--plan", type=Path, required=True)
     command = sub.add_parser("archive-verify")
     command.add_argument("--archive", type=Path, required=True)
+    command = sub.add_parser("archive-reconcile")
+    command.add_argument("--archive", type=Path, required=True)
     command = sub.add_parser("archive-restore")
     command.add_argument("--archive", type=Path, required=True)
     command.add_argument("--item", required=True)
@@ -41,6 +44,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "archive-verify":
         print(archive_verify(Path.cwd(), args.archive))
+        return 0
+    if args.command == "archive-reconcile":
+        print(archive_reconcile(Path.cwd(), args.archive))
         return 0
     if args.command == "archive-restore":
         print(archive_restore(Path.cwd(), args.archive, args.item))

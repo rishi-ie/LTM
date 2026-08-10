@@ -1,0 +1,9 @@
+{
+  "experiment": "G2.16",
+  "encoder": "all-MiniLM-L6-v2",
+  "maximum_wordpieces": 128,
+  "encoder_forwards_per_input": 1,
+  "additional_parameter_cap": 2000000,
+  "maximum_candidate_graphs": 64,
+  "network_calls_during_evaluation": 0
+}

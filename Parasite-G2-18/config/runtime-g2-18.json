@@ -1,0 +1,13 @@
+{
+  "experiment": "G2.18",
+  "revision": "g2.18-r1",
+  "encoder": "all-MiniLM-L6-v2",
+  "maximum_wordpieces": 128,
+  "maximum_sentences": 8,
+  "encoder_forwards_per_paragraph": 1,
+  "lower_layers_frozen": 4,
+  "upper_layers_trainable": 2,
+  "additional_parameter_cap": 500000,
+  "allowed_relations": ["supports", "opposes", "before", "after", "equals", "implies", "supersedes", "refers_to"],
+  "profiles": ["source_grounded_lookup"]
+}

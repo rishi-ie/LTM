@@ -87,7 +87,7 @@ The thesis decomposes into falsifiable claims:
 | A compiled reasoning policy can alter a fixed-law equilibrium without changing the field | **Provisional** | [L8 reduced probe](../experiments/limits/l08/report.md), 16 observations only |
 | Controlled-English policies can compose and reverse signed winners through 20 applications | **Validated** | [L9 reduced probe](../experiments/limits/l09/report.md), 80 observations over four 64-factor fields |
 | Indexed exact search can replay grounded paths through 64 steps | **Validated** | [L1](../experiments/limits/l01/report.md), not equilibrium |
-| Raw language can be compiled reliably into universal semantics | **Planned** | no passing unrestricted compiler |
+| Raw language can be compiled reliably into universal semantics | **Planned** | G2.15–G2.17 failed independent coverage; G2.18 is development-only; G2.19 attention causality failed; G2.20 is bounded proposition-index evidence and G2.21 is local exact-mathematics evidence only |
 | Fixed equilibrium scales to cyclic or 64-hop fields | **Planned** | not established by L7 or L1 |
 | The system is production-isolated and operationally robust | **Planned** | G15 not run |
 
@@ -137,6 +137,20 @@ where:
 - \(I\) is identity and addressing structure;
 - \(\Pi\) is the signed topology profile;
 - \(H\) is the integrity and provenance hash boundary.
+
+The architecture's primary scalar size metric is the number of canonical
+Mumbranes compiled into the persistent field:
+
+```text
+M_g = |U_g|
+```
+
+One counted Mumbrane is one canonical `MumbraneUnit`, whether it is a content
+unit or an operator unit. Its ports, coordinates, context, provenance, vectors
+and index entries describe that unit but do not each count as another
+Mumbrane. The metric is taken over the complete active generation, not only
+the subset opened by one query. Base and session-overlay Mumbranes are reported
+separately and may be summed for a deployment total.
 
 A request does not rewrite \(\mathcal{R}\). It constructs an ephemeral state:
 
@@ -701,6 +715,19 @@ authority. Deleting its source removes derived influence. Clearing a session
 removes all overlay influence. Restart and replay reproduce hashes.
 
 ## 21. Scaling model
+
+### 21.0 Primary scale axis
+
+LTM architecture size is stated first in **Mumbranes**. For active generation
+`g`, `M_g = |U_g|`. Scaling from `M_1` to `M_2` means increasing the number of
+canonical compiled Mumbrane units in the persistent field. This is the LTM
+analogue of a primary model-size axis, but it measures mutable compiled
+world-model capacity rather than learned weights.
+
+Mumbrane count is not a complete cost model. Every scaling report also records
+ports per Mumbrane, topology degree, packed bytes, provenance bytes, compatible
+Mumbranes, evaluated factors, sweeps and verification work. Those explain why
+two fields with the same `M` can have different latency or storage cost.
 
 ### 21.1 Complexity
 

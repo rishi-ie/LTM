@@ -316,6 +316,70 @@ def verify(root: Path, archive_root: Path) -> dict[str, Any]:
     }
 
 
+def reconcile_root_devices(root: Path, archive_root: Path) -> dict[str, Any]:
+    """Repair only stale APFS device metadata after a full archive re-inventory.
+
+    This never moves, deletes, or rewrites archived payload files. Every field
+    other than ``root_device`` must match before the manifest is rewritten.
+    """
+    archive_root = archive_root.expanduser().absolute()
+    manifest_path = archive_root / "archive-manifest.json"
+    journal_path = archive_root / "archive-journal.json"
+    if not manifest_path.exists() or not journal_path.exists():
+        raise RuntimeError("archive manifest and journal are required")
+    manifest = _read_json(manifest_path)
+    journal = _read_json(journal_path)
+    if not manifest.get("finalized") or journal.get("status") != "complete":
+        raise RuntimeError("archive is not finalized")
+    changed: list[dict[str, Any]] = []
+    immutable_keys = (
+        "logical_bytes",
+        "file_count",
+        "directory_count",
+        "root_inode",
+        "selected_hashes",
+        "symlinks",
+    )
+    for item in manifest.get("entries", []):
+        target = archive_root / item["archive_relative"]
+        if not target.exists():
+            raise RuntimeError(f"archived item missing: {target}")
+        actual = _inventory(
+            target,
+            hash_all=item.get("kind") == "model",
+            allow_symlinks=item.get("kind") == "environment",
+        )
+        for key in immutable_keys:
+            if actual[key] != item.get(key):
+                raise RuntimeError(
+                    f"{item['source_relative']} {key} mismatch; root_device-only reconciliation refused"
+                )
+        if actual["root_device"] != item["root_device"]:
+            changed.append(
+                {
+                    "source_relative": item["source_relative"],
+                    "from": item["root_device"],
+                    "to": actual["root_device"],
+                }
+            )
+            item["root_device"] = actual["root_device"]
+    event = {
+        "kind": "root_device_metadata_reconciliation",
+        "reconciled_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "changed_entries": changed,
+    }
+    manifest.setdefault("reconciliation_events", []).append(event)
+    _write_json(manifest_path, manifest)
+    pointer = {
+        "archive": str(archive_root),
+        "manifest_sha256": sha256(manifest_path),
+        "archive_revision": manifest["archive_revision"],
+        "finalized": True,
+    }
+    _write_json(root / POINTER_RELATIVE, pointer)
+    return {"reconciled": True, "changed": changed, "manifest_sha256": pointer["manifest_sha256"]}
+
+
 def restore(root: Path, archive_root: Path, item: str) -> Path:
     archive_root = archive_root.expanduser().absolute()
     manifest = _read_json(archive_root / "archive-manifest.json")

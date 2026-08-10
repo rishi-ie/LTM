@@ -1,0 +1,11 @@
+{
+  "experiment": "G2.17",
+  "encoder": "all-MiniLM-L6-v2",
+  "maximum_wordpieces": 128,
+  "encoder_forwards_per_input": 1,
+  "lower_layers_frozen": 4,
+  "upper_layers_trainable": 2,
+  "additional_parameter_cap": 2000000,
+  "candidate_graph_cap": 64,
+  "reference_candidate_cap": 16
+}

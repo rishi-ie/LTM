@@ -31,7 +31,7 @@ def test_experiment_registry_is_complete_and_unique():
 
 def test_experiment_summary_and_chain_cover_registry():
     result = audit._registry_audit(ROOT)
-    assert result["count"] == 75
+    assert result["count"] == 86
     assert result["summary_missing_ids"] == []
     assert result["chain_inconsistencies"] == []
 
@@ -64,6 +64,21 @@ def test_post_transformer_policy_boundary_is_explicit_and_l8_l9_are_bounded():
     assert config["policy_equilibrium_evidence"]["objective_agreement"] == 1.0
 
 
+def test_mumbrane_count_is_the_primary_ltm_size_metric():
+    lock = (ROOT / "docs/architecture/architecture-lock-v1.md").read_text()
+    mother = (ROOT / "docs/architecture/mother-architecture.md").read_text()
+    scaling = (ROOT / "docs/architecture/scaling-laws.md").read_text()
+    config = json.loads((ROOT / "configs/ltm-architecture-v1.json").read_text())
+    definition = config["scaling_definition"]
+    assert definition["primary_size_metric"] == "mumbrane_count"
+    assert definition["counted_unit"] == "canonical_mumbrane_unit"
+    assert definition["request_active_count_redefines_architecture_size"] is False
+    assert definition["mumbrane_count_implies_intelligence_or_quality"] is False
+    assert "M_g = |U_g|" in lock
+    assert "M_g = |U_g|" in mother
+    assert "Persistent LTM size: M Mumbranes" in scaling
+
+
 def test_l9_policy_evidence_is_present_and_remains_bounded():
     mother = (ROOT / "docs/architecture/mother-architecture.md").read_text()
     components = (ROOT / "docs/architecture/component-internals.md").read_text()
@@ -82,9 +97,37 @@ def test_post_l9_reconciliation_remains_conservative():
     assert rows["L10.1"]["status"] == "DEVELOPMENT_ONLY"
     assert rows["L9"]["successor"] == "L10"
     assert rows["L10"]["successor"] == "L10.1"
+    assert rows["G2.14"]["successor"] == "G2.15"
+    assert rows["G2.15"]["successor"] == "G2.16"
+    assert rows["G2.16"]["successor"] == "G2.17"
+    assert rows["G2.17"]["successor"] == "G2.18"
+    assert all(rows[item]["status"] == "FAILED" for item in ("G2.15", "G2.16", "G2.17"))
+    assert rows["G2.18"]["status"] == "DEVELOPMENT_ONLY"
+    assert rows["G2.18"]["successor"] == "G2.19"
+    assert rows["G2.19"]["status"] == "FAILED"
+    assert rows["G2.19"]["classification"].startswith("G2.19-F")
+    assert rows["G2.19"]["successor"] == "G2.20"
+    assert rows["G2.20"]["successor"] == "G2.21"
+    assert rows["G2.21"]["successor"] is None
+    assert all(f"{item}-S" in summary for item in ("G2.15", "G2.16", "G2.17"))
+    assert "G2.18-S" in summary
+    assert "G2.19-F" in summary
     assert {f"S{number}" for number in range(1, 17)} <= rows.keys()
     assert all(rows[f"S{number}"]["status"] == "DEVELOPMENT_ONLY" for number in range(1, 17))
     assert all(rows[item]["status"] == "FAILED" for item in ("B1", "B2", "B3"))
+    assert rows["B4"]["status"] == "FAILED"
+    assert rows["B4"]["classification"].startswith("B4-B")
+    assert rows["L11"]["status"] == "FAILED"
+    assert rows["L11"]["successor"] == "L12"
+    assert rows["L12"]["status"] == "DEVELOPMENT_ONLY"
+    assert rows["L12"]["successor"] is None
+    assert "G2.21-S" in summary
+    assert "L11-B" in summary
+    assert "L12-S" in summary
+    assert "G2.22" not in rows
+    assert "independent 2,000-paragraph panel has not run" in (
+        ROOT / "docs/experiments/README.md"
+    ).read_text()
     assert "19 incorrect authorized answers" in summary
     assert "B1–B3 are negative ARC-style development results" in boundary
     assert "no authoritative measurements" in boundary

@@ -1,0 +1,17 @@
+{
+  "revision": "parasite-b4-r2/0.2",
+  "benchmark": "FOLIO+P-FOLIO",
+  "trainable_parameters": 0,
+  "model_checkpoints": 0,
+  "mumbranes_per_reality": 512,
+  "maximum_reasoning_applications": 20,
+  "maximum_optimizer_sweeps": 64,
+  "workers": 2,
+  "network": "setup_only; offline after pin",
+  "formal_lane_authority": "primary",
+  "natural_language_lane_authority": "diagnostic-until-gates-pass",
+  "external_sources": {
+    "folio": {"url": "https://aclanthology.org/attachments/2024.emnlp-main.1229.data.zip", "sha256": "06c24f8ba79d832314394525e55ce29ffef4ad52384f0f6ae2cfe7dada89d6c7"},
+    "p_folio": {"url": "https://aclanthology.org/attachments/2024.findings-emnlp.966.data.zip", "sha256": "0d06313a5215c36847fba83438345d1f7017d206298595c8513e16584ed04014"}
+  }
+}

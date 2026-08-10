@@ -1,0 +1,7 @@
+{
+  "audit_revision": "parasite-l11/1",
+  "model": "all-MiniLM-L6-v2",
+  "model_path": ".models/all-MiniLM-L6-v2",
+  "offline": true,
+  "valid_coverage_gate": 0.8
+}

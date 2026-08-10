@@ -128,7 +128,25 @@ must preserve character offsets and source hashes.
 
 **Validated only on narrower boundaries:** G2.14 assumes supplied semantic
 spans; controlled mathematical compilers accept restricted formal or
-prose/notation grammars.
+prose/notation grammars. G2.15–G2.17 tested routed, elementwise, and shared-state
+element-head raw-text variants. Each accepted zero incorrect transactions but
+had zero answerable coverage on its independent challenge, so none was adopted.
+
+G2.18 adds development-only evidence that minimal paragraph records can pass
+through the source-faithful writer and persistent field. G2.19 attempted to
+make one MiniLM state causally control record, context and relation heads, but
+its untrained lexical heads produced identical semantic selections after a
+token-state shuffle. It failed as `G2.19-F` and is not an adopted compiler.
+
+G2.20 then measured a minimal proposition/index path: exact source and field
+round trips held on a small local suite, while the damaged-state control safely
+downgraded to opaque records. This is development evidence, not an adopted
+compiler.
+
+G2.21 adds only a local exact-mathematics transactional lane. Its source spans,
+hashes, and Mumbrane round trips are useful integration evidence, but it does
+not establish independently authored prose coverage or causal proposal-head
+semantics. It is not an adopted raw-text compiler.
 
 Grounding maps surface occurrences to candidate semantic identities. Similarity
 may retrieve candidates, but exact compatibility—reality, type, scope, time,
@@ -534,6 +552,12 @@ def open_frontier(view, addresses, budget):
 | budget exhausted | incomplete coverage |
 
 ### 2.18 Complexity and scaling
+
+The primary field-size axis is Mumbrane count `M_g = |U_g|`, where `U_g`
+contains every canonical content or operator `MumbraneUnit` in the active
+generation. Ports, coordinates, vectors, indexes and provenance remain
+separate multiplicative or additive descriptors. Request-active units are a
+workload measurement, not the architecture-size denominator.
 
 Persistent storage is linear in units, ports, coordinates, vectors, and
 indexes. Ordinary request cost is proportional to opened factors and execution

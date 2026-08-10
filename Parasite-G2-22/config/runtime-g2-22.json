@@ -1,0 +1,21 @@
+{
+  "experiment": "G2.22",
+  "revision": "g2-22-r1",
+  "compiler_boundary": "frozen_4b_simple_element_source_faithful",
+  "model_repository": "Qwen/Qwen3-4B-Instruct-2507",
+  "runtime": "mlx-lm",
+  "quantization": {"bits": 4, "group_size": 64},
+  "trainable_parameters": 0,
+  "maximum_wordpieces": 512,
+  "maximum_sentences": 12,
+  "normal_model_calls": 3,
+  "maximum_model_calls": 6,
+  "temperature": 0.0,
+  "maximum_records": 64,
+  "maximum_relations": 32,
+  "allowed_kinds": ["claim", "observation", "event", "instruction", "preference", "question", "correction", "scope", "opaque"],
+  "allowed_relations": ["supports", "opposes", "before", "after", "implies", "supersedes", "equals"],
+  "network_calls_during_evaluation": 0,
+  "peak_rss_gib": 16,
+  "execution_ceiling_seconds": 28800
+}

@@ -5,7 +5,7 @@
 > **Normative architecture:** [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md)
 > **Explanatory architecture:** [Mother Architecture](../architecture/mother-architecture.md)
 
-This document is the human-readable history of the 75 experiments registered at
+This document is the human-readable history of the 86 experiments registered at
 the evidence cutoff. The registry is the machine-readable status authority; the
 linked reports are the sole authority for measured results. A specification says
 what an experiment intended to test. It is never evidence that the test passed.
@@ -34,6 +34,13 @@ flowchart LR
     M["MICRO: early latent mechanisms"] --> I1["I1–I2: relation-free inference"]
     G1["G1: exact topology"] --> G2["G2.x: compiler program"]
     G2 --> G214["G2.14: supplied-span conversation gate"]
+    G214 --> G215["G2.15: routed raw-text failure"]
+    G215 --> G216["G2.16: elementwise low coverage"]
+    G216 --> G217["G2.17: element-head low coverage"]
+    G217 --> G218["G2.18: source-faithful paragraph field"]
+    G218 --> G219["G2.19: attention not causal"]
+    G219 --> G220["G2.20: proposition index; causality unproven"]
+    G220 --> G221["G2.21: exact mathematical source compiler"]
     G1 --> GX["G3–G14: address, execute, verify, persist"]
     R["R1–R2: representation"] --> INT["Integration I1: FieldIR v2"]
     INT --> GX
@@ -51,8 +58,10 @@ flowchart LR
     L8 --> L9["L9: compositional policy equilibrium"]
     L9 --> L10["L10: objective-law failure"]
     L10 --> L101["L10.1: development benchmark probe"]
+    L101 --> L11["L11: fresh-policy false acceptance"]
+    L11 --> L12["L12: local compiler/policy bridge"]
     P1["P1: bounded Parasite acceptance"]
-    B1["B1: ARC preflight failure"] --> B2["B2: handoff preflight failure"] --> B3["B3: prior completeness failure"]
+    B1["B1: ARC preflight failure"] --> B2["B2: handoff preflight failure"] --> B3["B3: prior completeness failure"] --> B4["B4: FOLIO fragment coverage failure"]
     S["S1–S16: scaling implementations, not measurements"]
     L9 --> A
 ```
@@ -69,7 +78,10 @@ record without changing the normative architecture. P1 is a bounded controlled
 runtime acceptance pass. B1–B3 are negative ARC-style development results.
 L10 is a negative objective-law result; L10.1 is development-only because its
 planned independent complete-state verification was not implemented. S1–S16
-have configurations but no authoritative scaling measurements.
+have configurations but no authoritative scaling measurements. G2.15–G2.17
+are safe-but-low-coverage raw-text failures. G2.18 is a source-faithful
+paragraph-to-field development result whose gold still needs blind adjudication,
+and G2.19 did not demonstrate attention causality.
 
 ## 3. MICRO series — early latent-mechanism studies
 
@@ -114,6 +126,13 @@ already a reliable semantic compiler.
 | **G2.12** — Factorized operator-role compiler | FAILED / `G2.12-B` | Gold-span factorized kernel reached only 59.79% accepted precision. | Factorization was architecturally cleaner but did not establish a reasoning compiler. | [Spec](gaps/g02-12/specification.md) · [Report](gaps/g02-12/report.md) |
 | **G2.13** — Conversational Mumbrane compiler | FAILED / `G2.13-B` | Controlled conversation predictor retained 115 incorrect accepted predictions. | Its frozen predictor became an input to G2.14, but its acceptance policy was rejected. | [Spec](gaps/g02-13/specification.md) · [Report](gaps/g02-13/report.md) |
 | **G2.14** — Margin-gated conversational compiler | PASS / `G2.14-A` | Supplied semantic spans; accepted precision 1.00, safe coverage 0.9998, and zero incorrect accepted predictions. | Adopted as the supplied-span conversation gate. Raw segmentation and the canonical Mumbrane writer remain absent. | [Spec](gaps/g02-14/specification.md) · [Report](gaps/g02-14/report.md) |
+| **G2.15** — Routed-attention raw-text compiler | FAILED / `G2.15-S` | The completed 4,800-case run had zero incorrect accepted transactions, but independent graph exactness was 34.5% and answerable coverage was 0%. | Verification failed closed; routed attention did not establish usable independent raw-text coverage. | [Spec](gaps/g02-15/specification.md) · [Report](gaps/g02-15/report.md) |
+| **G2.16** — Elementwise raw-text compiler | FAILED / `G2.16-S` | Generated graph exactness was 100%; on 800 fresh cases, exactness was 40.875%, answerable coverage 0%, and incorrect accepts zero. | Element decomposition did not transfer from generated fixtures to independent text. | [Spec](gaps/g02-16/specification.md) · [Report](gaps/g02-16/report.md) |
+| **G2.17** — Shared-attention element-head compiler | FAILED / `G2.17-S` | Generated graph exactness was 100%; independent exactness was 25%, answerable coverage 0%, and incorrect accepts zero. | The shared-state element-head design remained safe but did not reach useful coverage. | [Spec](gaps/g02-17/specification.md) · [Report](gaps/g02-17/report.md) |
+| **G2.18** — Source-faithful paragraph-to-Mumbrane compiler | DEVELOPMENT_ONLY / `G2.18-S` | On 64 short paragraphs, source fidelity, typed-record precision, explicit-record coverage, direct-relation precision, context accuracy, and restart/readback were all 1.00 with zero invented records. Gold was generated by an independent parser, not blind adjudication. | Demonstrates the minimal data-preservation and atomic field path; it does not establish a robust general compiler or reasoning. | [Spec](gaps/g02-18/specification.md) · [Report](gaps/g02-18/report.md) |
+| **G2.19** — Attention-causal paragraph compiler | FAILED / `G2.19-F` | An 800-row development run retained exact source/persistence diagnostics, but shuffling attention token states changed zero semantic selections on the measured eight-case control. | The heads remained lexical and untrained; attention was decorative, so no compiler upgrade is authorized. The planned natural/blind corpus was not executed. | [Spec](gaps/g02-19/specification.md) · [Report](gaps/g02-19/report.md) |
+| **G2.20** — Source-faithful proposition-index compiler | DEVELOPMENT_ONLY / `G2.20-S` | A 7,000-case local locked run reached 1.00 source, proposition and direct-relation agreement with zero invented semantics and one encoder forward per paragraph. Origins were 5,000 generated, 1,800 repository-natural and 200 blind-authored. The hidden-state-shuffled control fell to 0.00 exactness through safe opaque fallback. | Full 100,000/5,000/5,000 training/development/calibration lifecycle executed. The independent panel is not predominantly blind-authored (200/2,000), so this remains bounded evidence and no compiler upgrade is authorized. | [Spec](gaps/g02-20/specification.md) · [Report](gaps/g02-20/report.md) |
+| **G2.21** — Transactional semantic compiler | DEVELOPMENT_ONLY / `G2.21-S` | A local locked exact-mathematics lane preserved source spans, hashes, and Mumbrane round trips through source-faithful transactions. | It does not establish causal MiniLM proposal value, independently authored prose coverage, or general language compilation. | [Spec](gaps/g02-21/specification.md) · [Report](gaps/g02-21/report.md) |
 
 ### 4.3 G3–G9: controlled execution spine
 
@@ -182,11 +201,13 @@ product execution package whose evidence comes from the integration experiment.
 | **L9** — Compositional reasoning-policy equilibrium | CONTROLLED_PASS / `L9-A` reduced probe | Eighty observations over four query-independent 64-factor fields reached 1.00 compiler exactness, independent full-state/objective agreement, policy-winner reversal and signed depth-20 propagation. | Validates bounded controlled-English request-policy overlays, not arbitrary language, persistent policy lifecycle, cycles or scaling. | [Spec](limits/l09/specification.md) · [Report](limits/l09/report.md) |
 | **L10** — Compiled benchmark-knowledge mastery | FAILED / `L10-D` | Generated endpoint accuracy was 1.00, but the registered objective increased. | Correct labels cannot validate an energy mechanism when its own objective law fails. | [Spec](limits/l10/specification.md) · [Report](limits/l10/report.md) |
 | **L10.1** — Global-energy benchmark-knowledge probe | DEVELOPMENT_ONLY | Generated accuracy was 1.00 only with both field knowledge and policy; local official results were Boolean 1.00, tracking 1.00, deduction 0.1467, with 19 incorrect authorized outputs. | Independent full-state/objective replay and process separation were absent, so this is not an authoritative benchmark result. | [Spec](limits/l10-1/specification.md) · [Report](limits/l10-1/report.md) |
+| **L11** — Fresh natural-language policy compilation | FAILED / `L11-B` | On 80 fresh-policy cases, MiniLM accepted one path-decay paraphrase as opposition disclosure and accepted six invalid policies; accepted-state agreement was 0.975. | Fresh natural-language policy text is not authorized to affect L9 optimization through this mapper. | [Spec](limits/l11/specification.md) · [Report](limits/l11/report.md) |
+| **L12** — Compiled topology and fresh-policy audit | DEVELOPMENT_ONLY / `L12-S` | The local bounded bridge reached exact fresh-versus-canonical L9 state agreement and exact formal replay. | Independently authored locked prose/policy evidence and historical I3 policy compatibility are absent. | [Spec](limits/l12/specification.md) · [Report](limits/l12/report.md) |
 
 The L-series chain is therefore:
 
 ```text
-L1 → L2 → L3 → L4 → L5 → L6 → L7 → L8 → L9 → L10 → L10.1
+L1 → L2 → L3 → L4 → L5 → L6 → L7 → L8 → L9 → L10 → L10.1 → L11 → L12
 ```
 
 It records a scientific course correction: from measuring exact search depth, to
@@ -198,9 +219,11 @@ geometry from a deterministic field-satisfaction law.
 | ID | Status / classification | Result and limit | Sources |
 |---|---|---|---|
 | **PARASITE-P1** — Bounded prototype acceptance | CONTROLLED_PASS / `PARASITE-P1-A` | 72/72 supplied-formal acyclic cases were exact with zero incorrect accepted conclusions. | [Spec](prototype/p01/specification.md) · [Report](prototype/p01/report.md) |
+| **A3P** — Semantic policy-compiler compatibility | CONTROLLED_PASS / `A3P-A` | On the frozen 80-case L9 panel, semantic policy-source retrieval reached 1.00 recall@10 and exact compilation reproduced the historical optimized state at 1.00 agreement. Exact policy text, not embeddings, remained instruction authority. | [Spec](prototype/a3p/specification.md) · [Report](prototype/a3p/report.md) |
 | **B1** — ARC prior field | FAILED / `B1-PREFLIGHT-FAIL` | 5% shadow pass@2; public evaluation was not authorized. | [Spec](benchmarks/b01/specification.md) · [Report](benchmarks/b01/report.md) |
 | **B2** — ARC reasoning handoffs | FAILED / `B2-PREFLIGHT-FAIL` | All four shadow tracks were 0%; public evaluation was not authorized. | [Spec](benchmarks/b02/specification.md) · [Report](benchmarks/b02/report.md) |
 | **B3** — Comprehensive visual knowledge | FAILED / `B3-B` | Executable prior coverage was incomplete and zero macros were accepted; generated/shadow/public evaluation did not run. | [Spec](benchmarks/b03/specification.md) · [Report](benchmarks/b03/report.md) |
+| **B4** — FOLIO dual-lane logic | FAILED / `B4-B` | Official archive audit found only 7/226 (3.10%) protected formulas executable by B4-R2’s safe formal fragment; scoring and text lane were not authorized. | [Spec](benchmarks/b04/specification.md) · [Report](benchmarks/b04/report.md) |
 
 ## 10. S series — local scaling-law implementations
 
@@ -317,6 +340,13 @@ metrics remain in the linked reports.
 | G2.12 | G | FAILED | G2.12-B |
 | G2.13 | G | FAILED | G2.13-B |
 | G2.14 | G | PASS | G2.14-A |
+| G2.15 | G | FAILED | G2.15-S safe but low coverage |
+| G2.16 | G | FAILED | G2.16-S safe but low coverage |
+| G2.17 | G | FAILED | G2.17-S safe but low coverage |
+| G2.18 | G | DEVELOPMENT_ONLY | G2.18-S |
+| G2.19 | G | FAILED | G2.19-F attention not causal |
+| G2.20 | G | DEVELOPMENT_ONLY | G2.20-S independent panel not predominantly blind-authored |
+| G2.21 | G | DEVELOPMENT_ONLY | G2.21-S bounded exact mathematical source compiler evidence |
 | G3 | G | PASS | G3-A |
 | G4 | G | PASS | G4-A |
 | G5 | G | PASS | G5-A |
@@ -352,7 +382,10 @@ metrics remain in the linked reports.
 | L9 | L | CONTROLLED_PASS | L9-A reduced controlled-English policy composition probe |
 | L10 | L | FAILED | L10-D objective nonincrease failure |
 | L10.1 | L | DEVELOPMENT_ONLY | incomplete verification harness; 19 incorrect authorized answers |
+| L11 | L | FAILED | L11-B fresh policy compiler false acceptance |
+| L12 | L | DEVELOPMENT_ONLY | L12-S local compiler/policy bridge evidence |
 | PARASITE-P1 | P | CONTROLLED_PASS | PARASITE-P1-A bounded prototype acceptance |
+| A3P | P | CONTROLLED_PASS | A3P-A semantic policy compatibility pass |
 | B1 | B | FAILED | B1-PREFLIGHT-FAIL |
 | B2 | B | FAILED | B2-PREFLIGHT-FAIL |
 | B3 | B | FAILED | B3-B visual representation/prior failure |

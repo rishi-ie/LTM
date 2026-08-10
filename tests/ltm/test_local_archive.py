@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from ltm.local_archive import build_plan, execute, plan, restore, verify
+from ltm.local_archive import build_plan, execute, plan, reconcile_root_devices, restore, verify
 
 
 def _fixture(root: Path) -> None:
@@ -59,3 +59,17 @@ def test_tamper_is_detected(tmp_path: Path):
     (tmp_path / "archive/workspaces/large/data.bin").write_bytes(b"tampered")
     with pytest.raises(RuntimeError, match="mismatch"):
         verify(tmp_path, tmp_path / "archive")
+
+
+def test_root_device_reconciliation_only_repairs_device_metadata(tmp_path: Path):
+    _fixture(tmp_path)
+    plan_path = plan(tmp_path, tmp_path / "archive", min_workspace_mib=0)
+    execute(tmp_path, plan_path)
+    manifest_path = tmp_path / "archive/archive-manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["entries"][0]["root_device"] += 1
+    manifest_path.write_text(json.dumps(manifest))
+    result = reconcile_root_devices(tmp_path, tmp_path / "archive")
+    assert result["reconciled"] is True
+    assert len(result["changed"]) == 1
+    assert verify(tmp_path, tmp_path / "archive")["verified"] is True

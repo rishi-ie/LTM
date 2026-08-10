@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parasite-g2-15"
+version = "0.1.0"
+description = "G2.15 routed-attention raw-text Mumbrane compiler experiment"
+requires-python = ">=3.11,<3.12"
+dependencies = ["latent-topology-models==0.1.0", "torch==2.13.0", "transformers==5.14.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

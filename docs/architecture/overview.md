@@ -16,6 +16,11 @@ accepted supplied-span conversational *decision and authorization gate*, but
 its direct G1/FieldIR/Mumbrane writer is still an identified implementation
 gap. G2.5 remains the provisional reasoning compiler because its registered
 reliability gate failed. Both paths must be validator-gated and able to abstain.
+G2.15–G2.17 safely failed independent raw-text coverage. G2.18 is
+development-only paragraph-storage evidence; G2.19 failed because its attention
+state did not causally change semantic selections. G2.20 adds a bounded
+proposition-index prototype but remains development-only. None is an adopted
+raw-text compiler.
 LTM-R2 authorizes Mumbrane IR v1 as the universal semantic target; FieldIR v2
 remains the implemented packed execution bridge during promotion.
 
@@ -29,6 +34,12 @@ then realizes an authorized response.
 The field and optimizer are the primary computation. Transformers may be used
 only as replaceable validated compiler or renderer adapters; they are not LTM's
 persistent state, reasoning authority, factual authority, or verifier.
+
+LTM field size is measured primarily by **Mumbrane count** `M`: the number of
+canonical `MumbraneUnit` records compiled into an active persistent
+tenant/reality generation. The count covers the complete generation, not only
+units opened by a particular request. Ports, bytes, vectors, topology and
+request-time work remain separate secondary measurements.
 
 ## The complete flow
 

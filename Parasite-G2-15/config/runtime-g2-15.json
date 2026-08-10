@@ -1,0 +1,31 @@
+{
+  "experiment_id": "G2.15",
+  "name": "Routed-Attention Raw-Text Mumbrane Compiler",
+  "encoder": {
+    "path": ".models/all-MiniLM-L6-v2",
+    "max_wordpieces": 128,
+    "forwards_per_input": 1,
+    "frozen_layers": 4,
+    "trainable_layers": 2,
+    "cpu_threads": 4
+  },
+  "bounds": {
+    "anchors": 16,
+    "relation_proposals": 48,
+    "candidate_graphs": 64,
+    "reference_candidates": 16,
+    "head_parameters": 2000000
+  },
+  "corpus": {"training": 12000, "development": 2400, "calibration": 2400, "locked": 4800},
+  "gates": {
+    "accepted_precision": 1.0,
+    "safe_coverage": 0.9,
+    "all_case_graph_exactness": 0.9,
+    "anchor_f1": 0.98,
+    "relation_f1": 0.97,
+    "reference_accuracy": 0.98,
+    "ambiguity_recall": 0.99,
+    "unsupported_recall": 0.99
+  },
+  "compute": {"locked_rss_gb": 12, "network_calls": 0, "second_model_calls": 0}
+}

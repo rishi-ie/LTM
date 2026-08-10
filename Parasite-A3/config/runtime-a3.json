@@ -1,0 +1,11 @@
+{
+  "audit_revision": "parasite-a3/1",
+  "model": "all-MiniLM-L6-v2",
+  "model_path": ".models/all-MiniLM-L6-v2",
+  "max_wordpieces": 512,
+  "top_k": 10,
+  "offline": true,
+  "source_corpus_size": 800,
+  "structured_case_count": 600,
+  "adapter_revision": "parasite-a3-adapters/1"
+}

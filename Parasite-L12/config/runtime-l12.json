@@ -1,0 +1,7 @@
+{
+  "revision": "parasite-l12/1",
+  "offline": true,
+  "state_tolerance": 1e-7,
+  "objective_tolerance": 1e-10,
+  "fresh_policy_coverage_gate": 0.8
+}

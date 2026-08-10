@@ -1,0 +1,15 @@
+{
+  "experiment": "G2.19",
+  "revision": "g2.19-r1",
+  "encoder": "all-MiniLM-L6-v2",
+  "maximum_wordpieces": 128,
+  "maximum_sentences": 8,
+  "encoder_forwards_per_paragraph": 1,
+  "lower_layers_frozen": 4,
+  "upper_layers_trainable": 2,
+  "additional_head_parameter_cap": 500000,
+  "maximum_relation_proposals": 32,
+  "maximum_candidate_graphs": 32,
+  "allowed_relations": ["supports", "opposes", "before", "after", "equals", "implies", "supersedes", "refers_to"],
+  "tracks": ["A", "B", "C", "D", "E", "F"]
+}
