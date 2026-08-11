@@ -5,7 +5,7 @@
 > **Normative architecture:** [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md)
 > **Explanatory architecture:** [Mother Architecture](../architecture/mother-architecture.md)
 
-This document is the human-readable history of the 86 experiments registered at
+This document is the human-readable history of the 89 experiments registered at
 the evidence cutoff. The registry is the machine-readable status authority; the
 linked reports are the sole authority for measured results. A specification says
 what an experiment intended to test. It is never evidence that the test passed.
@@ -41,6 +41,9 @@ flowchart LR
     G218 --> G219["G2.19: attention not causal"]
     G219 --> G220["G2.20: proposition index; causality unproven"]
     G220 --> G221["G2.21: exact mathematical source compiler"]
+    G221 --> G222["G2.22: 4B pilot integrity failure"]
+    G222 --> G223["G2.23: dependency classification failure"]
+    G223 --> G224["G2.24: sentence storage pass; retrieval below gate"]
     G1 --> GX["G3–G14: address, execute, verify, persist"]
     R["R1–R2: representation"] --> INT["Integration I1: FieldIR v2"]
     INT --> GX
@@ -133,6 +136,9 @@ already a reliable semantic compiler.
 | **G2.19** — Attention-causal paragraph compiler | FAILED / `G2.19-F` | An 800-row development run retained exact source/persistence diagnostics, but shuffling attention token states changed zero semantic selections on the measured eight-case control. | The heads remained lexical and untrained; attention was decorative, so no compiler upgrade is authorized. The planned natural/blind corpus was not executed. | [Spec](gaps/g02-19/specification.md) · [Report](gaps/g02-19/report.md) |
 | **G2.20** — Source-faithful proposition-index compiler | DEVELOPMENT_ONLY / `G2.20-S` | A 7,000-case local locked run reached 1.00 source, proposition and direct-relation agreement with zero invented semantics and one encoder forward per paragraph. Origins were 5,000 generated, 1,800 repository-natural and 200 blind-authored. The hidden-state-shuffled control fell to 0.00 exactness through safe opaque fallback. | Full 100,000/5,000/5,000 training/development/calibration lifecycle executed. The independent panel is not predominantly blind-authored (200/2,000), so this remains bounded evidence and no compiler upgrade is authorized. | [Spec](gaps/g02-20/specification.md) · [Report](gaps/g02-20/report.md) |
 | **G2.21** — Transactional semantic compiler | DEVELOPMENT_ONLY / `G2.21-S` | A local locked exact-mathematics lane preserved source spans, hashes, and Mumbrane round trips through source-faithful transactions. | It does not establish causal MiniLM proposal value, independently authored prose coverage, or general language compilation. | [Spec](gaps/g02-21/specification.md) · [Report](gaps/g02-21/report.md) |
+| **G2.22** — Frozen 4B simple-element Mumbrane compiler | FAILED / `G2.22-PILOT-INTEGRITY-FAIL` | The fresh pilot preserved source bytes but accepted one invented semantic record; complete semantic exactness was 0.00. | The full independent qualification panel did not run; no adoption or B5 authorization exists. | [Spec](gaps/g02-22/specification.md) · [Report](gaps/g02-22/report.md) |
+| **G2.23** — Batched-attention sentence Mumbrane compiler | FAILED / `G2.23-C` | Sentence boundaries, source preservation, and one-Mumbrane-per-sentence storage passed; dependency accuracy was 0.7592. | Open/closed gates failed and retrieval was not measured. | [Spec](gaps/g02-23/specification.md) · [Report](gaps/g02-23/report.md) |
+| **G2.24** — Exact sentence-Mumbrane compiler | DEVELOPMENT_ONLY / `G2.24-STORE-A / G2.24-RETRIEVAL-S` | 500/500 document occurrences and 9,452 exact sentence Mumbranes passed source, replay, and representation checks. | Retrieval was below gate; blind recall was invalid due ID mismatch and duplicate exact wording. No optimizer or reasoning claim is made. | [Spec](gaps/g02-24/specification.md) · [Report](gaps/g02-24/report.md) |
 
 ### 4.3 G3–G9: controlled execution spine
 
@@ -347,6 +353,9 @@ metrics remain in the linked reports.
 | G2.19 | G | FAILED | G2.19-F attention not causal |
 | G2.20 | G | DEVELOPMENT_ONLY | G2.20-S independent panel not predominantly blind-authored |
 | G2.21 | G | DEVELOPMENT_ONLY | G2.21-S bounded exact mathematical source compiler evidence |
+| G2.22 | G | FAILED | G2.22-PILOT-INTEGRITY-FAIL; one invented accepted record; full qualification not executed |
+| G2.23 | G | FAILED | G2.23-C open/closed dependency failure; sentence storage passed but retrieval was not measured |
+| G2.24 | G | DEVELOPMENT_ONLY | G2.24-STORE-A / G2.24-RETRIEVAL-S; blind recall invalid due ID mismatch and exact-wording ambiguity |
 | G3 | G | PASS | G3-A |
 | G4 | G | PASS | G4-A |
 | G5 | G | PASS | G5-A |

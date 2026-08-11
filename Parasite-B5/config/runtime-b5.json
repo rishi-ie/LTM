@@ -1,0 +1,12 @@
+{
+  "experiment": "B5",
+  "revision": "b5-r2",
+  "architecture": "LTM-ARCH-1.3",
+  "minimum_mumbranes": 10000,
+  "questions": 1200,
+  "maximum_frontier_mumbranes": 512,
+  "maximum_sweeps": 64,
+  "maximum_certified_depth": 20,
+  "network_calls_during_evaluation": 0,
+  "requires_verified_g2_22": true
+}

@@ -1,0 +1,1 @@
+{"architecture":"LTM-ARCH-1.3","batch_size":64,"experiment":"G2.24","maximum_wordpieces_per_sentence":128,"model":"all-MiniLM-L6-v2","network_calls_during_evaluation":0,"trainable_parameters":0}

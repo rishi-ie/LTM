@@ -87,7 +87,7 @@ The thesis decomposes into falsifiable claims:
 | A compiled reasoning policy can alter a fixed-law equilibrium without changing the field | **Provisional** | [L8 reduced probe](../experiments/limits/l08/report.md), 16 observations only |
 | Controlled-English policies can compose and reverse signed winners through 20 applications | **Validated** | [L9 reduced probe](../experiments/limits/l09/report.md), 80 observations over four 64-factor fields |
 | Indexed exact search can replay grounded paths through 64 steps | **Validated** | [L1](../experiments/limits/l01/report.md), not equilibrium |
-| Raw language can be compiled reliably into universal semantics | **Planned** | G2.15–G2.17 failed independent coverage; G2.18 is development-only; G2.19 attention causality failed; G2.20 is bounded proposition-index evidence and G2.21 is local exact-mathematics evidence only |
+| Raw language can be compiled reliably into universal semantics | **Planned** | G2.15–G2.17 failed independent coverage; G2.18 is development-only; G2.19 attention causality failed; G2.20 is bounded proposition-index evidence; G2.21 is exact-mathematics evidence; G2.22 failed its simple-element pilot; G2.23 failed dependency classification; G2.24 validated sentence storage but not retrieval or reasoning |
 | Fixed equilibrium scales to cyclic or 64-hop fields | **Planned** | not established by L7 or L1 |
 | The system is production-isolated and operationally robust | **Planned** | G15 not run |
 

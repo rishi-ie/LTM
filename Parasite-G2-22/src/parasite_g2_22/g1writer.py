@@ -12,10 +12,12 @@ from topology_g1.schemas import (
     ValidityInterval,
 )
 
-from .contracts import ParagraphCompilation, ParagraphRequest
+from .contracts import DocumentCompilation, ParagraphCompilation, ParagraphRequest, SourceEnvelope
 
 _NODE_KIND = {
+    "fact": NodeKind.FACT,
     "claim": NodeKind.CLAIM, "observation": NodeKind.OBSERVATION, "event": NodeKind.EVENT,
+    "rule": NodeKind.RULE,
     "instruction": NodeKind.INSTRUCTION, "preference": NodeKind.PREFERENCE, "question": NodeKind.QUESTION,
     "correction": NodeKind.CORRECTION, "scope": NodeKind.SCOPE, "opaque": NodeKind.OBSERVATION,
 }
@@ -42,3 +44,11 @@ def materialize(request: ParagraphRequest, compilation: ParagraphCompilation) ->
     mumbrane = mumbrane_from_g1(nodes, relations, ((request.source_id, request.text),))
     verify_representation_agreement(nodes, relations, mumbrane, fieldir, archive)
     return mumbrane, fieldir, archive
+
+
+def materialize_document(envelope: SourceEnvelope, compilation: DocumentCompilation) -> tuple[object, object, object]:
+    request = ParagraphRequest(
+        envelope.tenant_id, envelope.reality_id, envelope.source_id, envelope.source_sha256,
+        compilation.exact_text, envelope.scope_key, envelope.valid_from, envelope.valid_to,
+    )
+    return materialize(request, compilation)  # type: ignore[arg-type]

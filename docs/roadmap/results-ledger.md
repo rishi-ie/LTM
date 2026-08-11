@@ -1579,6 +1579,40 @@ replay and process separation were not implemented.
   independent locked prose/policy panel is absent, and the bridge is new
   experimental behavior rather than historical I3 policy compatibility.
 
+### G2.22 — Frozen 4B simple-element Mumbrane compiler
+
+- **Status:** `FAILED`; classification `G2.22-PILOT-INTEGRITY-FAIL`.
+- **Workspace:** `Parasite-G2-22/var/g2-22-pilot-r2`; source report SHA-256
+  `e5e00140e1451f2d87f4c7cca780d952d4364cd1041cb8f4789ed1be18b6a78d`.
+- **Measured:** source preservation succeeded, but one fresh paragraph
+  produced one invented accepted semantic record and zero complete semantic
+  exactness. The full qualification panel did not execute.
+- **Conclusion:** no 4B compiler adoption or B5 authorization.
+
+### G2.23 — Batched-attention sentence Mumbrane compiler
+
+- **Status:** `FAILED`; classification `G2.23-C`.
+- **Workspace:** `Parasite-G2-23/var/g2-23-r1`; source report SHA-256
+  `75f145e703ac052da4822536457dfea483b8f247cabdd00eb089abec953247c5`.
+- **Measured:** source and sentence storage agreement were 1.00, with 114
+  expected encoder forwards; dependency accuracy was 0.7592. Retrieval was
+  not measured.
+- **Conclusion:** exact sentence storage is useful development evidence, but
+  dependency classification failed.
+
+### G2.24 — Exact sentence-Mumbrane compiler
+
+- **Status:** `DEVELOPMENT_ONLY`; classification `G2.24-STORE-A /
+  G2.24-RETRIEVAL-S`.
+- **Workspace:** `Parasite-G2-24/var/g2-24-r2`; source report SHA-256
+  `d336e2d2862ac87699bc2db468dbf19e4009ffc4bf65feadb9d69af8007856a7`.
+- **Measured:** 500/500 distinct documents and 9,452 exact sentence
+  Mumbranes passed storage checks. Retrieval remained below gate; its blind
+  recall was invalid because annotation and runtime IDs differed, and exact
+  wording could be ambiguous across duplicate sentences.
+- **Conclusion:** storage is validated on this bounded development lane;
+  retrieval and latent reasoning are not.
+
 `S1`, `S2`, `S3`, `S4`, `S5`, `S6`, `S7`, `S8`, `S9`, `S10`, `S11`, `S12`,
 `S13`, `S14`, `S15`, and `S16` are development-only scaling implementations.
 There are no authoritative coefficients, pricing laws, or safe scaling

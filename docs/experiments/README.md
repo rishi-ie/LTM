@@ -3,13 +3,13 @@
 The machine-readable status authority is [`registry.json`](registry.json).
 Measured details remain in each immutable report, while the
 [results ledger](../roadmap/results-ledger.md) provides the narrative history.
-The [86-experiment evidence compendium](series-summary.md) gives the complete
+The [89-experiment evidence compendium](series-summary.md) gives the complete
 human-readable series history and cross-series decision trace.
 
 | Series | Purpose | Current conclusion |
 | --- | --- | --- |
 | G | product gap experiments | G1 and G3–G13 pass controlled boundaries; G14 is controlled-only; G15 is open |
-| G2.x | compiler research | G2.14 passes supplied-span conversation; G2.15–G2.17 safely failed independent raw-text coverage; G2.18 demonstrates source-faithful paragraph storage in development; G2.19 found its attention path non-causal; G2.20 measured bounded proposition indexing; G2.21 is development-only exact mathematical source-compilation evidence |
+| G2.x | compiler research | G2.14 passes supplied-span conversation; G2.15–G2.17 safely failed independent raw-text coverage; G2.18 demonstrates source-faithful paragraph storage in development; G2.19 found its attention path non-causal; G2.20 measured bounded proposition indexing; G2.21 is exact mathematical source-compilation evidence; G2.22 failed its simple-element pilot; G2.23 failed dependency classification; G2.24 validated exact sentence storage but not retrieval or reasoning |
 | MICRO | early latent mechanisms | useful negative evidence; no latent-only correctness path adopted |
 | R | representation | LTM-R1 and LTM-R2 support numeric FieldIR/Mumbrane representation |
 | INTEGRATION | cross-component preservation | LTM-I1 validates confirmed FieldIR v2 through G3–G10.1 |
@@ -42,6 +42,20 @@ not renamed during product work.
 
 ## Active unregistered work
 
-`Parasite-G2-22/` contains frozen 4-bit compiler wiring and smoke execution.
-Its independent 2,000-paragraph panel has not run, so it is not in the registry,
-results ledger, or architecture evidence and authorizes no compiler adoption.
+`Parasite-G2-22/` is now a registered failed development experiment. Its pilot
+stopped after one invented accepted semantic record; the full independent
+qualification panel did not run, so it authorizes no compiler adoption.
+
+`Parasite-G2-23/` is a registered failed sentence/dependency experiment. Source
+sentence storage passed, but the open/closed dependency classifier failed and
+retrieval was not measured.
+
+`Parasite-G2-24/` is registered development-only evidence. Its exact sentence
+storage lane passed, while retrieval remained below gate and its blind-recall
+metric was invalidated by an annotation/runtime ID mismatch. It does not test
+latent optimization or reasoning.
+
+`Parasite-B5/` contains the dependent, unregistered textbook-world-model core
+and raw-text lanes. Its current `B5-PREFLIGHT` state is a preflight-only result:
+neither the core nor
+the end-to-end lane executed; it is not benchmark evidence.
