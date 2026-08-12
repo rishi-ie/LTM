@@ -13,21 +13,22 @@ separately.
 
 ## Start here
 
-1. [Documentation index](docs/README.md)
-2. [Normative LTM-ARCH-1.3 lock](docs/architecture/architecture-lock-v1.md)
-3. [Mother Architecture thesis](docs/architecture/mother-architecture.md)
-4. [Component internals](docs/architecture/component-internals.md)
-5. [Experiment-series evidence compendium](docs/experiments/series-summary.md)
-6. [Experiment series registry](docs/experiments/README.md)
-7. [Semantic topology representation](docs/architecture/semantic-topology.md)
-8. [LTM v1 build plan](docs/roadmap/ltm-v1-build-plan.md)
-9. [Authoritative results ledger](docs/roadmap/results-ledger.md)
-10. [Parasite v0.1 persistent modular runtime](Parasite/README.md)
-11. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
-12. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
-13. [Parasite-A3 semantic policy-compatibility experiment](docs/experiments/prototype/a3p/report.md)
-14. [Candidate Parasite v0.2 runtime](Parasite-v0.2/README.md)
-15. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
+1. [LTM vision](vision.md)
+2. [Documentation index](docs/README.md)
+3. [Normative LTM-ARCH-1.3 lock](docs/architecture/architecture-lock-v1.md)
+4. [Mother Architecture thesis](docs/architecture/mother-architecture.md)
+5. [Component internals](docs/architecture/component-internals.md)
+6. [Experiment-series evidence compendium](docs/experiments/series-summary.md)
+7. [Experiment series registry](docs/experiments/README.md)
+8. [Semantic topology representation](docs/architecture/semantic-topology.md)
+9. [LTM v1 build plan](docs/roadmap/ltm-v1-build-plan.md)
+10. [Authoritative results ledger](docs/roadmap/results-ledger.md)
+11. [Parasite v0.1 persistent modular runtime](Parasite/README.md)
+12. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
+13. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
+14. [Parasite-A3 semantic policy-compatibility experiment](docs/experiments/prototype/a3p/report.md)
+15. [Candidate Parasite v0.2 runtime](Parasite-v0.2/README.md)
+16. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
 
 Current status: G1, G3–G9, G10.1, and G11–G13 pass on their registered
 controlled boundaries. G2 is engineering-complete through a modular boundary:
@@ -36,9 +37,12 @@ remains the provisional reasoning compiler. G2.15–G2.17 safely failed their
 independent raw-text coverage boundaries. G2.18 retains development-only
 source-faithful paragraph storage evidence; G2.19 failed its attention-
 causality boundary, G2.20 is a bounded proposition-index prototype, and G2.21
-is development-only exact mathematical source-compilation evidence. None
-authorizes a compiler upgrade. G2.22 is tracked unregistered work only; its
-independent panel has not executed.
+is development-only exact mathematical source-compilation evidence. G2.22
+failed its fresh simple-element pilot, G2.23 failed its dependency classifier,
+and G2.24 validated exact sentence storage while retrieval remained below gate.
+None authorizes compiler adoption, latent reasoning, or a change to the mother
+architecture. B5 remains an unregistered preflight-only harness; neither its
+core nor end-to-end lane executed.
 G14 is a controlled composition
 pass with a raw-language product verdict of `NOT_READY`. G15 has not run. These
 results do not establish unrestricted language reasoning, raw semantic

@@ -6,6 +6,7 @@ authority.
 
 ## Architecture
 
+- [LTM vision](../vision.md)
 - [Architecture index](architecture/README.md)
 - [Normative LTM-ARCH-1.3 lock](architecture/architecture-lock-v1.md)
 - [Mother Architecture thesis](architecture/mother-architecture.md)

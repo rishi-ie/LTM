@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -31,7 +33,7 @@ def test_experiment_registry_is_complete_and_unique():
 
 def test_experiment_summary_and_chain_cover_registry():
     result = audit._registry_audit(ROOT)
-    assert result["count"] == 86
+    assert result["count"] == 89
     assert result["summary_missing_ids"] == []
     assert result["chain_inconsistencies"] == []
 
@@ -108,7 +110,13 @@ def test_post_l9_reconciliation_remains_conservative():
     assert rows["G2.19"]["classification"].startswith("G2.19-F")
     assert rows["G2.19"]["successor"] == "G2.20"
     assert rows["G2.20"]["successor"] == "G2.21"
-    assert rows["G2.21"]["successor"] is None
+    assert rows["G2.21"]["successor"] == "G2.22"
+    assert rows["G2.22"]["status"] == "FAILED"
+    assert rows["G2.22"]["successor"] == "G2.23"
+    assert rows["G2.23"]["status"] == "FAILED"
+    assert rows["G2.23"]["successor"] == "G2.24"
+    assert rows["G2.24"]["status"] == "DEVELOPMENT_ONLY"
+    assert rows["G2.24"]["successor"] is None
     assert all(f"{item}-S" in summary for item in ("G2.15", "G2.16", "G2.17"))
     assert "G2.18-S" in summary
     assert "G2.19-F" in summary
@@ -124,10 +132,19 @@ def test_post_l9_reconciliation_remains_conservative():
     assert "G2.21-S" in summary
     assert "L11-B" in summary
     assert "L12-S" in summary
-    assert "G2.22" not in rows
-    assert "independent 2,000-paragraph panel has not run" in (
-        ROOT / "docs/experiments/README.md"
-    ).read_text()
+    assert "G2.22-PILOT-INTEGRITY-FAIL" in summary
+    assert "G2.23-C" in summary
+    assert "G2.24-STORE-A / G2.24-RETRIEVAL-S" in summary
+    experiments_readme = (ROOT / "docs/experiments/README.md").read_text()
+    assert "B5" in experiments_readme and "preflight" in experiments_readme
+    g224_report = (ROOT / "docs/experiments/gaps/g02-24/report.md").read_text()
+    assert "blind recall number is invalid" in g224_report
+    assert "does not validate" in g224_report
+    for experiment_id in ("G2.22", "G2.23", "G2.24"):
+        report = (ROOT / rows[experiment_id]["report_path"]).read_text()
+        assert re.search(r"Source report SHA-256:\*\* `?[0-9a-f]{64}", report)
+    tracked = subprocess.run(("git", "ls-files"), cwd=ROOT, check=True, capture_output=True, text=True).stdout.splitlines()
+    assert not any("/var/" in path or path.endswith("/var") for path in tracked)
     assert "19 incorrect authorized answers" in summary
     assert "B1–B3 are negative ARC-style development results" in boundary
     assert "no authoritative measurements" in boundary

@@ -75,6 +75,14 @@ do not require transformer state as reasoning authority.
 - G2.21 `r3` is development-only exact mathematical source-compilation evidence.
   Its local source-faithful Mumbrane transactions round-tripped, but it does not
   establish independently authored prose coverage or causal MiniLM proposals.
+- G2.22 `pilot-r2` failed its first fresh paragraph integrity gate: one
+  invented semantic record was accepted, so the full qualification panel did
+  not execute. G2.23 `r1` preserved exact sentence Mumbranes but failed its
+  open/closed dependency classifier. G2.24 `r2` passed exact sentence storage
+  for 500 documents and 9,452 sentences, while retrieval remained below gate;
+  its blind-recall metric is invalid because annotation and runtime sentence
+  IDs did not match. None establishes latent reasoning over sentence data or
+  authorizes a compiler upgrade.
 - G2.3 has no locked classification.
 - G10’s original free decoder was model-limited; G10.1 is a strict constrained
   realization result, not a fluent general decoder.

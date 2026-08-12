@@ -5,8 +5,8 @@
     "configs/ltm-architecture-v1.json": "1260525d7a37d4467e4ccf7744017a3baf55e2be60c865db0333c5b8562c1565",
     "docs/architecture/architecture-lock-v1.md": "7b349917eeafd6dcc8334f4cdf79f0022cff68e5c931867e4a251d9b80f43d2a",
     "docs/architecture/component-internals.md": "f144744c4f5148a3b73481b3ebec8d94b61cb2b8941ab210c049beaa22abde74",
-    "docs/architecture/mother-architecture.md": "87790c14643a85975f9872a480d24550ddf651bba4f971b64baa5c7a39f70754",
-    "docs/experiments/registry.json": "445db52e4f356f04789c4e2aa00a1df33867cdc551b80eb2aa65e8c0b41c9e2a",
+    "docs/architecture/mother-architecture.md": "144a4e7c16e3cd55aa40b695144acb38af14e1042d0757e0d5fa4541fa68e3f3",
+    "docs/experiments/registry.json": "a603f66fd8bae3e026db125975bcc5cd5e959fd5178ae6d798e612ebff8a453d",
     "src/ltm/schema.py": "567fc1157f9e19ed87d85139fb26df30aa5b7ef59f220899efccb16d308883a5",
     "src/ltm_r2/schemas.py": "a0c64123564cb9f85b6bca342374d1ef5bbacb8cd6eea5b3bf583b4310990a28",
     "src/topology_g1/registry.py": "704271fc70fb205cf938012ff154d72b5deb9067f5d0d8f407489a972fce765c"

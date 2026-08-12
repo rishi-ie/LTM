@@ -1,0 +1,6 @@
+var/
+.venv/
+__pycache__/
+*.pyc
+benchmarks/documents/
+benchmarks/import/*.jsonl

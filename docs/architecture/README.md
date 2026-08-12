@@ -26,8 +26,11 @@ B1–B3 and L10 are negative results; L10.1 is development-only and authorized
 measurements. G2.15–G2.17 safely failed independent raw-text coverage, and
 G2.19 additionally failed its attention-causality boundary; G2.20 measured a
 small source-faithful proposition index, and G2.21 provides a local exact-
-mathematics transactional lane. Neither establishes learned semantic causality
-or corpus-scale raw-text robustness, so neither changes the adopted compiler.
+mathematics transactional lane. G2.22 failed its simple-element pilot, G2.23
+failed dependency classification, and G2.24 validated exact sentence storage
+but not retrieval. None establishes learned semantic causality, latent
+reasoning over sentence Mumbranes, or corpus-scale raw-text robustness, so
+none changes the adopted compiler.
 L11 failed fresh-policy compilation, while L12 remains development-only local
 compiler/policy-bridge evidence. Repository reconciliation on 2026-08-10
 preserves these classifications without changing `LTM-ARCH-1.3`.
