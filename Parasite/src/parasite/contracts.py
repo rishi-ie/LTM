@@ -68,7 +68,7 @@ class QueryRequest:
     def __post_init__(self) -> None:
         for value, name in ((self.tenant_id, "tenant_id"), (self.reality_id, "reality_id"), (self.query_id, "query_id"), (self.scope_key, "scope_key")):
             _identity(value, name)
-        if self.profile_id not in {"exact", "fixed_equilibrium", "conversation_memory"}:
+        if self.profile_id not in {"exact", "fixed_equilibrium", "signed_energy_v0_5_1", "conversation_memory"}:
             raise ValueError("unsupported profile_id")
         if self.requested_style not in {"brief", "detailed"}:
             raise ValueError("unsupported requested_style")

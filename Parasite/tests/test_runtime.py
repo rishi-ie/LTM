@@ -74,6 +74,17 @@ def test_depth_twenty_equilibrium_duplicate_sources_and_isolation(tmp_path):
         )).disposition == "unknown"
 
 
+def test_signed_energy_v051_profile_preserves_runtime_boundary(tmp_path):
+    with ParasiteRuntime.open(tmp_path, CONFIG) as runtime:
+        assert runtime.ingest(request("mathematical_reality", chain_payload(4), reality="signed")).disposition == "accept"
+        result = runtime.ask(QueryRequest(
+            "tenant-a", "signed", "signed-q", "signed_energy_v0_5_1", "formal",
+            {"assumptions": ["state-0"], "query_expression": "state-4", "query_sort": "custom"},
+        ))
+        assert result.disposition == "candidate"
+        assert result.authorized_claims == ("state-4",)
+
+
 def test_one_sweep_cannot_cross_twenty_and_cycles_abstain(tmp_path):
     with ParasiteRuntime.open(tmp_path, CONFIG) as runtime:
         runtime.ingest(request("mathematical_reality", chain_payload(opposition=None), reality="chain"))

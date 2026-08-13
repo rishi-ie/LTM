@@ -1,0 +1,10 @@
+{
+  "release": "Parasite 0.2.0",
+  "architecture": "LTM-ARCH-1.4",
+  "default_profile": "local-conversation",
+  "profiles": ["local-conversation", "local-agent"],
+  "canonical_runtime_revision": "parasite-local/0.2",
+  "historical_evidence": ["F1", "F2", "F3", "F4", "F5", "F6.1", "F7", "F8", "F9"],
+  "legacy": {"command_prefix": "parasite legacy", "migration": "explicit export/import only"},
+  "runtime_imports_historical_experiments": false
+}

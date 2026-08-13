@@ -1,4 +1,25 @@
-# Parasite v0.1 — Persistent Modular LTM Runtime
+# Parasite 0.2 — Root-Driven Local Runtime
+
+Parasite 0.2 is the canonical local release implementing the Root-driven
+four-tier contract: Root configures the closed runtime profile; Primary carries
+base policy; Weight is persistent reality knowledge; Secondary is session
+context. The default `local-conversation` profile deliberately has no tools or
+plans. `local-agent` is explicit and retains confirmation boundaries.
+
+```bash
+python -m parasite init --root root.json --primary primary.json --workspace var/parasite-v02
+python -m parasite inspect --session session-a --workspace var/parasite-v02
+python -m parasite verify --workspace var/parasite-v02
+```
+
+The prior interface is preserved only under `python -m parasite legacy ...`.
+Use `legacy export-v01` followed by `import-v01` for an explicit v0.1 import;
+unmapped legacy records remain quarantined rather than silently reinterpreted.
+
+The F1–F9 experiment packages remain separate evidence. See
+[`docs/architecture/architecture-lock-v2.md`](../docs/architecture/architecture-lock-v2.md).
+
+## Legacy v0.1 reference
 
 Parasite is the persistent, modular runtime companion to LTM-ARCH-1.2. It has
 four replaceable components—compiler, field, optimizer, and decoder—around a
