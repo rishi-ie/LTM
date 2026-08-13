@@ -33,3 +33,4 @@ Parasite-G2-22/var/
 
 # Operating-system metadata.
 .DS_Store
+.env.local

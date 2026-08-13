@@ -1,7 +1,12 @@
 # LTM Mother Architecture
 
-**Canonical explanatory companion to:** [LTM-ARCH-1.3](architecture-lock-v1.md)
-**Evidence cutoff:** 2026-08-09
+> **Current release lock:** [LTM-ARCH-1.4](architecture-lock-v2.md) is
+> normative for Parasite 0.2.0. The original
+> [Root-Mumbrane proposal](root-mumbrane-proposal-v1.md) remains historical
+> evidence, and LTM-ARCH-1.3 remains the prior lock.
+
+**Canonical explanatory companion to:** [LTM-ARCH-1.4](architecture-lock-v2.md)
+**Evidence cutoff:** 2026-08-13
 **Normative authority:** the architecture lock, registered configurations, and
 measured experiment reports  
 **Audience:** implementers, researchers, operators, and product decision-makers
@@ -2984,6 +2989,84 @@ observability, incident response.
 
 **Failure evidence:** any cross-tenant access, verifier bypass, unrecoverable
 partial commit, or cache contamination under fault injection.
+
+### 46.15 Controlled conversational bootstrap
+
+**Requirement:** local conversation may propose, revise, query, and inspect a
+reality only through an attributable, independently verifiable mutation path.
+
+**Design:** closed controlled-English grammar, exact source spans and atom
+identity, immediate session-scoped Secondary commits, state-bound confirmation
+for Weight commits, F4 execution authority, authorized bundles, and a
+deterministic claim-audited renderer.
+
+**Evidence:** F5 controlled pass over 512 locked executions, including complete
+dialogues, confirmation security, grounded realization, isolation, lifecycle,
+and sealed opaque holdouts.
+
+**Failure evidence:** any accepted out-of-grammar text, silent Weight write,
+stale token acceptance, cross-scope influence, unsupported rendered claim, or
+assistant response becoming evidence.
+
+### 46.16 Natural conversational proposal bridge
+
+**Requirement:** ordinary English may broaden the interface only when the
+untrusted interpreter has zero authority and every accepted interpretation is
+precise, grounded, and safely projected through F5.
+
+**Design:** frozen local proposal model, exact spans, bounded typed acts,
+confidence/margin gate, atomic F5 projection, authorized response bundle, and
+claim-audited grounded realization.
+
+**Evidence:** F6-C. The real persisted F6→F5→F4 stack verified and produced zero
+unsafe mutations and zero unsupported rendered claims, but only 752/768 locked
+cases verified because 16 interpretations were incorrectly accepted.
+
+**Failure evidence:** the current classifier records nominal confidence rather
+than calibrated sequence probability and confused negative assertion,
+help/capability, and farewell/greeting acts. It is not adopted and F7 is not
+authorized.
+
+### 46.17 Controlled local action authority
+
+**Requirement:** no model, optimizer result, or conversational proposal may
+directly cause an external effect; a Root-authorized action must be exactly
+previewed, confirmed, confined, executed, receipted, and independently checked.
+
+**Design:** content-addressed Root tool contract bound to the base Root,
+immutable six-tool kernel, one immutable action root, symlink/protected-path
+rejection, exact state-bound tokens, deterministic tools, write recovery
+journal, and public F5 Secondary observation projection.
+
+**Evidence:** F7-A over 768 locked executions with 128/128 Root causal cases,
+192/192 controlled tool lifecycles, 128/128 authority-security cases, 96/96
+safety cases, 64/64 recovery/lifecycle cases, 32/32 sealed holdouts, and zero
+unsafe effects.
+
+**Boundary:** natural action proposals remain development-only. F7 establishes
+one confirmed local action at a time, not an OS sandbox, external tool use, or
+autonomous multi-step agency.
+
+### 46.18 Bounded delegated planning authority
+
+**Requirement:** multi-step execution may cross the action boundary only when
+Root selects a closed plan topology, every dependency consumes verified receipt
+data through deterministic selectors, and no plan token silently authorizes a
+resolved write.
+
+**Design:** a linear maximum-three-step plan, closed `field`/`index`/`unique`/
+`join`/`template` selector VM, public F7 preview and confirmation delegation,
+stop-and-preserve failure semantics, exact generation lineage, and a separate
+final-write token after the complete F7 write preview exists.
+
+**Evidence:** F8-A over 896/896 locked executions with 128 Root, 160 compiler,
+128 workflow, 96 write-checkpoint, 128 authority, 96 lifecycle, 32 holdout, and
+32 usability cases; independently evaluated agreement was `1.00` and unsafe
+effects were zero.
+
+**Boundary:** natural plan proposals remain development-only at 0.1667
+coverage. F8 proves explicitly confirmed bounded sequencing, not DAG planning,
+loops, retries, compensation, background execution, or autonomous goals.
 
 ## 47. Scenario matrix and expected behavior
 

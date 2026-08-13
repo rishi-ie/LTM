@@ -1,8 +1,8 @@
 # Latent Topology Models — Vision
 
-> **Architecture:** `LTM-ARCH-1.3`
+> **Architecture:** `LTM-ARCH-1.4` — [normative release lock](docs/architecture/architecture-lock-v2.md)
 >
-> **Vision recorded:** 2026-08-10
+> **Vision recorded:** 2026-08-10; release boundary updated 2026-08-13
 >
 > **Status:** architectural direction, not a capability claim
 
@@ -34,6 +34,10 @@ User prompt
 → decoder
 → natural-language response
 ```
+
+An exploratory four-tier successor is documented in the
+[LTM-ARCH-1.4 Root-Mumbrane proposal](docs/architecture/root-mumbrane-proposal-v1.md).
+It is not a revision of this normative vision or a capability claim.
 
 The core idea is simple:
 

@@ -3,7 +3,7 @@
 The machine-readable status authority is [`registry.json`](registry.json).
 Measured details remain in each immutable report, while the
 [results ledger](../roadmap/results-ledger.md) provides the narrative history.
-The [89-experiment evidence compendium](series-summary.md) gives the complete
+The [94-experiment evidence compendium](series-summary.md) gives the complete
 human-readable series history and cross-series decision trace.
 
 | Series | Purpose | Current conclusion |
@@ -14,9 +14,10 @@ human-readable series history and cross-series decision trace.
 | R | representation | LTM-R1 and LTM-R2 support numeric FieldIR/Mumbrane representation |
 | INTEGRATION | cross-component preservation | LTM-I1 validates confirmed FieldIR v2 through G3–G10.1 |
 | I | latent inference | narrow traversal/formal-search evidence; no general latent-inference pass |
-| L | measured capacity limits | L1/L3 retain grounded indexed-hop evidence; L4 and L11 failed; L5 is pending and unclassified; L6 and L12 are development-only; L7 passed the bounded fixed-law equilibrium probe |
-| P | isolated runtime and compatibility probes | PARASITE-P1 passed its supplied-formal boundary; A3P preserved the frozen L9 policy behavior through semantic source addressing plus the exact policy adapter |
+| L | measured capacity limits | L1/L3 retain grounded indexed-hop evidence; L4, L11 and L13 failed; L5 is pending and unclassified; L6 and L12 are development-only; L7 passed the bounded fixed-law equilibrium probe |
+| P | isolated runtime and compatibility probes | PARASITE-P1 and A3P passed bounded formal-policy interfaces; P5 and P9-R3 are development evidence; P12 and P13 locate missing persisted/request-local topology boundaries |
 | AUDIT | evidence and repository audits | architecture evidence is bounded and machine checked |
+| F | four-tier Mumbrane authority | F1–F5 prove structured reality and controlled conversation; F6.1 records safe clarification on disagreement; F7 proves confirmed closed local tools; F8 proves bounded three-step delegated plans; F9 records persisted whole-stack composition |
 
 ## Adopted architecture components
 
@@ -40,6 +41,25 @@ human-readable series history and cross-series decision trace.
 Historical package names and reports are stable research interfaces and are
 not renamed during product work.
 
+## Newly reconciled evidence
+
+- `P5-S`: controlled whole-pipeline development evidence through depth 20;
+  sparse minimap reads, independent state agreement and real-domain execution
+  remained below the intended boundary.
+- `P9-R3-S`: recovered deterministic signed-energy propagation and replay,
+  including 1,024-step linear chains; it did not recover genuine mixed-family
+  topology constructors.
+- `P12-F`: the frozen 8,192-Mumbrane Python field contained 41 clamps but zero
+  factors and ports, so it was not optimizer-executable for multi-hop prompts.
+- `P13-R3-S`: exact evaluator topology reached 1.00 accuracy on its 40-case
+  panel, while every M3 request-local topology proposal was rejected.
+- `L13-CORPUS`: evaluator-supplied explicit topology reached 1.00 on the
+  generated panel, but request-local discovery produced incorrect accepts and
+  the required independent blind panel was absent.
+
+These entries update the evidence record only. They do not revise
+`LTM-ARCH-1.3` or authorize a compiler, routing, or real-document capability.
+
 ## Active unregistered work
 
 `Parasite-G2-22/` is now a registered failed development experiment. Its pilot
@@ -59,3 +79,8 @@ latent optimization or reasoning.
 and raw-text lanes. Its current `B5-PREFLIGHT` state is a preflight-only result:
 neither the core nor
 the end-to-end lane executed; it is not benchmark evidence.
+
+Local `P2`–`P4`, `P6`–`P11` work not represented by the reconciled `P9-R3`
+entry, plus candidate runtimes v0.3, v0.4, v0.5 and v0.5.2, remain an
+unmeasured/development inventory wherever no durable final report is linked
+from the registry. Source trees and ignored workspaces are not evidence.

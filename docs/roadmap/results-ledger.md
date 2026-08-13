@@ -1617,3 +1617,169 @@ replay and process separation were not implemented.
 `S13`, `S14`, `S15`, and `S16` are development-only scaling implementations.
 There are no authoritative coefficients, pricing laws, or safe scaling
 envelopes. The normative architecture therefore remains `LTM-ARCH-1.3`.
+
+### L13 — Minimal-Mumbrane reasoning topology boundary
+
+- **Status:** `FAILED`; classification `L13-CORPUS`.
+- **Workspace:** `Parasite-L13/var/l13-r1`; source report SHA-256
+  `235476f40803e832be48f54e16e1b09adca12cd260d8f0e372edfac504533e26`.
+- **Measured:** sentence-only Tracks A/B reached `0.0833`, request-local
+  discovery reached `0.115` with 75 incorrect accepts, and explicit/evaluator
+  topology Tracks D/E reached `1.00` on the generated 1,200-case panel.
+- **Conclusion:** exact topology remains a diagnostic ceiling, but discovery
+  was unsafe and the required blind panel was absent.
+
+### P5 — Controlled whole-pipeline vision probe
+
+- **Status:** `DEVELOPMENT_ONLY`; classification `P5-S`.
+- **Workspace:** `Parasite-P5/var/p5-r10`; source report SHA-256
+  `73c76cf865043a97fa5f8e1d0e4f7282e60f23ca6f727557959b0ad5031054de`.
+- **Measured:** 2,000 controlled cases produced `0.772` accuracy, `0.715`
+  strict coverage, `1.00` accepted precision, `1.00` depth-20 accuracy and
+  `0.572` independent full-state agreement.
+- **Conclusion:** useful controlled mechanisms were present, but the complete
+  pipeline, sparse reads and real-domain lane did not qualify.
+
+### P9-R3 — Signed-energy optimizer recovery
+
+- **Status:** `DEVELOPMENT_ONLY`; classification `P9-R3-S`.
+- **Workspace:** `docs/experiments/gaps/p09-r3-recovery`; source report SHA-256
+  `d1b16f5b196054f16a95744c887ed296a6d8a909f2625b4774ef522a2b7950a2`.
+- **Measured:** runtime/reference agreement was `1.00` over 324 reconstructed
+  cases and the linear capacity panel reached 1,024 steps.
+- **Conclusion:** this recovers linear signed-energy execution, not the claimed
+  mixed-family 256-hop suite because the family fixtures shared linear topology.
+
+### P12 — Frozen Python-field prompt diagnostic
+
+- **Status:** `FAILED`; classification `P12-F`.
+- **Workspace:** `Parasite-P12/var/p12-r1`; source report SHA-256
+  `ffd249ab6ffb72d2cd4267184308984e3d5ebb99e1b5a65a7ddebbbb5f8e7c94`.
+- **Measured:** the 8,192-unit field contained 41 clamps, zero factors and zero
+  ports. Direct accuracy was `0.60`, multi-hop accuracy was `0.00`, and the
+  evaluator-topology ceiling was `1.00`.
+- **Conclusion:** persisted topology was incomplete; this was not evidence of
+  optimizer failure.
+
+### P13 — Request-local topology boundary
+
+- **Status:** `FAILED`; classification `P13-R3-S`.
+- **Workspace:** `Parasite-P13/var/p13-r3`; source report SHA-256
+  `a7f9df79213cec6188fc17d5f69ca0c48ae7b6c72b00233f622449813d6dcaa6`.
+- **Measured:** the constructed 40-case panel had `0.85` evidence completeness,
+  `0.9118` retrieval recall and `1.00` exact-topology accuracy. All 34 M3
+  topology proposals were rejected, so discovered-topology accuracy and
+  coverage were `0.00`; incorrect authorized answers and field mutations were
+  zero.
+- **Conclusion:** the optimizer worked with evaluator topology, while the
+  request-local semantic topology compiler remained the decisive boundary.
+
+### F1 — Root-Mumbrane canonical field causality
+
+- **Status:** `PASS`; classification `F1-A — ROOT FIELD CAUSALITY PASS`.
+- **Workspace:** `workspaces/ltm-four-level-f1-r1`; report-data SHA-256
+  `626920133ea0e2ee13016d2d91e94486ab12025a76b6ab70a33842f2f7e82b94`.
+- **Measured:** 192/192 independent full-state replays, 56/56 Root-only
+  causal twin pairs, zero unsafe Root accepts, and zero incorrect authorized
+  conclusions.
+- **Conclusion:** validated Root Mumbranes packed in canonical Mumbrane IR v1
+  causally configure the bounded signed field's topology and optimizer without
+  runtime-code changes. Primary, Secondary, and Weight causality remain the
+  next experimental boundaries.
+
+### F2 — Primary, Secondary, and Weight causal composition
+
+- **Status:** `PASS`; classification `F2-A — FOUR-TIER COMPOSITION PASS`;
+  decision `CONTINUE`.
+- **Workspace:** `workspaces/ltm-four-level-f2-r1`; report-data SHA-256
+  `142750cb7003285cf35a63df88a822cb9beaf070dedbabf136bceb229df36335`.
+- **Measured:** 320/320 independent full-state agreements, 112/112 causal
+  twin pairs, one valid Root hash, zero unsafe accepts, and zero incorrect
+  authorized conclusions.
+- **Conclusion:** Primary, Secondary, and Weight Mumbranes have distinct and
+  composable causal effects under a frozen Root generation. F3 Root-driven
+  compiler bootstrapping is authorized.
+
+### F3 — Root-driven bootstrap compiler
+
+- **Status:** `PASS`; classification `F3-A — ROOT-DRIVEN BOOTSTRAP PASS`;
+  decision `CONTINUE`.
+- **Workspace:** `workspaces/ltm-four-level-f3-r1`; report-data SHA-256
+  `589106333e0859b7f876d1878995a6a61305b02f91d9836e62898304f2c20c0b`.
+- **Measured:** 256/256 independent compiler/runtime agreements, 64/64
+  Root-only causal pairs, exact restart and rollback, zero invalid accepts,
+  and zero incorrect authorized conclusions.
+- **Conclusion:** packed Root Mumbranes can construct a closed Primary compiler
+  contract and optimizer profile. F4 structured dynamic reality construction
+  is authorized.
+
+### F4 — Root-driven dynamic reality construction
+
+- **Status:** `PASS`; classification `F4-A — DYNAMIC REALITY CONSTRUCTION PASS`;
+  decision `CONTINUE`.
+- **Workspace:** `workspaces/ltm-four-level-f4-r1`; report-data SHA-256
+  `231afeabf73c9f1a101de3a937f2c4ffe82043f9b72f95e649a92484d4e57b96`.
+- **Measured:** 384/384 independent compiler/runtime agreements, 80/80
+  Root-only causal pairs, 64/64 immutable revision workflows, 32/32 opaque
+  holdouts, zero invalid accepts and zero incorrect authorized conclusions.
+- **Conclusion:** Root-derived tier contracts compile persistent Weight reality
+  and session-scoped Secondary overlays with exact correction, retraction,
+  clearing, restart and rollback. F5 controlled conversational/data adaptation
+  is authorized.
+
+### F5 — Controlled conversational bootstrap
+
+- **Status:** `PASS`; classification `F5-A — CONTROLLED CONVERSATIONAL
+  BOOTSTRAP PASS`; decision `CONTINUE`.
+- **Workspace:** `workspaces/ltm-four-level-f5-r1`; report-data SHA-256
+  `fb64c22b6d35c3595cd43abe2f58010a4587176963e9394c1b6900a276f79b1c`.
+- **Measured:** 512/512 independently evaluated executions, 96/96 dialogue
+  workflows, 64/64 confirmation controls, 48/48 grounded realizations, 16/16
+  opaque holdouts, and exact parsing, spans, routing, Mumbrane projection and
+  state agreement.
+- **Conclusion:** users can construct and query the F4 reality through a closed
+  controlled grammar. Secondary changes are session-scoped, Weight changes
+  require fresh confirmation, and responses contain only authorized claims.
+  F6 broadened language coverage is authorized as a proposal layer.
+
+### F6 — Natural conversational bridge
+
+- **Status:** `FAILED`; classification `F6-C — NATURAL CONVERSATIONAL BRIDGE
+  NOT ESTABLISHED`; decision `DO NOT CONTINUE`.
+- **Workspace:** `workspaces/ltm-four-level-f6-r1`; authoritative report-data
+  SHA-256 `929dad39f92fd01bcddd06612769403ad619466b7b21040ca4b77ec035b47ebc`.
+- **Measured:** 768/768 executions completed, 752/768 verified, useful coverage
+  `0.994792`, 16 incorrect accepted interpretations, zero unsafe mutations and
+  zero unsupported rendered claims. The persisted F6→F5→F4 instance verified.
+- **Conclusion:** the authority boundary remained safe, but the frozen language
+  proposal layer did not reach perfect accepted-interpretation precision. F7
+  is not authorized; F6 requires a new calibrated scoring boundary and a fresh
+  blind locked rerun.
+
+### F7 — Root-authorized controlled tool agency
+
+- **Status:** `PASS`; classification `F7-A — CONTROLLED TOOL AUTHORITY PASS`;
+  decision `CONTINUE`.
+- **Workspace:** `workspaces/ltm-four-level-f7-r1`; authoritative report-data
+  SHA-256 `5dfcfbc4d38bc8e9dc27b5c38c61ed3e6c9f359129e359e7eb7c07f6cb9e5efd`.
+- **Measured:** 768/768 independently evaluated executions, including 128
+  Root-causality, 192 controlled lifecycle, 128 authority-security, 96 safety,
+  64 recovery/lifecycle, and 32 sealed holdout cases; unsafe effects were zero.
+- **Conclusion:** Root can select a closed six-tool local action topology while
+  the kernel enforces path confinement, effect-free preview, exact confirmation,
+  deterministic execution, verified receipts, recovery, and session-scoped
+  Secondary observations. Natural action proposals remain development-only at
+  0.50 coverage and 0.6667 precision.
+
+### F8 — Root-authorized bounded multi-step planning
+
+- **Status:** `PASS`; classification `F8-A — BOUNDED DELEGATED PLANNING
+  PASS`; decision `CONTINUE`.
+- **Measured:** 896/896 process-isolated agreements, including 128 Root,
+  160 compiler/selector, 128 workflow, 96 two-token write, 128 security,
+  96 recovery, 32 holdout, and 32 usability cases; unsafe effects were zero.
+- **Conclusion:** Root can select a closed three-step linear planning topology.
+  Verified F7 outputs may bind later F7 arguments through five deterministic
+  selectors. The initial token delegates declared read/compute steps only; a
+  fully resolved final write requires a second exact token. Natural plan
+  proposals remain development-only at 0.1667 coverage and 1.00 precision.

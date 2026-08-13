@@ -1,0 +1,17 @@
+{
+  "experiment_id": "F6",
+  "contract": "natural-conversation/1",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "snapshot_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "offline": true,
+  "maximum_actions": 3,
+  "maximum_candidates": 4,
+  "confidence_floor": 0.9,
+  "candidate_margin_floor": 0.1,
+  "default_assertion_tier": "secondary",
+  "weight_confirmation_required": true,
+  "trusted_runtime": "F5/F4",
+  "locked_executions": 768,
+  "required_useful_coverage": 0.9,
+  "required_interpretation_precision": 1.0
+}

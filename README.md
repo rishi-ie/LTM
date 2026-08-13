@@ -110,6 +110,9 @@ while Mumbrane IR is promoted from its isolated validated package.
 - `Parasite-L10/` and `Parasite-L10-1/` — negative/development benchmark probes (state ignored);
 - `Parasite-G2-15/`–`Parasite-G2-20/` — isolated raw-text compiler experiments and negative/development evidence;
 - `Parasite-B1/`–`Parasite-B4/` — failed benchmark development probes (state ignored);
+- `Parasite-P5/`, `Parasite-P9-R2/`, `Parasite-P12/`, and `Parasite-P13/` — reconciled local prototype evidence; linked reports define the exact bounded claims;
+- `Parasite-L13/` — failed minimal-Mumbrane topology study; generated explicit-topology ceiling only;
+- `Parasite-v0.3/`–`Parasite-v0.5.2/` and other unregistered `P2`–`P11` packages — candidate/development inventory unless a durable registry report says otherwise;
 - `Parasite-Scale/` — unmeasured scaling-law implementations;
 - `workspaces/` — ignored local suites, manifests, checkpoints, and raw runs.
 

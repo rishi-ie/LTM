@@ -1,0 +1,14 @@
+{
+  "experiment_id": "F7",
+  "runtime_revision": "f7-runtime/1",
+  "action_request_revision": "f7-action-request/1",
+  "confirmation": "required-for-every-action",
+  "maximum_actions_per_plan": 1,
+  "tools": ["fs.list", "fs.read_text", "fs.search_text", "calc.decimal", "fs.create_text", "fs.patch_exact"],
+  "observation_tier": "secondary",
+  "network": false,
+  "shell": false,
+  "deletion": false,
+  "locked_executions": 768,
+  "natural_gate": "advisory"
+}

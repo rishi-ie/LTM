@@ -1,0 +1,12 @@
+{
+  "experiment_id": "F4",
+  "package": "ltm_four_level_f4",
+  "workspace": "workspaces/ltm-four-level-f4-r1",
+  "root_revision": "root-bootstrap/2",
+  "document_revision": "reality-source/1",
+  "locked_executions": 384,
+  "causal_pairs": 80,
+  "revision_workflows": 64,
+  "holdouts": 32,
+  "offline": true
+}

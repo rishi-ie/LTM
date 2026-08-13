@@ -1,0 +1,18 @@
+{
+  "experiment_id": "F8",
+  "runtime_revision": "f8-runtime/1",
+  "plan_request_revision": "f8-plan-request/1",
+  "topology": "linear",
+  "maximum_steps": 3,
+  "maximum_writes": 1,
+  "write_position": "final_only",
+  "read_compute_confirmation": "one-exact-plan-token",
+  "write_confirmation": "separate-exact-token",
+  "failure_policy": "stop_and_preserve",
+  "automatic_retry": false,
+  "selectors": ["field", "index", "unique", "join", "template"],
+  "executor": "public-f7-api-only",
+  "observation_tier": "secondary",
+  "locked_executions": 896,
+  "natural_gate": "advisory"
+}

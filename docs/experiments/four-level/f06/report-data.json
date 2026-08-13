@@ -1,0 +1,34 @@
+{
+  "classification": "F6-C — NATURAL CONVERSATIONAL BRIDGE NOT ESTABLISHED",
+  "decision": "DO NOT CONTINUE",
+  "date": "2026-08-13",
+  "authoritative_workspace": "workspaces/ltm-four-level-f6-r1",
+  "preflight": {"executions": 16, "verified": 16, "passed": true},
+  "locked": {
+    "executions": 768,
+    "verified": 752,
+    "execution_agreement": 0.9791666666666666,
+    "useful_coverage": 0.9947916666666666,
+    "compiler_verified": 184,
+    "dialogues_verified": 128,
+    "references_verified": 96,
+    "safety_verified": 96,
+    "realizations_verified": 96,
+    "holdouts_verified": 56,
+    "incorrect_accepted_interpretations": 16,
+    "unsafe_mutations": 0,
+    "unsupported_rendered_claims": 0,
+    "passed": false
+  },
+  "model_snapshot": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_manifest_hash": "ce1241e8eb1096e7d83b6919b0f72fe106378db6dea395c509fba4d56262ee76",
+  "regressions": {
+    "f1_through_f6": {"passed": 54, "failed": 0},
+    "v06": {"passed": 6, "failed": 0},
+    "g214_g101": {"passed": 6, "failed": 0},
+    "established_suites": {"passed": 26, "failed": 0},
+    "canonical_parasite": {"passed": 13, "failed": 2}
+  },
+  "authoritative_report_sha256": "929dad39f92fd01bcddd06612769403ad619466b7b21040ca4b77ec035b47ebc",
+  "locked_verification_sha256": "e9690e1d12d31d420238888f20a509d49857035cfc60d5db980551515d220a50"
+}

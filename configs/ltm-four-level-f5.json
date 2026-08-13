@@ -1,0 +1,14 @@
+{
+  "experiment_id": "F5",
+  "package": "ltm_four_level_f5",
+  "workspace": "workspaces/ltm-four-level-f5-r1",
+  "adapter_revision": "controlled-conversation/1",
+  "bundle_revision": "authorized-result/1",
+  "renderer_revision": "grounded-realization/1",
+  "locked_executions": 512,
+  "workflow_executions": 96,
+  "security_executions": 64,
+  "realization_executions": 48,
+  "holdouts": 16,
+  "offline": true
+}
