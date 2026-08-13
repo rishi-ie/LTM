@@ -9,6 +9,7 @@ from pathlib import Path
 from parasite import legacy
 from parasite.migration import import_v01
 from parasite.v02.runtime import LocalParasiteRuntime
+from parasite.v02.chat import main as chat_main
 
 
 def _load(path: str) -> dict:
@@ -26,6 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m parasite")
     parser.add_argument("--workspace", default="var/parasite-v02")
     sub = parser.add_subparsers(dest="command", required=True)
+    chat = sub.add_parser("chat"); chat.add_argument("--session", default="main"); chat.add_argument("--model-snapshot")
     init = sub.add_parser("init"); init.add_argument("--root", required=True); init.add_argument("--primary", required=True); init.add_argument("--profile", choices=("local-conversation", "local-agent"), default="local-conversation")
     apply = sub.add_parser("apply"); apply.add_argument("--input", required=True)
     for command in ("turn", "controlled"):
@@ -36,6 +38,8 @@ def main(argv: list[str] | None = None) -> int:
         item = sub.add_parser(command); item.add_argument("--input", required=True)
     migrate = sub.add_parser("import-v01"); migrate.add_argument("--input", required=True); migrate.add_argument("--root", required=True); migrate.add_argument("--primary", required=True); migrate.add_argument("--profile", choices=("local-conversation", "local-agent"), default="local-conversation")
     args = parser.parse_args(argv)
+    if args.command == "chat":
+        return chat_main(args.workspace, args.session, args.model_snapshot)
     if args.command == "import-v01":
         _emit(import_v01(args.input, args.workspace, _load(args.root), _load(args.primary), profile=args.profile)); return 0
     runtime = LocalParasiteRuntime(args.workspace)

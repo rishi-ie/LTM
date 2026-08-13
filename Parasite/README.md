@@ -12,6 +12,20 @@ python -m parasite inspect --session session-a --workspace var/parasite-v02
 python -m parasite verify --workspace var/parasite-v02
 ```
 
+## Terminal chat
+
+From this repository, start a persistent local conversation with:
+
+```bash
+PYTHONPATH=Parasite/src:src .venv/bin/python -m parasite \
+  --workspace workspaces/my-parasite chat --session main
+```
+
+The first run creates the bundled local Root and Primary configuration. Qwen
+loads only when you send your first ordinary-language message; `/controlled`
+remains available if the model is unavailable. Use `/help` in chat for the
+safe terminal commands.
+
 The prior interface is preserved only under `python -m parasite legacy ...`.
 Use `legacy export-v01` followed by `import-v01` for an explicit v0.1 import;
 unmapped legacy records remain quarantined rather than silently reinterpreted.
