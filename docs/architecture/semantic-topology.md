@@ -1,8 +1,8 @@
 # LTM v1 Mumbrane Semantic Topology
 
-> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md).
+> Normative contract: [LTM-ARCH-1.4](architecture-lock-v2.md); [LTM-ARCH-1.3](architecture-lock-v1.md) is historical.
 
-This is the normative representation architecture for the first LTM build.
+This is the representation architecture used by the current Root-driven LTM build.
 LTM-R2 authorizes **Mumbrane IR v1** as the canonical future compiler target.
 The existing `ltm-field/2` implementation remains the verified execution and
 persistence bridge until the isolated Mumbrane codec is promoted into

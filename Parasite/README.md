@@ -33,9 +33,12 @@ unmapped legacy records remain quarantined rather than silently reinterpreted.
 The F1–F9 experiment packages remain separate evidence. See
 [`docs/architecture/architecture-lock-v2.md`](../docs/architecture/architecture-lock-v2.md).
 
-## Legacy v0.1 reference
+## Historical v0.1 compatibility (LTM-ARCH-1.2)
 
-Parasite is the persistent, modular runtime companion to LTM-ARCH-1.2. It has
+The following section is retained only for migration and compatibility. It is
+not the current Parasite architecture; Parasite 0.2 follows LTM-ARCH-1.4.
+
+Historically, Parasite was the persistent, modular runtime companion to LTM-ARCH-1.2. It had
 four replaceable components—compiler, field, optimizer, and decoder—around a
 small integrity kernel. Runtime data is stored under `var/` and is ignored.
 

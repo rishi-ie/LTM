@@ -1,6 +1,7 @@
 # Architecture documents
 
-- [Normative LTM-ARCH-1.3 lock](architecture-lock-v1.md)
+- [Normative LTM-ARCH-1.4 lock](architecture-lock-v2.md)
+- [Historical LTM-ARCH-1.3 lock](architecture-lock-v1.md)
 - [Mother Architecture thesis](mother-architecture.md) — canonical comprehensive explanatory companion
 - [Component internals](component-internals.md) — compiler, field, optimization, and decoder
 - [Canonical LTM v1 architecture](overview.md)
@@ -10,7 +11,8 @@
 - [Scaling laws](scaling-laws.md)
 - [FieldIR v1 compatibility contract](fieldir-v1.md)
 
-The architecture lock is normative. The Mother Architecture and component
+LTM-ARCH-1.4 is the current architecture lock. LTM-ARCH-1.3 is immutable
+historical evidence. The Mother Architecture and component
 internals are its protected explanatory companions. The other documents are explanatory views
 and background; experiment reports remain authoritative for measurements.
 
@@ -20,7 +22,8 @@ secondary descriptors rather than alternative architecture-size metrics.
 
 ## Post-L9 evidence status
 
-`LTM-ARCH-1.3` remains normative. PARASITE-P1 is a bounded prototype pass;
+`LTM-ARCH-1.4` is normative for Parasite 0.2. PARASITE-P1 is a bounded
+historical prototype pass;
 B1–B3 and L10 are negative results; L10.1 is development-only and authorized
 19 incorrect local-official answers; S1–S16 have no authoritative scaling
 measurements. G2.15–G2.17 safely failed independent raw-text coverage, and

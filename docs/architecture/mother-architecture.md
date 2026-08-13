@@ -7,6 +7,25 @@
 
 **Canonical explanatory companion to:** [LTM-ARCH-1.4](architecture-lock-v2.md)
 **Evidence cutoff:** 2026-08-13
+
+## Current reconciliation (LTM-ARCH-1.4)
+
+This explanatory architecture follows the normative Root-driven four-tier
+contract. The immutable kernel validates and verifies; Root Mumbranes define
+the compiler, topology, optimizer, resources, and disclosures; Primary defines
+identity and base policy; Weight is persistent reality knowledge; Secondary is
+session-scoped context and verified observations. The request path composes
+Primary + Weight + the selected Secondary overlay, then independently replays
+the result before realization.
+
+F5 is the trusted controlled mutation boundary. F6 remains a failed broad
+natural-language experiment, while F6.1 is its bounded safe-disagreement
+successor. F7 and F8 are separately confirmed tool and planning boundaries;
+F9 is bounded whole-stack evidence. Parasite 0.2 is usable locally but still
+has canonicalization debt because the terminal path imports qualified F6.1 →
+F5 → F4 experiment packages. The immediate roadmap is to consolidate those
+internals without changing their measured classifications; a full
+textbook/world-model demonstration remains unestablished.
 **Normative authority:** the architecture lock, registered configurations, and
 measured experiment reports  
 **Audience:** implementers, researchers, operators, and product decision-makers
@@ -1026,7 +1045,8 @@ proves the LTM architecture.
 
 ## 31. Final architectural statement
 
-LTM-ARCH-1.3 is a post-transformer energy-based latent architecture with an
+The Root-driven LTM-ARCH-1.4 architecture is a post-transformer energy-based
+latent architecture with an
 incomplete language boundary. Its strongest contribution is not a claim that
 one latent vector replaces reasoning. It is the separation of persistent
 semantic reality, exact topology, registered continuous influence, ephemeral

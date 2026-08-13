@@ -1,6 +1,6 @@
 {
   "schema_revision": "ltm-experiment-registry/1",
-  "evidence_cutoff": "2026-08-12",
+  "evidence_cutoff": "2026-08-13",
   "status_values": ["PASS", "CONTROLLED_PASS", "FAILED", "DEVELOPMENT_ONLY", "ADOPTED_PROVISIONAL", "UNCLASSIFIED", "PLANNED"],
   "experiments": [
     {"experiment_id":"MICRO-LTM-1","series":"MICRO","title":"Micro latent equilibrium","status":"FAILED","classification":"historical negative evidence","authority_level":"historical","package_path":"src/micro_ltm","test_path":"tests/micro_ltm","config_path":"configs/micro-ltm.json","specification_path":"docs/experiments/micro-ltm/01/specification.md","report_path":"docs/experiments/micro-ltm/01/report.md","authoritative_workspace":"workspaces/micro-ltm","predecessor":null,"successor":"MICRO-LTM-2","adopted_component":null,"claim_boundary":"early latent equilibrium study","known_limitations":"not a product reasoning path"},

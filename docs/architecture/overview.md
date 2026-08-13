@@ -1,11 +1,11 @@
 # LTM v1 — Canonical Architecture
 
-> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md). This overview is
-> a concise explanatory view.
+> Normative contract: [LTM-ARCH-1.4](architecture-lock-v2.md). This overview is
+> a concise explanatory view; [LTM-ARCH-1.3](architecture-lock-v1.md) is historical.
 
 ## Status
 
-This is the current post-transformer product architecture. Historical Infinity-2 prose remains
+This is the current Root-driven post-transformer product architecture. Historical Infinity-2 prose remains
 recoverable through repository history; experiment reports remain immutable
 evidence. The architecture is intentionally narrower than the long-term
 vision: it is the first buildable LTM with exact topology, numeric field state,

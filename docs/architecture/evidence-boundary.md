@@ -1,6 +1,6 @@
 # LTM v1 Evidence Boundary
 
-> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md).
+> Normative contract: [LTM-ARCH-1.4](architecture-lock-v2.md); [LTM-ARCH-1.3](architecture-lock-v1.md) is historical.
 
 The results ledger is the only status authority. Experiment reports remain the
 source of measured details. This document states what the architecture may

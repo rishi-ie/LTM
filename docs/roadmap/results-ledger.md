@@ -1616,7 +1616,8 @@ replay and process separation were not implemented.
 `S1`, `S2`, `S3`, `S4`, `S5`, `S6`, `S7`, `S8`, `S9`, `S10`, `S11`, `S12`,
 `S13`, `S14`, `S15`, and `S16` are development-only scaling implementations.
 There are no authoritative coefficients, pricing laws, or safe scaling
-envelopes. The normative architecture therefore remains `LTM-ARCH-1.3`.
+envelopes. The current normative architecture is `LTM-ARCH-1.4`; the 1.3
+statement in this historical ledger records the prior release boundary.
 
 ### L13 — Minimal-Mumbrane reasoning topology boundary
 
