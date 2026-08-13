@@ -1,8 +1,8 @@
 # Latent Topology Models — Vision
 
-> **Architecture:** `LTM-ARCH-1.3`
+> **Architecture:** `LTM-ARCH-1.4` — [normative release lock](docs/architecture/architecture-lock-v2.md)
 >
-> **Vision recorded:** 2026-08-10
+> **Vision recorded:** 2026-08-10; release boundary updated 2026-08-13
 >
 > **Status:** architectural direction, not a capability claim
 
@@ -34,6 +34,10 @@ User prompt
 → decoder
 → natural-language response
 ```
+
+An exploratory four-tier successor is documented in the
+[LTM-ARCH-1.4 Root-Mumbrane proposal](docs/architecture/root-mumbrane-proposal-v1.md).
+It is not a revision of this normative vision or a capability claim.
 
 The core idea is simple:
 
@@ -266,6 +270,13 @@ this vision:
 - safe failure and abstention in several raw-text compiler experiments;
 - local source-faithful text and exact-mathematics compilation mechanisms.
 
+Since that earlier evidence, F1–F5 established the Root-driven structured
+runtime and controlled conversational bootstrap; F6 remains failed for broad
+natural conversation; F6.1 establishes its safe-disagreement successor; F7
+establishes confirmed local tools; F8 establishes bounded planning; and F9
+establishes bounded whole-stack composition. These are preserved experimental
+evidence, not a claim that every package is canonically consolidated.
+
 The experiments do not yet establish:
 
 - robust unrestricted text compilation;
@@ -275,8 +286,11 @@ The experiments do not yet establish:
 - complete cross-domain abstraction discovery;
 - general intelligence.
 
-`LTM-ARCH-1.3` therefore remains the normative architecture. This vision guides
-future implementation and experiments without promoting unmeasured capability.
+`LTM-ARCH-1.4` is therefore the sole current normative architecture for
+Parasite 0.2. The terminal prototype demonstrates a usable local bootstrap,
+while the full textbook/world-model demonstration remains future work. This
+vision does not promote unrestricted language, large-scale retrieval, cyclic
+optimization, broad knowledge, autonomous agency, consciousness, or AGI.
 
 ## 11. The next decisive demonstration
 

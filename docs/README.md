@@ -8,7 +8,8 @@ authority.
 
 - [LTM vision](../vision.md)
 - [Architecture index](architecture/README.md)
-- [Normative LTM-ARCH-1.3 lock](architecture/architecture-lock-v1.md)
+- [Normative LTM-ARCH-1.4 lock](architecture/architecture-lock-v2.md)
+- [Historical LTM-ARCH-1.3 lock](architecture/architecture-lock-v1.md)
 - [Mother Architecture thesis](architecture/mother-architecture.md)
 - [Compiler, field, optimization, and decoder internals](architecture/component-internals.md)
 - [Canonical LTM architecture](architecture/overview.md)
@@ -17,7 +18,7 @@ authority.
 - [Evidence boundary](architecture/evidence-boundary.md)
 - [Scaling laws and runtime metrics](architecture/scaling-laws.md)
 - [LTM-R1 compatibility contract](architecture/fieldir-v1.md)
-- [Parasite v0.1 persistent modular runtime](../Parasite/README.md)
+- [Parasite 0.2 interactive local runtime](../Parasite/README.md)
 
 ## Audits
 
@@ -40,7 +41,7 @@ authority.
 
 ## Limit studies
 
-- [Complete 75-experiment series summary](experiments/series-summary.md)
+- [Complete 94-experiment series summary](experiments/series-summary.md)
 - L1 frozen multihop capacity: [specification](experiments/limits/l01/specification.md) · [report](experiments/limits/l01/report.md) — observed grounded formal and opaque traversal capacity through 64 hops; not arbitrary mathematics
 - L2 controlled mathematical-language compilation: [specification](experiments/limits/l02/specification.md) · [report](experiments/limits/l02/report.md) — development-only
 - L3 controlled mathematical ingestion and replay: [specification](experiments/limits/l03/specification.md) · [report](experiments/limits/l03/report.md) — controlled indexed 45-step evidence
@@ -52,12 +53,17 @@ authority.
 - L9 compositional reasoning-policy equilibrium: [specification](experiments/limits/l09/specification.md) · [report](experiments/limits/l09/report.md) — `L9-A` reduced controlled-English signed-policy probe
 - L10 compiled benchmark knowledge: [specification](experiments/limits/l10/specification.md) · [report](experiments/limits/l10/report.md) — FAILED objective-law gate
 - L10.1 global-energy benchmark probe: [specification](experiments/limits/l10-1/specification.md) · [report](experiments/limits/l10-1/report.md) — DEVELOPMENT ONLY; not benchmark mastery
+- L11 fresh policy compilation: [specification](experiments/limits/l11/specification.md) · [report](experiments/limits/l11/report.md) — FAILED false-accept boundary
+- L12 compiler/policy bridge: [specification](experiments/limits/l12/specification.md) · [report](experiments/limits/l12/report.md) — DEVELOPMENT ONLY
+- L13 minimal-Mumbrane topology boundary: [specification](experiments/limits/l13/specification.md) · [report](experiments/limits/l13/report.md) — `L13-CORPUS`; explicit-topology ceiling only
+- P5, P9-R3, P12 and P13 reconciliation: [series summary](experiments/series-summary.md#9-prototype-and-benchmark-series)
 - [Post-L9 prototype, benchmark, and scaling reconciliation](experiments/series-summary.md#post-l9-evidence-reconciliation)
 - [Machine-readable experiment registry](experiments/registry.json)
 - [Human series index](experiments/README.md)
 
 ## Roadmap
 
+- [Parasite 0.2 next-session handoff](roadmap/parasite-0.2-handoff.md)
 - [Remaining gaps to a shipping LTM](roadmap/remaining-gaps.md)
 - [Falsifiable experiment program](roadmap/experiment-program.md)
 - [Cumulative results ledger](roadmap/results-ledger.md)

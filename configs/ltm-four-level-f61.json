@@ -1,0 +1,14 @@
+{
+  "experiment": "F6.1",
+  "revision": "f61-root/1",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "snapshot_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "minimum_probability": 0.9,
+  "minimum_margin": 0.1,
+  "minimum_logit_gap": 0.25,
+  "minimum_contrastive_probability": 0.9,
+  "minimum_contrastive_margin": 0.1,
+  "minimum_contrastive_logit_gap": 0.25,
+  "contrastive_required": true,
+  "clarification_permitted": true
+}

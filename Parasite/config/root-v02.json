@@ -1,0 +1,13 @@
+{
+  "root_template_revision": "parasite-root/0.2",
+  "profile_id": "local-conversation-v1",
+  "tenant_id": "local",
+  "reality_id": "default",
+  "tier_contracts": {
+    "primary": {"scope": "reality", "allowed_kinds": ["identity", "foundational_fact", "reasoning_policy", "conversation_policy"]},
+    "weight": {"scope": "reality", "allowed_kinds": ["fact", "rule"]},
+    "secondary": {"scope": "session", "allowed_kinds": ["fact", "rule", "response_preference", "observation"]}
+  },
+  "optimizer": {"lane": "signed_energy_v1", "candidate_threshold": 0.5, "alternative_margin": 0.1, "maximum_sweeps": 16},
+  "resource_limits": {"maximum_actions_per_plan": 3}
+}

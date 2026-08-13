@@ -1,0 +1,8 @@
+{
+  "package": "parasite-v0.5.1",
+  "recovery_type": "behavioral_source_reconstruction",
+  "oracle": "ignored __pycache__ bytecode present in the pre-existing workspace",
+  "source_identity_claim": false,
+  "bytecode_loader": "SourcelessFileLoader in an isolated test subprocess",
+  "qualified_boundary": "signed acyclic optimization; no document/compiler qualification"
+}

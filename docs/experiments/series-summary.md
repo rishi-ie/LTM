@@ -5,7 +5,7 @@
 > **Normative architecture:** [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md)
 > **Explanatory architecture:** [Mother Architecture](../architecture/mother-architecture.md)
 
-This document is the human-readable history of the 89 experiments registered at
+This document is the human-readable history of the 94 experiments registered at
 the evidence cutoff. The registry is the machine-readable status authority; the
 linked reports are the sole authority for measured results. A specification says
 what an experiment intended to test. It is never evidence that the test passed.
@@ -63,7 +63,9 @@ flowchart LR
     L10 --> L101["L10.1: development benchmark probe"]
     L101 --> L11["L11: fresh-policy false acceptance"]
     L11 --> L12["L12: local compiler/policy bridge"]
+    L12 --> L13["L13: minimal-topology corpus failure"]
     P1["P1: bounded Parasite acceptance"]
+    P12["P12: frozen-field topology absent"] --> P13["P13: request-local topology below gate"]
     B1["B1: ARC preflight failure"] --> B2["B2: handoff preflight failure"] --> B3["B3: prior completeness failure"] --> B4["B4: FOLIO fragment coverage failure"]
     S["S1–S16: scaling implementations, not measurements"]
     L9 --> A
@@ -209,11 +211,12 @@ product execution package whose evidence comes from the integration experiment.
 | **L10.1** — Global-energy benchmark-knowledge probe | DEVELOPMENT_ONLY | Generated accuracy was 1.00 only with both field knowledge and policy; local official results were Boolean 1.00, tracking 1.00, deduction 0.1467, with 19 incorrect authorized outputs. | Independent full-state/objective replay and process separation were absent, so this is not an authoritative benchmark result. | [Spec](limits/l10-1/specification.md) · [Report](limits/l10-1/report.md) |
 | **L11** — Fresh natural-language policy compilation | FAILED / `L11-B` | On 80 fresh-policy cases, MiniLM accepted one path-decay paraphrase as opposition disclosure and accepted six invalid policies; accepted-state agreement was 0.975. | Fresh natural-language policy text is not authorized to affect L9 optimization through this mapper. | [Spec](limits/l11/specification.md) · [Report](limits/l11/report.md) |
 | **L12** — Compiled topology and fresh-policy audit | DEVELOPMENT_ONLY / `L12-S` | The local bounded bridge reached exact fresh-versus-canonical L9 state agreement and exact formal replay. | Independently authored locked prose/policy evidence and historical I3 policy compatibility are absent. | [Spec](limits/l12/specification.md) · [Report](limits/l12/report.md) |
+| **L13** — Minimal-Mumbrane reasoning topology boundary | FAILED / `L13-CORPUS` | Tracks D/E with explicit or evaluator topology reached 1.00 on the generated panel; request-local discovery reached 0.115 and produced 75 incorrect accepts. | The independent blind panel was absent, so this is a corpus-integrity failure and generated ceiling evidence only. | [Spec](limits/l13/specification.md) · [Report](limits/l13/report.md) |
 
 The L-series chain is therefore:
 
 ```text
-L1 → L2 → L3 → L4 → L5 → L6 → L7 → L8 → L9 → L10 → L10.1 → L11 → L12
+L1 → L2 → L3 → L4 → L5 → L6 → L7 → L8 → L9 → L10 → L10.1 → L11 → L12 → L13
 ```
 
 It records a scientific course correction: from measuring exact search depth, to
@@ -226,6 +229,10 @@ geometry from a deterministic field-satisfaction law.
 |---|---|---|---|
 | **PARASITE-P1** — Bounded prototype acceptance | CONTROLLED_PASS / `PARASITE-P1-A` | 72/72 supplied-formal acyclic cases were exact with zero incorrect accepted conclusions. | [Spec](prototype/p01/specification.md) · [Report](prototype/p01/report.md) |
 | **A3P** — Semantic policy-compiler compatibility | CONTROLLED_PASS / `A3P-A` | On the frozen 80-case L9 panel, semantic policy-source retrieval reached 1.00 recall@10 and exact compilation reproduced the historical optimized state at 1.00 agreement. Exact policy text, not embeddings, remained instruction authority. | [Spec](prototype/a3p/specification.md) · [Report](prototype/a3p/report.md) |
+| **P5** — Controlled whole-pipeline vision probe | DEVELOPMENT_ONLY / `P5-S` | Controlled depth-20 mechanisms ran with perfect accepted precision, but accuracy was 0.772, coverage 0.715 and full-state agreement 0.572. | [Spec](prototype/p05/specification.md) · [Report](prototype/p05/report.md) |
+| **P9-R3** — Signed-energy optimizer recovery | DEVELOPMENT_ONLY / `P9-R3-S` | Runtime/reference agreement was 1.00 across 324 reconstructed cases and the linear panel reached 1,024 steps. The family-labelled fixtures reused linear topology, so mixed-family 256-hop capacity was not recovered. | [Spec](prototype/p09-r3/specification.md) · [Report](prototype/p09-r3/report.md) |
+| **P12** — Frozen Python-field prompt diagnostic | FAILED / `P12-F` | The immutable 8,192-unit field had 41 clamps, zero factors and zero ports; direct accuracy was 0.60 and multi-hop accuracy 0.00 while the evaluator ceiling was 1.00. The persisted semantic topology was the first boundary. | [Spec](prototype/p12/specification.md) · [Report](prototype/p12/report.md) |
+| **P13** — Request-local topology boundary | FAILED / `P13-R3-S` | Evidence-complete rate was 0.85, retrieval recall 0.9118 and exact-topology accuracy 1.00; all 34 M3 topology proposals were rejected, leaving discovered-topology accuracy 0.00. | [Spec](prototype/p13/specification.md) · [Report](prototype/p13/report.md) |
 | **B1** — ARC prior field | FAILED / `B1-PREFLIGHT-FAIL` | 5% shadow pass@2; public evaluation was not authorized. | [Spec](benchmarks/b01/specification.md) · [Report](benchmarks/b01/report.md) |
 | **B2** — ARC reasoning handoffs | FAILED / `B2-PREFLIGHT-FAIL` | All four shadow tracks were 0%; public evaluation was not authorized. | [Spec](benchmarks/b02/specification.md) · [Report](benchmarks/b02/report.md) |
 | **B3** — Comprehensive visual knowledge | FAILED / `B3-B` | Executable prior coverage was incomplete and zero macros were accepted; generated/shadow/public evaluation did not run. | [Spec](benchmarks/b03/specification.md) · [Report](benchmarks/b03/report.md) |
@@ -327,6 +334,14 @@ metrics remain in the linked reports.
 
 | Experiment | Series | Status | Classification |
 |---|---|---|---|
+| F1 | F | PASS | F1-A — ROOT FIELD CAUSALITY PASS |
+| F2 | F | PASS | F2-A — FOUR-TIER COMPOSITION PASS |
+| F3 | F | PASS | F3-A — ROOT-DRIVEN BOOTSTRAP PASS |
+| F4 | F | PASS | F4-A — DYNAMIC REALITY CONSTRUCTION PASS |
+| F5 | F | PASS | F5-A — CONTROLLED CONVERSATIONAL BOOTSTRAP PASS |
+| F6 | F | FAILED | F6-C — NATURAL CONVERSATIONAL BRIDGE NOT ESTABLISHED |
+| F7 | F | PASS | F7-A — CONTROLLED TOOL AUTHORITY PASS |
+| F8 | F | PASS | F8-A — BOUNDED DELEGATED PLANNING PASS |
 | MICRO-LTM-1 | MICRO | FAILED | historical negative evidence |
 | MICRO-LTM-2 | MICRO | FAILED | historical negative evidence |
 | MICRO-LTM-3 | MICRO | FAILED | MICRO-LTM-3-E |
@@ -393,8 +408,13 @@ metrics remain in the linked reports.
 | L10.1 | L | DEVELOPMENT_ONLY | incomplete verification harness; 19 incorrect authorized answers |
 | L11 | L | FAILED | L11-B fresh policy compiler false acceptance |
 | L12 | L | DEVELOPMENT_ONLY | L12-S local compiler/policy bridge evidence |
+| L13 | L | FAILED | L13-CORPUS independent-panel and discovery failure |
 | PARASITE-P1 | P | CONTROLLED_PASS | PARASITE-P1-A bounded prototype acceptance |
 | A3P | P | CONTROLLED_PASS | A3P-A semantic policy compatibility pass |
+| P5 | P | DEVELOPMENT_ONLY | P5-S controlled pipeline below gate |
+| P9-R3 | P | DEVELOPMENT_ONLY | P9-R3-S linear optimizer recovery only |
+| P12 | P | FAILED | P12-F persisted topology absent |
+| P13 | P | FAILED | P13-R3-S request-local topology below gate |
 | B1 | B | FAILED | B1-PREFLIGHT-FAIL |
 | B2 | B | FAILED | B2-PREFLIGHT-FAIL |
 | B3 | B | FAILED | B3-B visual representation/prior failure |

@@ -1,0 +1,9 @@
+{
+  "experiment_id": "F1",
+  "revision": "f1-root-field/1",
+  "seed_count": 8,
+  "causal_families": ["active_operators", "source_multiplier", "conjunction_mode", "path_decay", "alternative_margin", "candidate_threshold", "maximum_sweeps"],
+  "expected_causal_executions": 112,
+  "expected_total_executions": 192,
+  "offline": true
+}

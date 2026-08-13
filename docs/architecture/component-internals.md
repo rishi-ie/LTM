@@ -1,15 +1,18 @@
 # LTM Component Internals
 
 **Companion to:** [LTM Mother Architecture](mother-architecture.md)  
-**Normative authority:** [LTM-ARCH-1.3](architecture-lock-v1.md)
-**Evidence cutoff:** 2026-08-09
+**Normative authority:** [LTM-ARCH-1.4](architecture-lock-v2.md)
+
+**Historical lock:** [LTM-ARCH-1.3](architecture-lock-v1.md)
+**Evidence cutoff:** 2026-08-13
 
 This document explains the four principal runtime components: the compiler,
 latent dynamic field, latent optimization, and decoder. It uses the maturity
 labels **Validated**, **Provisional**, and **Planned** exactly as defined in the
 Mother Architecture.
 
-LTM-ARCH-1.3 defines these four components as a post-transformer core. A
+LTM-ARCH-1.4 defines these components within the Root/Primary/Weight/Secondary
+contract. A
 transformer may temporarily sit at either language boundary, but no transformer
 state is the persistent reality, the reasoning authority, or the verifier.
 

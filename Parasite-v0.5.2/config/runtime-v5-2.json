@@ -1,0 +1,11 @@
+{
+  "runtime_revision": "parasite-runtime/0.5.2-candidate",
+  "compiler_profile": "hybrid_m3_deterministic",
+  "optimizer_profile": "signed_energy_v0_5_1",
+  "model": "MiniMax-M3",
+  "maximum_m3_input_tokens": 2048,
+  "tenant_id": "parasite-lab",
+  "reality_id": "python-3.11-world",
+  "network_during_reasoning": 0,
+  "network_during_source_compilation_only": true
+}

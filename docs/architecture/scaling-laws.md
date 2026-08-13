@@ -1,7 +1,7 @@
 # LTM Scaling Laws and Runtime Metrics
 
 > This is non-normative background. The bounded current contract is
-> [LTM-ARCH-1.3](architecture-lock-v1.md).
+> [LTM-ARCH-1.4](architecture-lock-v2.md); 1.3 is historical.
 
 ## 1. Purpose and claim boundary
 

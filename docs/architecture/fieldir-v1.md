@@ -1,6 +1,7 @@
 # FieldIR v1 Compatibility Contract
 
-> Normative current architecture: [LTM-ARCH-1.3](architecture-lock-v1.md).
+> Current architecture: [LTM-ARCH-1.4](architecture-lock-v2.md). The
+> [LTM-ARCH-1.3](architecture-lock-v1.md) lock is historical.
 
 FieldIR v1 is the source-facing predecessor to the numeric `ltm-field/2`
 program. The canonical product architecture is documented in

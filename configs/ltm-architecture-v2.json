@@ -1,0 +1,34 @@
+{
+  "architecture_id": "LTM-ARCH-1.4",
+  "evidence_cutoff": "2026-08-13",
+  "normative_document": "docs/architecture/architecture-lock-v2.md",
+  "product_release": "Parasite 0.2.0",
+  "semantic_substrate": "mumbrane-ir/1",
+  "four_tiers": {
+    "root": "closed topology, compiler, optimizer, and capability profile configuration",
+    "primary": "reality-scoped identity and foundational conversational/reasoning policy",
+    "weight": "persistent reality-scoped reusable structured knowledge",
+    "secondary": "session-scoped structured context, observations, preferences, and task state"
+  },
+  "capability_profiles": {
+    "local-conversation": {"tools": false, "planning": false, "default": true},
+    "local-agent": {"tools": true, "planning": true, "confirmation_required": true}
+  },
+  "authority_rules": {
+    "root_can_execute_code": false,
+    "root_can_weaken_kernel_safety": false,
+    "neural_model_can_mutate_state": false,
+    "assistant_output_is_evidence": false,
+    "weight_requires_explicit_confirmation": true,
+    "tool_execution_requires_explicit_confirmation": true,
+    "cross_tenant_or_reality_inference": false
+  },
+  "evidence_series": ["F1", "F2", "F3", "F4", "F5", "F6.1", "F7", "F8", "F9"],
+  "known_limits": [
+    "bounded structured and controlled-language contracts only",
+    "no unrestricted natural-language understanding claim",
+    "closed local tools only; no shell, network, deletion, or autonomous execution",
+    "bounded acyclic reasoning and planning only",
+    "not an OS sandbox, production-security certification, consciousness, or AGI claim"
+  ]
+}

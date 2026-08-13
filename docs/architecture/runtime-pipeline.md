@@ -1,6 +1,6 @@
 # LTM v1 Runtime Pipeline
 
-> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md).
+> Normative contract: [LTM-ARCH-1.4](architecture-lock-v2.md); [LTM-ARCH-1.3](architecture-lock-v1.md) is historical.
 
 ## Compilation
 

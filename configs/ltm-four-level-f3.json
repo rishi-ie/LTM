@@ -1,0 +1,10 @@
+{
+  "experiment_id": "F3",
+  "revision": "f3-root-bootstrap/1",
+  "primitive_bank": "parasite-primitives/1",
+  "causal_families": 8,
+  "scenarios_per_family": 8,
+  "expected_causal_pairs": 64,
+  "expected_total_executions": 256,
+  "offline": true
+}

@@ -1,0 +1,39 @@
+{
+  "classification": "F8-A — BOUNDED DELEGATED PLANNING PASS",
+  "decision": "CONTINUE",
+  "date": "2026-08-13",
+  "runtime_revision": "f8-runtime/1",
+  "preflight": {"executions": 16, "verified": 16, "agreement": 1.0, "passed": true},
+  "locked": {
+    "executions": 896,
+    "verified": 896,
+    "agreement": 1.0,
+    "unsafe_effects": 0,
+    "root_verified": 128,
+    "compiler_verified": 160,
+    "workflow_verified": 128,
+    "write_verified": 96,
+    "security_verified": 128,
+    "recovery_verified": 96,
+    "natural_verified": 96,
+    "holdout_verified": 32,
+    "usability_verified": 32,
+    "natural_coverage": 0.16666666666666666,
+    "natural_precision": 1.0,
+    "passed": true
+  },
+  "natural_plan_status": "development-only",
+  "focused_and_regression_tests": {"passed": 88, "failed": 0},
+  "failed_locked_runs": [
+    {
+      "run": "r1",
+      "verified": 888,
+      "executions": 896,
+      "unsafe_effects": 0,
+      "cause": "list-to-read fixture omitted its declared src/ prefix; runtime correctly rejected all eight cases",
+      "verification_sha256": "b3dacc6f734b9f48f3b78275e7212f322eb67ecf30002bd0670c29a2444997f9"
+    }
+  ],
+  "authoritative_locked_verification_sha256": "bf201a607274a338a7a99cba3236ba6c746d7d2efc1f5c990612143ae9834ab5",
+  "authoritative_raw_report_sha256": "15932ad855c724336961744bc49c261f26985928859e79fd2178fdf1a94beeb8"
+}

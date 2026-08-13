@@ -1,0 +1,12 @@
+{
+  "python": "3.11",
+  "loader": "importlib.machinery.SourcelessFileLoader",
+  "files": {
+    "contracts.cpython-311.pyc": "99ce2baa317381a7e54ebf4cd8fde01f113bf92039dbd69fc8c66ceeb3574a55",
+    "energy.cpython-311.pyc": "6882440b4afceaaea39d8f9c6c5a6057bfb1948c0e59139475c885362e6daaa6",
+    "policy.cpython-311.pyc": "10727ce1f3c1cd18f94cb79f4ca44b82b03cbac2d0ca434d70aa5bd688d0cf03",
+    "reference.cpython-311.pyc": "feb1806111dd0259efea8055ed743b9d85fa21458b8c39b1faa949f13306df45"
+  },
+  "tracked": false,
+  "purpose": "test-only behavioral recovery oracle"
+}

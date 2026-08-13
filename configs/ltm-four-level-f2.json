@@ -1,0 +1,11 @@
+{
+  "experiment_id": "F2",
+  "revision": "f2-three-tier-composition/1",
+  "root_profile": "f2-fixed-root-v1",
+  "causal_families": 14,
+  "seeds_per_family": 8,
+  "expected_causal_pairs": 112,
+  "expected_total_executions": 320,
+  "canonical_tiers": ["root", "primary", "secondary", "weight"],
+  "offline": true
+}

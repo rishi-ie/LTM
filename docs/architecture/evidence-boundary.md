@@ -1,6 +1,6 @@
 # LTM v1 Evidence Boundary
 
-> Normative contract: [LTM-ARCH-1.3](architecture-lock-v1.md).
+> Normative contract: [LTM-ARCH-1.4](architecture-lock-v2.md); [LTM-ARCH-1.3](architecture-lock-v1.md) is historical.
 
 The results ledger is the only status authority. Experiment reports remain the
 source of measured details. This document states what the architecture may
@@ -134,6 +134,20 @@ do not require transformer state as reasoning authority.
   compilation and six invalid-policy false accepts. L12 is development-only
   local mathematical compiler/policy-bridge evidence; its independent locked
   prose/policy panel is absent. Neither changes L9's bounded authority.
+- L13 failed corpus independence and request-local discovery safety. Its
+  evaluator-supplied explicit-topology tracks reached 1.00 on generated cases,
+  but the discovery track produced 75 incorrect accepts and no independent
+  blind panel was completed. It does not establish emergent topology.
+- P5 is development-only controlled whole-pipeline evidence below its accuracy,
+  coverage and independent-state gates. P9-R3 recovers deterministic linear
+  signed-energy propagation through 1,024 steps, but not genuine mixed-family
+  topology capacity.
+- P12 found that the immutable 8,192-Mumbrane Python field persisted zero
+  factors and ports, preventing actual-field multi-hop execution. P13 showed a
+  1.00 exact-topology optimizer ceiling on a 40-case constructed panel, while
+  all M3 request-local topology proposals were rejected. These results localize
+  the boundary to semantic topology construction; they do not validate
+  real-document reasoning or unrestricted prompt compilation.
 - This is not benchmark mastery: it is bounded development evidence with an
   explicit unsafe-authorization failure.
 - S1–S16 have no authoritative measurements. No scaling coefficient, API price,
@@ -144,3 +158,10 @@ do not require transformer state as reasoning authority.
 The first LTM build must be able to abstain, quarantine, request confirmation,
 and expose provenance. It must not present the provisional compiler as a
 reliable unrestricted-language parser.
+## Parasite 0.2 release boundary
+
+Parasite 0.2 adopts the F1–F9 series only at its recorded boundaries: the
+default local profile is conversation-only, and the agent profile remains
+explicitly confirmed and closed. F6.1's safe disagreement result is not a
+claim of unrestricted natural-language understanding. The experimental source
+packages remain evidence, not runtime dependencies of the canonical product.

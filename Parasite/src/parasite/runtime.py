@@ -12,7 +12,7 @@ from parasite.contracts import CompileResult, IngestRequest, QueryRequest, Runti
 from parasite.decoder import decode
 from parasite.field import FieldStore
 from parasite.integrity import digest
-from parasite.optimizer import execute_exact, solve_equilibrium, verify_equilibrium
+from parasite.optimizer import execute_exact, solve_equilibrium, verify_equilibrium, SignedFactor, SignedInput, SignedPolicy, optimize_signed, verify_signed
 
 
 class ParasiteRuntime:
@@ -118,24 +118,60 @@ class ParasiteRuntime:
                     limits = self.config["equilibrium"]
                     if len(loaded.factors) > int(limits["maximum_factors"]):
                         return decode(disposition="incomplete_coverage", failures=("FACTOR_LIMIT_EXCEEDED",), trace=base_trace)
-                    equilibrium = solve_equilibrium(
-                        loaded.atoms, loaded.factors, assumption_atom_ids=assumptions,
-                        query_expression=query_expression, query_sort=query_sort, scope_key=request.scope_key,
-                        valid_at=request.valid_at, maximum_sweeps=int(limits["maximum_sweeps"]),
-                        confidence_threshold=float(limits["candidate_threshold"]), alternative_margin=float(limits["alternative_margin"]),
-                    )
-                    verification = verify_equilibrium(
+                    if request.profile_id == "signed_energy_v0_5_1":
+                        signed_factors = tuple(
+                            SignedFactor(
+                                item.body_id,
+                                "if_all_then",
+                                tuple(SignedInput(atom_id) for atom_id in item.input_atom_ids),
+                                SignedInput(item.outcome_atom_id, item.outcome_polarity),
+                                item.independent_source_key,
+                                item.weight,
+                            )
+                            for item in loaded.factors
+                        )
+                        signed_target = next((item.atom_id for item in loaded.atoms if item.expression == query_expression), query_expression)
+                        signed = optimize_signed(
+                            tuple(item.atom_id for item in loaded.atoms),
+                            signed_factors,
+                            assumptions=tuple(SignedInput(item) for item in assumptions),
+                            query_atom=signed_target,
+                            query_polarity=1,
+                            policy=SignedPolicy(alternative_margin=float(limits["alternative_margin"])),
+                            maximum_sweeps=int(limits["maximum_sweeps"]),
+                        )
+                        equilibrium = signed
+                    else:
+                        equilibrium = solve_equilibrium(
+                            loaded.atoms, loaded.factors, assumption_atom_ids=assumptions,
+                            query_expression=query_expression, query_sort=query_sort, scope_key=request.scope_key,
+                            valid_at=request.valid_at, maximum_sweeps=int(limits["maximum_sweeps"]),
+                            confidence_threshold=float(limits["candidate_threshold"]), alternative_margin=float(limits["alternative_margin"]),
+                        )
+                    if request.profile_id == "signed_energy_v0_5_1":
+                        verification = type("SignedVerification", (), {"verified": verify_signed(
+                            equilibrium,
+                            atoms=tuple(item.atom_id for item in loaded.atoms),
+                            factors=signed_factors,
+                            assumptions=tuple(SignedInput(item) for item in assumptions),
+                            query_atom=signed_target,
+                            policy=SignedPolicy(alternative_margin=float(limits["alternative_margin"])),
+                            maximum_sweeps=int(limits["maximum_sweeps"]),
+                        ), "failure_code": None, "certificate": (), "supporting_sources": (), "opposing_sources": ()})()
+                    else:
+                        verification = verify_equilibrium(
                         loaded.atoms, loaded.factors, equilibrium, assumptions=assumptions, query_expression=query_expression,
                         query_sort=query_sort, scope_key=request.scope_key, valid_at=request.valid_at,
-                    )
+                        )
                 except (KeyError, RuntimeError, ValueError) as exc:
                     return decode(disposition="verification_failed", failures=(str(exc),), trace=base_trace)
                 if not verification.verified:
                     result = decode(disposition="verification_failed", failures=(verification.failure_code or "VERIFY_FAILED",), trace=base_trace)
                 else:
                     selected = next((item for item in equilibrium.candidates if item.candidate_id == equilibrium.selected_candidate_id), None)
-                    claims = () if selected is None else (("not " if selected.polarity < 0 else "") + selected.expression,)
-                    alternatives = tuple(("not " if item.polarity < 0 else "") + item.expression for item in equilibrium.candidates) if equilibrium.disposition == "alternatives" else ()
+                    selected_label = None if selected is None else (self._label(loaded, selected.atom_id) if request.profile_id == "signed_energy_v0_5_1" else selected.expression)
+                    claims = () if selected_label is None else (("not " if selected.polarity < 0 else "") + selected_label,)
+                    alternatives = tuple(("not " if item.polarity < 0 else "") + (self._label(loaded, item.atom_id) if request.profile_id == "signed_energy_v0_5_1" else item.expression) for item in equilibrium.candidates) if equilibrium.disposition == "alternatives" else ()
                     tension = 0.0 if selected is None else selected.opposing_activation
                     result = decode(
                         disposition=equilibrium.disposition, claims=claims, alternatives=alternatives,

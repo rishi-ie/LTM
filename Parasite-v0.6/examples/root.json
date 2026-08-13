@@ -1,0 +1,1 @@
+{"tenant_id":"demo","reality_id":"demo","source_id":"root","source_text":"demo root","units":[{"tier":"root","kind":"config","payload":{"opcode":"primary_weight","value":1.0}},{"tier":"root","kind":"config","payload":{"opcode":"weight_weight","value":0.8}}]}

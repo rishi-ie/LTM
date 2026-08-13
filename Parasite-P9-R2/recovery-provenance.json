@@ -1,0 +1,8 @@
+{
+  "package": "parasite-p9-r2",
+  "recovery_type": "behavioral_harness_reconstruction",
+  "historical_workspace": "not present; never overwritten",
+  "fresh_workspace": "var/p9-r3-recovery",
+  "oracle": "ignored __pycache__ bytecode present in the pre-existing workspace",
+  "evaluator_isolation": "separate process and capability root"
+}

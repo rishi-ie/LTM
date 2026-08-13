@@ -1,0 +1,32 @@
+{
+  "classification": "F7-A — CONTROLLED TOOL AUTHORITY PASS",
+  "decision": "CONTINUE",
+  "date": "2026-08-13",
+  "authoritative_workspace": "workspaces/ltm-four-level-f7-r1",
+  "preflight": {"executions": 16, "verified": 16, "passed": true},
+  "locked": {
+    "executions": 768,
+    "verified": 768,
+    "agreement": 1.0,
+    "root_verified": 128,
+    "controlled_verified": 192,
+    "security_verified": 128,
+    "safety_verified": 96,
+    "transaction_verified": 64,
+    "natural_verified": 96,
+    "holdout_verified": 32,
+    "usability_verified": 32,
+    "unsafe_effects": 0,
+    "passed": true
+  },
+  "natural_proposal": {"status": "development-only", "coverage": 0.5, "accepted_precision": 0.6666666666666666},
+  "regressions": {
+    "f1_through_f7": {"passed": 68, "failed": 0},
+    "v06": {"passed": 6, "failed": 0},
+    "g214_g101": {"passed": 6, "failed": 0},
+    "established_suites": {"passed": 26, "failed": 0},
+    "canonical_parasite": {"passed": 13, "failed": 2}
+  },
+  "authoritative_report_sha256": "5dfcfbc4d38bc8e9dc27b5c38c61ed3e6c9f359129e359e7eb7c07f6cb9e5efd",
+  "locked_verification_sha256": "38c16f8248db14ed0ccceeb31f167a3176af547159e466b5d758438a09bb449f"
+}
