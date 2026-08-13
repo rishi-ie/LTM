@@ -1,0 +1,4 @@
+[project]
+name = "parasite-v051"
+version = "0.5.1"
+requires-python = ">=3.11"

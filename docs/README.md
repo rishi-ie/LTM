@@ -8,7 +8,8 @@ authority.
 
 - [LTM vision](../vision.md)
 - [Architecture index](architecture/README.md)
-- [Normative LTM-ARCH-1.3 lock](architecture/architecture-lock-v1.md)
+- [Normative LTM-ARCH-1.4 lock](architecture/architecture-lock-v2.md)
+- [Historical LTM-ARCH-1.3 lock](architecture/architecture-lock-v1.md)
 - [Mother Architecture thesis](architecture/mother-architecture.md)
 - [Compiler, field, optimization, and decoder internals](architecture/component-internals.md)
 - [Canonical LTM architecture](architecture/overview.md)
@@ -17,7 +18,7 @@ authority.
 - [Evidence boundary](architecture/evidence-boundary.md)
 - [Scaling laws and runtime metrics](architecture/scaling-laws.md)
 - [LTM-R1 compatibility contract](architecture/fieldir-v1.md)
-- [Parasite v0.1 persistent modular runtime](../Parasite/README.md)
+- [Parasite 0.2 interactive local runtime](../Parasite/README.md)
 
 ## Audits
 
@@ -62,6 +63,7 @@ authority.
 
 ## Roadmap
 
+- [Parasite 0.2 next-session handoff](roadmap/parasite-0.2-handoff.md)
 - [Remaining gaps to a shipping LTM](roadmap/remaining-gaps.md)
 - [Falsifiable experiment program](roadmap/experiment-program.md)
 - [Cumulative results ledger](roadmap/results-ledger.md)

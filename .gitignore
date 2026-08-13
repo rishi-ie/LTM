@@ -34,3 +34,18 @@ Parasite-G2-22/var/
 # Operating-system metadata.
 .DS_Store
 .env.local
+
+# Local unregistered experiment inventory. These source trees are preserved in
+# the working folder but are not part of the architecture/release evidence.
+Parasite-G2-25/
+Parasite-P2/
+Parasite-P3/
+Parasite-P9-M1/
+
+# Generated workspaces for reconciled prototype evidence; durable summaries
+# live under docs/experiments/.
+Parasite-L13/var/
+Parasite-P5/var/
+Parasite-P12/var/
+Parasite-P13/var/
+Parasite-P9-R2/var/

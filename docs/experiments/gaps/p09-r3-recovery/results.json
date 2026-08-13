@@ -1,0 +1,12 @@
+{
+  "classification": "P9-R3-S",
+  "cases": 324,
+  "runtime_reference_accuracy": 1.0,
+  "atom_state_agreement": 1.0,
+  "objective_agreement": 1.0,
+  "family_labelled_safe_depth": 256,
+  "linear_safe_depth": 1024,
+  "linear_depths_measured": [512, 768, 1024],
+  "canonical_promotion": false,
+  "limitation": "reconstructed family-labelled cases are not yet independently recovered historical family constructors"
+}

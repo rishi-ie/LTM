@@ -15,7 +15,7 @@ separately.
 
 1. [LTM vision](vision.md)
 2. [Documentation index](docs/README.md)
-3. [Normative LTM-ARCH-1.3 lock](docs/architecture/architecture-lock-v1.md)
+3. [Normative LTM-ARCH-1.4 lock](docs/architecture/architecture-lock-v2.md)
 4. [Mother Architecture thesis](docs/architecture/mother-architecture.md)
 5. [Component internals](docs/architecture/component-internals.md)
 6. [Experiment-series evidence compendium](docs/experiments/series-summary.md)
@@ -23,12 +23,13 @@ separately.
 8. [Semantic topology representation](docs/architecture/semantic-topology.md)
 9. [LTM v1 build plan](docs/roadmap/ltm-v1-build-plan.md)
 10. [Authoritative results ledger](docs/roadmap/results-ledger.md)
-11. [Parasite v0.1 persistent modular runtime](Parasite/README.md)
+11. [Parasite 0.2 interactive local runtime](Parasite/README.md)
 12. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
 13. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
 14. [Parasite-A3 semantic policy-compatibility experiment](docs/experiments/prototype/a3p/report.md)
 15. [Candidate Parasite v0.2 runtime](Parasite-v0.2/README.md)
 16. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
+17. [Parasite 0.2 next-session handoff](docs/roadmap/parasite-0.2-handoff.md)
 
 Current status: G1, G3–G9, G10.1, and G11–G13 pass on their registered
 controlled boundaries. G2 is engineering-complete through a modular boundary:
@@ -103,7 +104,8 @@ while Mumbrane IR is promoted from its isolated validated package.
 - `src/topology_*` and `src/micro_ltm*` — independent historical experiments;
 - `tests/` — tests matching each source package;
 - `configs/` — one frozen configuration per experiment;
-- `Parasite/` — the persistent four-component prototype runtime and its tests;
+- `Parasite/` — the canonical Parasite 0.2 local runtime and terminal chat;
+- `src/ltm_four_level_f1/`–`src/ltm_four_level_f9/` — preserved four-tier experiment evidence and the currently qualified chat implementation source;
 - `Parasite-L8/` — isolated compiled-policy equilibrium experiment (state ignored);
 - `Parasite-L9/` — isolated compositional signed-policy equilibrium experiment (state ignored);
 - `Parasite-A3/` — isolated semantic-index and A3P policy-compatibility audit (state ignored);
