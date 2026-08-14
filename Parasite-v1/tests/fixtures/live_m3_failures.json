@@ -1,0 +1,35 @@
+{
+  "revision": "sanitized-observed-m3/1",
+  "cases": [
+    {
+      "id": "document-incorrect-offsets",
+      "role": "document",
+      "source": "If condition alpha is present, the resulting state is beta.",
+      "expected": "unique-exact-v1",
+      "notes": "Text is exact but provider offsets are intentionally outside the span."
+    },
+    {
+      "id": "prompt-incorrect-end",
+      "role": "prompt",
+      "source": "Given condition alpha, what resulting state follows?",
+      "expected": "unique-exact-v1",
+      "notes": "Start and goal text are exact while one end offset is wrong."
+    },
+    {
+      "id": "optional-empty-context",
+      "role": "document",
+      "expected": "OPTIONAL_CONTEXT_DROPPED"
+    },
+    {
+      "id": "ambiguous-repeated-text",
+      "role": "document",
+      "source": "alpha and alpha.",
+      "expected": "GROUNDING_AMBIGUOUS_TEXT"
+    },
+    {
+      "id": "malformed-repair",
+      "role": "document",
+      "expected": "COMPILER_SCHEMA_INVALID"
+    }
+  ]
+}

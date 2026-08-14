@@ -1,0 +1,99 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from parasite_v1.contracts import FlowProblem, PromptBoundary, RootProgram, SourceSpan
+from parasite_v1.field import LoadedMumbrane
+from parasite_v1.optimizer import (
+    build_problem,
+    finite_difference,
+    gradient,
+    optimize,
+    project_simplex,
+)
+from parasite_v1.verifier import solve_oracle
+
+ROOT = Path(__file__).resolve().parents[1] / "config" / "root-v1.json"
+ROOT_V3 = Path(__file__).resolve().parents[1] / "config" / "root-v3.json"
+
+
+def problem() -> FlowProblem:
+    return FlowProblem(
+        "case", ("a", "b", "c"), np.array([1.0, 0.0, 0.0]),
+        np.array([0.0, 0.0, 1.0]),
+        np.array([[-4.0, 1.0, -4.0], [-4.0, -4.0, 1.0], [-4.0, -4.0, -4.0]]),
+        4, 4.0, 1.0, 0.15,
+    )
+
+
+def test_simplex_and_gradient() -> None:
+    projected = project_simplex(np.array([-1.0, 0.2, 2.0]))
+    assert np.isclose(projected.sum(), 1.0) and np.all(projected >= 0)
+    values = np.full((3, 3), 1 / 3, dtype=np.float64)
+    assert np.allclose(gradient(problem(), values), finite_difference(problem(), values), atol=1e-5)
+
+
+def test_optimizer_and_independent_oracle_select_connected_path() -> None:
+    root = RootProgram.load(ROOT)
+    result = optimize(problem(), root)
+    oracle = solve_oracle(problem())
+    assert result.selected_path == oracle.optimum_path == (0, 1, 2)
+    assert oracle.verified
+    accepted = [step.energy for step in result.trace if step.accepted]
+    assert all(np.isfinite(accepted))
+
+
+def test_oracle_rejects_repeated_layered_path() -> None:
+    cyclic = FlowProblem(
+        "cycle", ("a", "b"), np.array([1.0, 0.0]), np.array([1.0, 0.0]),
+        np.array([[-4.0, 1.0], [1.0, -4.0]]), 4, 4.0, 10.0, 0.0,
+    )
+    assert "UNSUPPORTED_CYCLE" in solve_oracle(cyclic).failure_codes
+
+
+def test_oracle_abstains_when_start_and_goal_have_no_bridge() -> None:
+    disconnected = FlowProblem(
+        "missing", ("a", "b"), np.array([1.0, 0.0]), np.array([0.0, 1.0]),
+        np.full((2, 2), -4.0), 4, 4.0, 1.0, 0.15,
+    )
+    certificate = solve_oracle(disconnected)
+    assert not certificate.verified
+    assert certificate.failure_codes == ("NO_SATISFIABLE_PATH",)
+
+
+def test_v3_requires_exact_identity_before_vector_compatibility() -> None:
+    vector = np.zeros(384, dtype=np.float32)
+    vector[0] = 1.0
+    span = SourceSpan(0, 1, 0, 1, "x")
+
+    def mumbrane(identifier: str, inbound_key: str, outbound_key: str) -> LoadedMumbrane:
+        return LoadedMumbrane(
+            mumbrane_id=identifier, source_id=identifier, source_sha256="0" * 64,
+            tier="weight", session_id=None, segment=span, content=vector,
+            inbound=vector[None, :], outbound=vector[None, :],
+            context=np.zeros((0, 384), dtype=np.float32), authority=1.0,
+            confidence=1.0, directional_evidence_eligible=True,
+            polarity="positive", modality="conditional",
+            inbound_identity_texts=("in",), outbound_identity_texts=("out",),
+            inbound_identity_keys=(inbound_key,), outbound_identity_keys=(outbound_key,),
+        )
+
+    prompt = PromptBoundary(
+        "identity", "0" * 64, "x", (span,), (span,), (), "global", None, (),
+        "brief", "1" * 64,
+    )
+    root = RootProgram.load(ROOT_V3)
+    mismatched = build_problem(
+        root, prompt, (mumbrane("a", "start", "bridge-a"),
+                       mumbrane("b", "bridge-b", "goal")),
+        vector[None, :], vector[None, :],
+    )
+    assert mismatched.compatibility[0, 1] < 0
+    matched = build_problem(
+        root, prompt, (mumbrane("a", "start", "bridge"),
+                       mumbrane("b", "bridge", "goal")),
+        vector[None, :], vector[None, :],
+    )
+    assert matched.compatibility[0, 1] == 1.0
