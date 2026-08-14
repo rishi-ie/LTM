@@ -5,6 +5,11 @@ contracts, codec, source-archive split, and canonical intake adapters. Under
 the current architecture, FieldIR v2 is the implemented packed execution
 bridge derived from the exact semantic substrate.
 
+`ltm/compiler/` is an isolated Root-conditioned compiler research package. It
+may propose topology, but canonical validation and transactional publication
+remain outside the learned proposal boundary. Its qualification is tracked by
+the development-only LTM-I2.x integration family.
+
 `ltm_r2/` is the isolated validated Mumbrane IR v1 candidate. It is the
 canonical future compiler target, but it is not yet promoted into `ltm/`.
 
@@ -28,6 +33,9 @@ are recorded in the [architecture lock](../docs/architecture/architecture-lock-v
 39-schema executable bank, exact proposal enumeration, a compact proposal/value
 kernel and evaluator-separated replay. It failed its pre-lock proposal-learning
 gate and is not an adopted runtime component.
+
+`ltm_i2/` and `ltm_vnm0/` are isolated development harnesses for LTM-I2.x and
+VNM-0. They do not alter the canonical product path or the LTM-ARCH-1.4 lock.
 
 The machine-readable ownership and status index is
 [`docs/experiments/registry.json`](../docs/experiments/registry.json). New

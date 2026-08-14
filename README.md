@@ -17,19 +17,20 @@ separately.
 2. [Documentation index](docs/README.md)
 3. [Normative LTM-ARCH-1.4 lock](docs/architecture/architecture-lock-v2.md)
 4. [Mother Architecture thesis](docs/architecture/mother-architecture.md)
-5. [Component internals](docs/architecture/component-internals.md)
-6. [Experiment-series evidence compendium](docs/experiments/series-summary.md)
-7. [Experiment series registry](docs/experiments/README.md)
-8. [Semantic topology representation](docs/architecture/semantic-topology.md)
-9. [LTM v1 build plan](docs/roadmap/ltm-v1-build-plan.md)
-10. [Authoritative results ledger](docs/roadmap/results-ledger.md)
-11. [Parasite 0.2 interactive local runtime](Parasite/README.md)
-12. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
-13. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
-14. [Parasite-A3 semantic policy-compatibility experiment](docs/experiments/prototype/a3p/report.md)
-15. [Candidate Parasite v0.2 runtime](Parasite-v0.2/README.md)
-16. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
-17. [Parasite 0.2 next-session handoff](docs/roadmap/parasite-0.2-handoff.md)
+5. [Best-evidenced equilibrium target](docs/architecture/best-equilibrium.md)
+6. [Component internals](docs/architecture/component-internals.md)
+7. [Experiment-series evidence compendium](docs/experiments/series-summary.md)
+8. [Experiment series registry](docs/experiments/README.md)
+9. [Semantic topology representation](docs/architecture/semantic-topology.md)
+10. [LTM v1 build plan](docs/roadmap/ltm-v1-build-plan.md)
+11. [Authoritative results ledger](docs/roadmap/results-ledger.md)
+12. [Parasite 0.2 interactive local runtime](Parasite/README.md)
+13. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
+14. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
+15. [Parasite-A3 semantic policy-compatibility experiment](docs/experiments/prototype/a3p/report.md)
+16. [Candidate Parasite v0.2 runtime](Parasite-v0.2/README.md)
+17. [Post-L9 evidence reconciliation](docs/experiments/series-summary.md#post-l9-evidence-reconciliation)
+18. [Parasite 0.2 next-session handoff](docs/roadmap/parasite-0.2-handoff.md)
 
 Current status: G1, G3–G9, G10.1, and G11–G13 pass on their registered
 controlled boundaries. G2 is engineering-complete through a modular boundary:
@@ -101,6 +102,10 @@ while Mumbrane IR is promoted from its isolated validated package.
 
 - `docs/` — architecture, audits, roadmap, specifications, and bounded reports;
 - `src/ltm/` — the product-foundation numeric field contracts and adapters;
+- `src/ltm/compiler/` — proposal-only Root-conditioned compiler research,
+  validated before any transaction can be published;
+- `src/ltm_i2/` and `src/ltm_vnm0/` — isolated development-only integration
+  and vector-native experiment harnesses;
 - `src/topology_*` and `src/micro_ltm*` — independent historical experiments;
 - `tests/` — tests matching each source package;
 - `configs/` — one frozen configuration per experiment;
@@ -114,7 +119,9 @@ while Mumbrane IR is promoted from its isolated validated package.
 - `Parasite-B1/`–`Parasite-B4/` — failed benchmark development probes (state ignored);
 - `Parasite-P5/`, `Parasite-P9-R2/`, `Parasite-P12/`, and `Parasite-P13/` — reconciled local prototype evidence; linked reports define the exact bounded claims;
 - `Parasite-L13/` — failed minimal-Mumbrane topology study; generated explicit-topology ceiling only;
-- `Parasite-v0.3/`–`Parasite-v0.5.2/` and other unregistered `P2`–`P11` packages — candidate/development inventory unless a durable registry report says otherwise;
+- `Parasite-v0.3/`–`Parasite-v0.5.2/`, `Parasite-v0.7/`, and other unregistered
+  `P2`–`P11` packages — candidate/development inventory unless a durable
+  registry report says otherwise;
 - `Parasite-Scale/` — unmeasured scaling-law implementations;
 - `workspaces/` — ignored local suites, manifests, checkpoints, and raw runs.
 

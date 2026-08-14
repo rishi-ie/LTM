@@ -22,3 +22,8 @@ Passing these tests does not override L4's measured development failure.
 
 `tests/ltm/` also owns repository-level checks for the architecture manifest,
 experiment registry, ignored artifact boundaries, and canonical environment.
+
+`tests/ltm_compiler/`, `tests/ltm_i2/`, and `tests/ltm_vnm0/` cover the
+proposal compiler, Root-conditioned integration, and VNM-0 experimental
+harnesses. Their results are implementation checks only; LTM-I2.x remains
+development-only and VNM-0 is pre-registered until its frozen evaluation runs.

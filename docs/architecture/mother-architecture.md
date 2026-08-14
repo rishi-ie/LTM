@@ -26,6 +26,19 @@ has canonicalization debt because the terminal path imports qualified F6.1 →
 F5 → F4 experiment packages. The immediate roadmap is to consolidate those
 internals without changing their measured classifications; a full
 textbook/world-model demonstration remains unestablished.
+
+### Selected target: Frontier-LLM-to-BEA pipeline
+
+This document additionally specifies a **selected target architecture** for
+that future pipeline. A Frontier LLM may propose grounded Mumbrane structure at
+document, request/policy, and authorized-realization boundaries. It is never
+persistence, factual, optimization, verification, or Root authority. The
+target combines validated L7 fixed equilibrium with the L9 request-scoped
+policy overlay; its detailed state contract is
+[Best-Evidenced Equilibrium Architecture](best-equilibrium.md). This is a
+design assembled from bounded evidence, not a new experiment or a change to
+the 1.4 lock.
+
 **Normative authority:** the architecture lock, registered configurations, and
 measured experiment reports  
 **Audience:** implementers, researchers, operators, and product decision-makers
@@ -74,6 +87,13 @@ Transformers, when present, are transitional boundary adapters: they may assist
 semantic compilation or paraphrase an already authorized bundle. Their hidden
 state, attention, logits, and pretrained weights are never the persistent
 reality, a reasoning authority, a factual authority, or a verifier.
+
+The selected target makes those adapters explicit. A sealed Frontier LLM
+document compiler proposes typed source-grounded structure; a separate request
+compiler proposes immutable request Mumbranes and an allowlisted policy
+overlay; and a decoder proposes language from an authorized bundle. None of
+the three may write the field or run inside exact execution, equilibrium,
+coverage certification, or independent replay.
 
 The present architecture has two reasoning lanes:
 
@@ -289,6 +309,12 @@ flowchart TB
 | Vector/geometry | continuous bundles and sidecars | verified embedding builds | authorize facts or change exact roles |
 | Request/execution | anchor, frontier, proof/equilibrium state, trace | ephemeral operations | become persistent truth without a new transaction |
 
+Frontier LLMs are capability-restricted adapters to these planes, not a sixth
+authority plane. The document compiler may emit a candidate proposal for the
+substrate; the request compiler may emit an immutable anchor and policy;
+the decoder may emit surface text. Deterministic validation, atomic commit,
+execution, verification, and authorization remain in their listed planes.
+
 ## 7. Mumbrane IR v1
 
 ### 7.1 Universal record
@@ -412,11 +438,30 @@ sequenceDiagram
   on narrow grammars.
 - **Planned:** unrestricted semantic segmentation and reasoning compilation.
 
+#### Frontier LLM target lane
+
+**Selected target; planned evidence boundary.** A provider-agnostic Frontier
+LLM receives an immutable `SourceEnvelope` and a sealed compilation schema. It
+returns a `CompilerProposal` containing source-grounded candidate content and
+operator Mumbranes, named directional ports, exact spans, context, identity
+links, confidence, alternatives, and opaque regions. It receives neither a
+future query nor evaluator answers, paths, or depth labels.
+
+The proposal is not a transaction and has no persistence capability. A
+deterministic canonicalizer and validator either construct one
+`ValidatedMumbraneTransaction` or return `clarification_required`, `opaque`,
+`incomplete_topology`, or `quarantine`. Validation never repairs a missing
+role, guessed identity, direction, polarity, or source span.
+
 ### 10.2 Atomic transaction
 
 The writer constructs units, ports, contexts, provenance, indexes, FieldIR
 factors, and vector references as one transaction. Any failed G1 relation,
 round trip, hash, sidecar, reality, or provenance check commits nothing.
+
+For a Frontier LLM proposal, the transaction also records the sealed model
+revision, compiler-profile revision, request/response artifact hashes, and
+provider fingerprint. These records are audit metadata, not semantic authority.
 
 ## 11. Persistent field organization
 
@@ -1325,6 +1370,15 @@ field execution. The anchor is immutable for the request lifetime. A widened
 frontier, changed proof state, or changed activation vector cannot rewrite its
 assumptions; a user modification creates a new request and hash.
 
+The selected Frontier LLM request compiler emits a `RequestProgram`, not a
+field mutation. It separates question target, signed assumptions, temporary
+session facts, reality/scope/time, constraints, policy instructions, and
+presentation instructions. Its `PolicyOverlay` may contain only Root-allowlisted
+source multipliers, path decay, thresholds, margins, soft-law selection, and
+budgets. It is bound to request, Root, reality, scope, and pinned snapshot
+hashes. Invalid policy interpretation returns `invalid_policy` or
+`clarification_required`; it cannot silently become a hidden optimizer rule.
+
 ### 34.2 Address resolution and frontier
 
 G3-style addressing maps exact identity, type, and permissible soft cues to
@@ -1378,6 +1432,13 @@ proof or equilibrium certificate, provenance, scope, time, conflicts, coverage,
 and permitted labels. It is the only semantic input to realization. A claim
 audit verifies every factual clause after rendering. The response may be stored
 as `ASSISTANT_RESPONSE`, but never becomes evidence merely by being repeated.
+
+The selected Frontier LLM decoder is a separate capability with access only to
+this authorized bundle and explicitly permitted archive quotations. It cannot
+read arbitrary Mumbranes, policy internals, optimizer state, or evaluator data.
+If its generated text fails claim, citation, required-disclosure, or
+authorization checks, the runtime returns a structured bundle or safe failure;
+it does not promote the rendering into evidence.
 
 ### 34.6 Failure and abstention flow
 
@@ -1800,6 +1861,15 @@ compiler separates heads, resolver evidence, and exact validation. The history
 of G2 failures shows that high average classification performance does not make
 directional false acceptance harmless.
 
+A Frontier LLM adds provider drift, unavailable-provider, response substitution,
+and prompt-injection risks. Source text is always data: it cannot select a
+model, alter Root policy, request persistence, or grant itself authority. Each
+call is sealed to an immutable source or request envelope; the most specific
+available model revision, compiler profile, request hash, response hash,
+fingerprint, token usage, and retry count are retained. Retries stay within
+Root limits, and exhaustion returns a typed compiler or request failure rather
+than a weaker unrecorded fallback.
+
 ### 37.3 Sidecar and packing attacks
 
 Vector sidecars can be truncated, reordered, substituted across realities, or
@@ -1863,6 +1933,12 @@ bundle. Unsupported factual clauses are removed or cause regeneration under a
 bounded policy. If the audit cannot certify the final text, a structured answer
 or safe abstention is returned. A fluent sentence is never preferred over a
 verified one.
+
+The selected Frontier LLM decoder is additionally forbidden from receiving
+unopened field contents, unverified activations, evaluator artifacts, or
+compiler instructions. It may quote only source spans authorized by the bundle.
+Generation is an untrusted proposal and has no retry path that expands factual
+authority.
 
 ### 37.8 Denial of service and resource exhaustion
 
@@ -1952,11 +2028,13 @@ flowchart LR
 
 The gateway authenticates tenant and reality ownership and supplies metadata
 that source text cannot override. Archive storage is append-oriented. Compiler
-workers may use models but have no write authority. The validator/writer has
-schema authority but no freedom to guess semantics. Runtime can read a pinned
-snapshot but cannot mutate persistent truth. Verification runs with a narrower
-capability set. Realization receives only authorized bundles and permitted
-labels.
+workers may use models but have no write authority. A Frontier LLM compiler is
+sealed to the source envelope, schema, and Root compiler profile; it has no
+query, evaluator, transaction, or persistence credentials. The
+validator/writer has schema authority but no freedom to guess semantics.
+Runtime can read a pinned snapshot but cannot mutate persistent truth.
+Verification runs with a narrower capability set and never calls an LLM.
+Realization receives only authorized bundles and permitted labels.
 
 ### 38.2 Tenant and reality ownership
 
@@ -2700,6 +2778,11 @@ internal evaluator data. A clarification response names missing or ambiguous
 public fields. Quarantine returns a stable failure class without disclosing
 sensitive internals.
 
+The selected target additionally returns compilation disposition, compiler
+artifact hash, compiler-profile revision, and model revision/fingerprint where
+source policy permits. These identify a sealed proposal artifact; they never
+make the provider output a trusted semantic record.
+
 ### 45.2 Supplied-semantics endpoint
 
 For controlled integrations, a caller can submit already segmented semantic
@@ -2758,6 +2841,11 @@ snapshot and profile. It separates semantic disposition from transport status:
 An `unknown` response may have HTTP 200 because it is a correct semantic result.
 Corrupt manifests or unauthorized access use appropriate error status.
 
+For the selected target, request responses additionally expose the compiled
+policy hash, frontier certificate status, equilibrium certificate status, and
+authorization hash. They never expose hidden model reasoning, evaluator-only
+data, or unrestricted field contents.
+
 ### 45.4 Clarification continuation
 
 A clarification result carries a continuation token bound to original source or
@@ -2788,6 +2876,12 @@ and certificate. It has no mutation capability and no compiler model. It returns
 pass/failure code, replay hash, verified claims, required disclosures, and
 resource accounting. External clients may verify exported certificates where
 schemas and source policy permit.
+
+The certificate contract distinguishes `FrontierCertificate` (opened units and
+factors, summary bounds, widening history, cumulative reads, and completeness)
+from `EquilibriumCertificate` (signed state hash, objective, residuals,
+convergence trace, policy hash, and supporting/opposing paths). Both are
+required for a BEA factual disposition.
 
 ### 45.8 Event and audit stream
 
@@ -3117,3 +3211,188 @@ The matrix is a compact acceptance oracle for product design reviews. New
 features add rows before implementation. If a proposed feature has no clear
 compiler disposition, field authority, verifier, and decoder behavior, it is
 not ready to cross the architecture boundary.
+
+## 48. Selected Frontier-LLM-to-BEA target pipeline
+
+This chapter specifies the complete target pipeline selected from the existing
+bounded evidence. It does not supersede LTM-ARCH-1.4, does not promote any
+Frontier LLM capability to validated status, and does not change historical
+experiment classifications. It is the contract-level target to test before a
+future lock revision.
+
+```mermaid
+flowchart TD
+    Source["Immutable source envelope"] --> Document["Frontier LLM document compiler\nproposal only"]
+    Document --> Validate["Deterministic validation + canonicalization"]
+    Validate --> Commit["Atomic Mumbrane / FieldIR commit"]
+    Commit --> Field["Pinned persistent field + indexes + summaries"]
+    Prompt["User prompt"] --> Request["Frontier LLM request/policy compiler\nimmutable RequestProgram"]
+    Request --> Frontier["Exact addressing + coverage-certified frontier"]
+    Field --> Frontier
+    Frontier --> Lane{"Exact or BEA lane"}
+    Lane --> Exact["G6 exact execution"]
+    Lane --> BEA["L7 signed equilibrium + L9 policy overlay"]
+    Exact --> Soft["Optional separate G7 reconciliation"]
+    BEA --> Verify["Independent state, path, objective, coverage replay"]
+    Soft --> Verify
+    Verify --> Bundle["AuthorizedResultBundle"]
+    Bundle --> Decoder["Frontier LLM authorized decoder\nproposal only"]
+    Decoder --> Audit["Claim, citation, and disclosure audit"]
+    Audit --> Response["Grounded response or typed failure"]
+```
+
+### 48.1 Authority chain
+
+```text
+Frontier LLM proposes semantics
+    → deterministic validator authorizes persistence
+
+vectors and summaries propose regions
+    → exact ports and coverage authorize frontier membership
+
+runtime proposes an exact or equilibrium state
+    → independent verifier authorizes a result
+
+Frontier LLM proposes language
+    → claim audit authorizes the response
+```
+
+No stage may skip the next authority boundary. In particular, a successful
+Frontier LLM call is not a successful compilation, a low objective is not an
+authorized claim, and fluent output is not evidence.
+
+### 48.2 Public artifacts
+
+| Artifact | Producer | Immutable contents | Authority boundary |
+| --- | --- | --- | --- |
+| `SourceEnvelope` | archive service | bytes, identity, source class, authority, reality/scope/time, encoding, content hash | source receipt only |
+| `CompilerProposal` | document compiler | sealed model metadata, grounded units/operators, directional ports, spans, context, identity links, confidence, alternatives, opaque regions | proposal only |
+| `ValidatedMumbraneTransaction` | canonicalizer/validator | canonical units, ports, coordinates, provenance, vector references, semantic/artifact hashes, validation record | atomic writer only |
+| `RequestProgram` | request compiler | target sort/property, signed clamps, reality/scope/time, session context, constraints, budgets | request-local only |
+| `PolicyOverlay` | request compiler + Root validator | allowlisted multipliers, decay, thresholds, margins, soft-law selection, hashes | dynamics only |
+| `FrontierCertificate` | addressing/coverage service | opened units/factors, summary bounds, cumulative reads, widening history, completeness, snapshot hash | execution eligibility |
+| `EquilibriumCertificate` | runtime | signed atom/factor/tension state hash, objective, residuals, trace, support/opposition paths, policy hash | verifier input only |
+| `AuthorizedResultBundle` | independent verifier | disposition, permitted claims, alternatives, opposition, provenance, citations, disclosures, authorization hash | decoder input only |
+
+### 48.3 Frontier LLM roles
+
+The same provider or model family may serve all three roles, but each role has
+separate credentials, system contract, inputs, schema, and audit log.
+
+#### Document compiler
+
+Input is one `SourceEnvelope`, its exact candidate spans, the active Root
+compiler profile, and the public Mumbrane schema. It does not receive a user
+query, expected answer, evaluator path, depth label, transaction credential, or
+field-write capability. It emits a `CompilerProposal` only.
+
+#### Request and policy compiler
+
+Input is one user request, selected profile, and permitted request context. It
+must classify question target, signed assumptions, temporary facts, constraints,
+reality/scope/time, policy instructions, and presentation instructions into a
+`RequestProgram`. It cannot write persistent Mumbranes. A policy must compile
+to an allowlisted `PolicyOverlay` or fail closed.
+
+#### Authorized decoder
+
+Input is one `AuthorizedResultBundle` plus explicitly permitted quotation spans.
+It cannot read arbitrary field state, source archives, optimizer activations,
+or evaluator data. It emits text that must pass a claim, citation, and required
+disclosure audit before release.
+
+### 48.4 Deterministic compilation gate
+
+The canonicalizer validates every proposed semantic operation before publication:
+
+1. source bytes, encoding, offsets, and hashes reproduce exactly;
+2. schema and opcode revisions are registered;
+3. content/operator kinds, port names, arity, ordinals, and directions are legal;
+4. polarity, modality, tenant, reality, scope, time, and lifecycle context agree;
+5. identity links and supersession targets are exact or deliberately unresolved;
+6. provenance, authority category, and source grouping are complete;
+7. optional vector rows match unit identity, dimensions, revision, and hashes;
+8. Mumbrane and FieldIR projections reproduce their exact signatures; and
+9. the complete transaction can commit atomically with indexes and summaries.
+
+The validator may reject or narrow authority; it never guesses a repair. The
+only outcomes are `validated`, `clarification_required`, `opaque`,
+`incomplete_topology`, or `quarantine`.
+
+### 48.5 Certified execution frontier
+
+The active frontier starts from exact query and clamp addresses, then contains
+all opened content Mumbranes, operator Mumbranes, ports, contextual masks,
+source groups, candidate outcomes, supporting factors, and opposing factors
+needed by the profile. Vectors and summary cells may suggest regions, but exact
+ports determine membership.
+
+The coverage service repeatedly widens while an unopened compatible region
+could change the authorized disposition. It returns a `FrontierCertificate`
+only when all answer-changing influence is opened or bounded. Otherwise the
+request returns `incomplete_frontier`; optimization is not run on an uncertified
+subset as though it were complete.
+
+### 48.6 BEA execution and policy
+
+For a certified compatible acyclic factor graph, the selected equilibrium is
+the L7 signed state with the L9 policy overlay:
+
+\[
+X_q=(x_+,x_-,f,t)
+\]
+
+Every applicable frontier factor participates jointly. The runtime does not
+select one path and discard alternatives. It computes all factor targets from a
+snapshot, aggregates support by independent source groups, retains positive and
+negative activation separately, computes tension, and evaluates the full
+registered objective after each proposal.
+
+The compiled policy may alter only allowlisted request-time factor weights:
+
+\[
+W_b=base_b\cdot authority_b\cdot confidence_b\cdot
+policyMultiplier_b\cdot pathDecay^{depth_b}
+\]
+
+It cannot alter persistent topology, exact applicability, Root laws, or
+provenance. The equilibrium is accepted only when state bounds, immutable
+clamps, equation residual, state change, objective change, coverage, and
+independent replay all pass. [Best-Evidenced Equilibrium Architecture](best-equilibrium.md)
+defines the detailed equations and evidence boundary.
+
+Exact registered operations stay in the G6 lane. G7 remains a separate
+projected-gradient reconciliation lane for declared continuous variables; it
+does not override exact conclusions or merge into BEA without new evidence.
+
+### 48.7 Required failure flow
+
+| Boundary | Failure | Required disposition |
+| --- | --- | --- |
+| document compiler | provider exhaustion, invalid schema, ungrounded span | `opaque`, clarification, or quarantine |
+| request compiler | ambiguous target or invalid policy | clarification or `invalid_policy` |
+| topology | missing/illegal operator or port | `incomplete_topology` or quarantine |
+| frontier | potential decisive region remains unopened | `incomplete_frontier` |
+| execution | unsupported cycle, residual, objective increase, sweep limit | `unsupported_cycle` or `incomplete_equilibrium` |
+| verification | state, objective, path, provenance, or coverage mismatch | quarantine |
+| realization | unsupported claim, citation, or disclosure | structured fallback or quarantine |
+
+### 48.8 Maturity and qualification
+
+The component evidence is deliberately narrower than the target pipeline:
+
+- **Validated:** LTM-R2 representation; G3–G5 controlled addressing and
+  coverage; G6 exact execution; G7 bounded soft reconciliation; L7 acyclic
+  depth-20 equilibrium; L9 controlled policy-conditioned signed equilibrium;
+  G9 verification; and G10.1 constrained realization.
+- **Selected target:** direct Mumbrane-native BEA with Frontier LLM proposal
+  adapters and one end-to-end authorized bundle.
+- **Planned:** raw Frontier LLM compiler reliability, arbitrary policy prose,
+  scaled certified equilibrium, cycles, branching completeness, long mixed
+  topology, provider operation, and production isolation.
+
+The qualification experiment for this target must freeze model revision,
+compiler profile, Root profile, fields, request panels, policy twins, and
+independent evaluator artifacts. It must separately report compiler integrity,
+frontier coverage, full-state equilibrium agreement, policy agreement, path
+validity, accepted precision, safe coverage, runtime, and cumulative reads.

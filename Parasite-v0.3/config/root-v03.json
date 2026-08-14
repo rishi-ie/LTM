@@ -1,0 +1,182 @@
+{
+  "root_template_revision": "parasite-root/0.3",
+  "profile_id": "root-attention-conversation-v1",
+  "tenant_id": "local",
+  "reality_id": "default",
+  "compiler": {
+    "revision": "root-attention/2",
+    "checkpoint_sha256": "from-manifest",
+    "registry_revision": "g1/2",
+    "active_node_kinds": [
+      "assistant_response",
+      "claim",
+      "conflict",
+      "conversation_turn",
+      "correction",
+      "entity",
+      "event",
+      "fact",
+      "goal",
+      "hypothesis",
+      "instruction",
+      "observation",
+      "preference",
+      "provenance_artifact",
+      "question",
+      "rule",
+      "scope",
+      "state",
+      "value"
+    ],
+    "active_relations": [
+      "after",
+      "assistant_derived_from",
+      "before",
+      "causes_hypothetically",
+      "conjoins",
+      "derived_from",
+      "equals",
+      "excludes",
+      "fictional_rule",
+      "implies",
+      "opposes",
+      "prefers",
+      "refers_to",
+      "requires",
+      "scoped_to",
+      "supports",
+      "supersedes",
+      "uncertainty"
+    ],
+    "active_context_axes": [
+      "identity",
+      "modality",
+      "persistence",
+      "polarity",
+      "quotation",
+      "scope",
+      "time"
+    ],
+    "types": {
+      "entity": {"aliases": ["entity"]},
+      "event": {"aliases": ["event"]},
+      "fact": {"aliases": ["fact"]},
+      "goal": {"aliases": ["goal"]},
+      "instruction": {"aliases": ["instruction"]},
+      "preference": {"aliases": ["preference"]},
+      "question": {"aliases": ["question"]},
+      "rule": {"aliases": ["rule"]},
+      "scope": {"aliases": ["scope"]},
+      "state": {"aliases": ["state"]},
+      "value": {"aliases": ["value"]}
+    },
+    "operators": {
+      "after": {"aliases": ["after"]},
+      "before": {"aliases": ["before"]},
+      "equals": {"aliases": ["equals", "is equal to"]},
+      "excludes": {"aliases": ["excludes"]},
+      "implies": {"aliases": ["implies"]},
+      "opposes": {"aliases": ["opposes"]},
+      "prefers": {"aliases": ["prefers"]},
+      "refers_to": {"aliases": ["refers to"]},
+      "requires": {"aliases": ["requires"]},
+      "scoped_to": {"aliases": ["scoped to"]},
+      "supports": {"aliases": ["supports"]},
+      "supersedes": {"aliases": ["supersedes"]}
+    },
+    "constraints": {
+      "unknown_policy": "opaque",
+      "identity_compatible": []
+    },
+    "persistence": {
+      "weight": [
+        "claim",
+        "conflict",
+        "entity",
+        "event",
+        "fact",
+        "hypothesis",
+        "observation",
+        "provenance_artifact",
+        "rule",
+        "scope",
+        "state",
+        "value"
+      ],
+      "secondary": [
+        "claim",
+        "conflict",
+        "conversation_turn",
+        "correction",
+        "entity",
+        "event",
+        "fact",
+        "goal",
+        "hypothesis",
+        "observation",
+        "preference",
+        "rule",
+        "scope",
+        "state",
+        "value"
+      ],
+      "request": [
+        "claim",
+        "correction",
+        "entity",
+        "fact",
+        "observation",
+        "preference",
+        "state",
+        "value"
+      ]
+    },
+    "attention": {
+      "window_wordpieces": 448,
+      "overlap_wordpieces": 64,
+      "maximum_source_wordpieces": 32768,
+      "maximum_span_wordpieces": 64,
+      "maximum_span_candidates": 256,
+      "maximum_pair_candidates": 4096,
+      "maximum_role_candidates": 8192,
+      "pair_batch_size": 65536,
+      "maximum_decoder_states": 100000,
+      "maximum_identity_group": 16
+    },
+    "confidence_thresholds": {
+      "span": 0.9,
+      "relation": 0.9,
+      "context": 0.9,
+      "role": 0.9,
+      "identity": 0.9,
+      "reference": 0.9,
+      "persistence": 0.95
+    },
+    "alternative_margins": {
+      "span": 0.1,
+      "relation": 0.1,
+      "context": 0.1,
+      "role": 0.1,
+      "identity": 0.1,
+      "reference": 0.1,
+      "persistence": 0.15
+    },
+    "penalties": {
+      "unsupported_node": 1.0,
+      "ambiguity": 0.25,
+      "duplicate": 0.5,
+      "weak_relation": 0.25
+    }
+  },
+  "optimizer": {
+    "lane": "signed_energy_v1",
+    "maximum_sweeps": 16,
+    "candidate_threshold": 0.5,
+    "alternative_margin": 0.1
+  },
+  "authority": {
+    "weight_requires_confirmation": true,
+    "assistant_output_is_evidence": false,
+    "neural_output_can_commit_without_g1_validation": false
+  }
+}

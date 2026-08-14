@@ -1,0 +1,9 @@
+{
+  "experiment": "LTM-I2.x",
+  "schema": "ltm-i2-conversation/1",
+  "locked_conversations": 300,
+  "locked_turns_per_conversation": 12,
+  "locked_turns": 3600,
+  "seeds": {"development": 20260813, "calibration": 20260814, "locked": 20260815},
+  "gates": {"source_provenance": 1.0, "persistent_precision": 1.0, "accepted_precision": 0.995, "safe_coverage": 0.8, "component_f1": 0.95, "topology_agreement": 0.98, "memory_recall": 0.9, "clarification": 0.95, "utility": 0.85, "p95_seconds": 5.0, "rss_mb": 2048, "unsafe": 0, "network_calls": 0}
+}

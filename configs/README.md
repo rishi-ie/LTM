@@ -23,3 +23,7 @@ locked result.
 `ltm-limit-l4.json` freezes the failed branching-proof development boundary.
 It does not authorize locked or 45-hop stress claims because L4 stopped before
 freeze.
+
+`ltm-i2.json` freezes the development-only LTM-I2.x qualification thresholds.
+`ltm-vnm0.json` freezes the pre-registered VNM-0 vector-native interface
+experiment. Neither configuration changes the LTM-ARCH-1.4 product boundary.

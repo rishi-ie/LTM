@@ -12,7 +12,7 @@ human-readable series history and cross-series decision trace.
 | G2.x | compiler research | G2.14 passes supplied-span conversation; G2.15–G2.17 safely failed independent raw-text coverage; G2.18 demonstrates source-faithful paragraph storage in development; G2.19 found its attention path non-causal; G2.20 measured bounded proposition indexing; G2.21 is exact mathematical source-compilation evidence; G2.22 failed its simple-element pilot; G2.23 failed dependency classification; G2.24 validated exact sentence storage but not retrieval or reasoning |
 | MICRO | early latent mechanisms | useful negative evidence; no latent-only correctness path adopted |
 | R | representation | LTM-R1 and LTM-R2 support numeric FieldIR/Mumbrane representation |
-| INTEGRATION | cross-component preservation | LTM-I1 validates confirmed FieldIR v2 through G3–G10.1 |
+| INTEGRATION | cross-component preservation | LTM-I1 validates confirmed FieldIR v2; LTM-I2.x is development-only Root-conditioned compiler and Parasite v0.3 qualification work |
 | I | latent inference | narrow traversal/formal-search evidence; no general latent-inference pass |
 | L | measured capacity limits | L1/L3 retain grounded indexed-hop evidence; L4, L11 and L13 failed; L5 is pending and unclassified; L6 and L12 are development-only; L7 passed the bounded fixed-law equilibrium probe |
 | P | isolated runtime and compatibility probes | PARASITE-P1 and A3P passed bounded formal-policy interfaces; P5 and P9-R3 are development evidence; P12 and P13 locate missing persisted/request-local topology boundaries |
@@ -81,6 +81,7 @@ neither the core nor
 the end-to-end lane executed; it is not benchmark evidence.
 
 Local `P2`–`P4`, `P6`–`P11` work not represented by the reconciled `P9-R3`
-entry, plus candidate runtimes v0.3, v0.4, v0.5 and v0.5.2, remain an
+entry, candidate runtimes v0.3, v0.4, v0.5, v0.5.2 and v0.7, and the
+pre-registered `VNM-0` vector-native experiment remain an
 unmeasured/development inventory wherever no durable final report is linked
 from the registry. Source trees and ignored workspaces are not evidence.

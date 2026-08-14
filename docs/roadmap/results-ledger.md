@@ -937,7 +937,38 @@ G2's compiler boundary is improved. It does not establish raw-language
 compilation, learned semantic geometry, free-form decoder naturalness,
 ontology completeness, production serving, or G15.
 
-## 23. LTM-R2 — Universal Mumbrane representation and configurable-topology audit
+## 23. F6.1 and F9 — calibrated conversation and persisted composition
+
+- F6.1: [specification](../experiments/four-level/f061/specification.md) ·
+  [report](../experiments/four-level/f061/report.md)
+- F9: [specification](../experiments/four-level/f09/specification.md) ·
+  [report](../experiments/four-level/f09/report.md)
+
+F6.1 passed its bounded safe-disagreement contract: it may propose an
+ordinary-English interpretation, but verifier disagreement yields clarification
+without semantic mutation. F9 passed bounded local composition of the
+qualified F4/F5/F6.1/F7/F8 stack with persistent state. Neither result
+authorizes unrestricted language, autonomous action, broad retrieval, or a
+general-purpose runtime.
+
+## 24. LTM-I2.x — Root-conditioned compiler and conversational qualification
+
+- Specifications: [LTM-I2.1](../experiments/integration/i02/specification.md),
+  [LTM-I2.2](../experiments/integration/i022/specification.md), and
+  [LTM-I2.3](../experiments/integration/i023/specification.md)
+- Reports: [program](../experiments/integration/i02/report.md),
+  [I2.1](../experiments/integration/i021/report.md),
+  [I2.2](../experiments/integration/i022/report.md), and
+  [I2.3](../experiments/integration/i023/report.md)
+
+LTM-I2.x is a separate integration-family implementation for the
+Root-conditioned compiler and Parasite v0.3. It preserves the historical
+latent-inference I2.x sequence. All three entries are development-only: no
+frozen independently authored corpus, locked checkpoint, or replayed result
+exists. Parasite v0.3 is therefore not qualified for ordinary conversational
+use.
+
+## 25. LTM-R2 — Universal Mumbrane representation and configurable-topology audit
 
 - Specification: [LTM-R2](../experiments/representation/r02/specification.md)
 - Authoritative report: [LTM-R2 report](../experiments/representation/r02/report.md)

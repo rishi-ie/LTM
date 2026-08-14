@@ -1,0 +1,10 @@
+{
+  "revision": "ltm-root-attention-training/2",
+  "seed": 9300,
+  "examples_per_relation": 32,
+  "epochs": 3,
+  "learning_rate": 0.0003,
+  "encoder_frozen": true,
+  "encoder": ".models/all-MiniLM-L6-v2",
+  "root": "Parasite-v0.3/config/root-v03.json"
+}

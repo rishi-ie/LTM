@@ -11,7 +11,9 @@ authority.
 - [Normative LTM-ARCH-1.4 lock](architecture/architecture-lock-v2.md)
 - [Historical LTM-ARCH-1.3 lock](architecture/architecture-lock-v1.md)
 - [Mother Architecture thesis](architecture/mother-architecture.md)
+- [Best-evidenced equilibrium target](architecture/best-equilibrium.md)
 - [Compiler, field, optimization, and decoder internals](architecture/component-internals.md)
+- [Vector-Native Mother MVP architecture](architecture/vector-native-mother-mvp-specification.md) — separate non-normative MVP design
 - [Canonical LTM architecture](architecture/overview.md)
 - [Mumbrane semantic topology and FieldIR execution bridge](architecture/semantic-topology.md)
 - [Runtime pipeline](architecture/runtime-pipeline.md)
@@ -118,6 +120,10 @@ authority.
 | Experiment | Specification | Report | Result |
 | --- | --- | --- | --- |
 | LTM-I1 | [Canonical FieldIR v2 integration](experiments/integration/i01/specification.md) | [Report](experiments/integration/i01/report.md) | `LTM-I1-A` — canonical representation path passes; G2.5 handoff remains diagnostic |
+| LTM-I2.1 | [Root-conditioned compiler qualification](experiments/integration/i02/specification.md) | [Report](experiments/integration/i021/report.md) | DEVELOPMENT ONLY — no frozen independent corpus or locked result |
+| LTM-I2.2 | [Transactional Parasite integration](experiments/integration/i022/specification.md) | [Report](experiments/integration/i022/report.md) | DEVELOPMENT ONLY — no frozen lifecycle/fault result |
+| LTM-I2.3 | [Real conversational qualification](experiments/integration/i023/specification.md) | [Report](experiments/integration/i023/report.md) | DEVELOPMENT ONLY — no ordinary-use qualification result |
+| VNM-0 | [Oracle-to-learned interface closure](experiments/vector-native/vnm0/specification.md) | — | PRE-REGISTERED — separate non-normative vector-native MVP experiment |
 
 ## Conventions
 

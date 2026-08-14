@@ -153,6 +153,18 @@ do not require transformer state as reasoning authority.
 - S1–S16 have no authoritative measurements. No scaling coefficient, API price,
   safe envelope, or extrapolation law is currently supported by the S series.
 
+## Selected target architecture
+
+The [Frontier-LLM-to-BEA target pipeline](mother-architecture.md#48-selected-frontier-llm-to-bea-target-pipeline)
+and [Best-Evidenced Equilibrium Architecture](best-equilibrium.md) are
+architectural selections, not new experimental evidence. A Frontier LLM may
+propose document semantics, request/policy structure, or authorized
+realization only under deterministic validation and claim-audit boundaries. It
+does not yet establish raw-language compiler reliability, arbitrary policy
+understanding, combined Mumbrane-native BEA, scaled coverage, cyclic
+equilibrium, branching completeness, or production operation. LTM-ARCH-1.4
+remains normative until registered end-to-end qualification changes that status.
+
 ## Safety policy
 
 The first LTM build must be able to abstain, quarantine, request confirmation,

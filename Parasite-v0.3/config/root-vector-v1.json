@@ -1,0 +1,26 @@
+{
+  "root_template_revision": "parasite-root/vector-1",
+  "profile_id": "root-vector-conversation-v1",
+  "tenant_id": "local",
+  "reality_id": "default",
+  "compiler": {
+    "revision": "root-vector/1",
+    "checkpoint_sha256": "from-manifest",
+    "registry_revision": "g1/2",
+    "active_node_kinds": ["claim", "conversation_turn", "entity", "fact", "goal", "instruction", "preference", "provenance_artifact", "question", "rule", "scope", "state", "value"],
+    "active_relations": ["equals", "implies", "opposes", "prefers", "refers_to", "requires", "supports"],
+    "active_context_axes": ["identity", "modality", "persistence", "polarity", "quotation", "scope", "time"],
+    "types": {"entity": {"aliases": ["entity"]}, "fact": {"aliases": ["fact"]}, "claim": {"aliases": ["claim"]}, "question": {"aliases": ["question"]}, "instruction": {"aliases": ["instruction"]}, "preference": {"aliases": ["preference"]}, "goal": {"aliases": ["goal"]}, "rule": {"aliases": ["rule"]}, "scope": {"aliases": ["scope"]}, "state": {"aliases": ["state"]}, "value": {"aliases": ["value"]}, "conversation_turn": {"aliases": []}, "provenance_artifact": {"aliases": []}},
+    "operators": {"equals": {"aliases": ["equals", "is equal to"]}, "implies": {"aliases": ["implies"]}, "opposes": {"aliases": ["opposes"]}, "prefers": {"aliases": ["prefers"]}, "refers_to": {"aliases": ["refers to"]}, "requires": {"aliases": ["requires"]}, "supports": {"aliases": ["supports"]}},
+    "constraints": {"unknown_policy": "opaque", "identity_compatible": []},
+    "fallback_carriers": {"request": "conversation_turn", "weight": "provenance_artifact", "secondary": "provenance_artifact"},
+    "persistence": {"weight": ["claim", "entity", "fact", "rule", "scope", "state", "value"], "secondary": ["claim", "entity", "fact", "goal", "preference", "scope", "state", "value"], "request": []},
+    "attention": {"window_wordpieces": 448, "overlap_wordpieces": 64, "maximum_source_wordpieces": 32768, "maximum_span_wordpieces": 64, "maximum_span_candidates": 256, "maximum_pair_candidates": 4096, "maximum_role_candidates": 8192, "pair_batch_size": 65536, "maximum_decoder_states": 100000, "maximum_identity_group": 16},
+    "confidence_thresholds": {"span": 0.9, "relation": 0.9, "context": 0.9, "role": 0.9, "identity": 0.9, "reference": 0.9, "persistence": 0.95},
+    "alternative_margins": {"span": 0.1, "relation": 0.1, "context": 0.1, "role": 0.1, "identity": 0.1, "reference": 0.1, "persistence": 0.15},
+    "penalties": {"unsupported_node": 1.0, "ambiguity": 0.25, "duplicate": 0.5, "weak_relation": 0.25},
+    "vector": {"space_id": "all-MiniLM-L6-v2/content/1", "dimension": 384, "maximum_slots_per_mumbrane": 8, "hard_projection": false, "m3_enrichment": "best_effort", "segmentation": "sentence-boundary/1"}
+  },
+  "optimizer": {"lane": "signed_energy_v1", "maximum_sweeps": 16, "candidate_threshold": 0.5, "alternative_margin": 0.1},
+  "authority": {"weight_requires_confirmation": true, "assistant_output_is_evidence": false, "neural_output_can_commit_without_g1_validation": false}
+}

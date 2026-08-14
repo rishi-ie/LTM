@@ -33,7 +33,7 @@ def test_experiment_registry_is_complete_and_unique():
 
 def test_experiment_summary_and_chain_cover_registry():
     result = audit._registry_audit(ROOT)
-    assert result["count"] == 89
+    assert result["count"] == 107
     assert result["summary_missing_ids"] == []
     assert result["chain_inconsistencies"] == []
 
@@ -128,7 +128,7 @@ def test_post_l9_reconciliation_remains_conservative():
     assert rows["L11"]["status"] == "FAILED"
     assert rows["L11"]["successor"] == "L12"
     assert rows["L12"]["status"] == "DEVELOPMENT_ONLY"
-    assert rows["L12"]["successor"] is None
+    assert rows["L12"]["successor"] == "L13"
     assert "G2.21-S" in summary
     assert "L11-B" in summary
     assert "L12-S" in summary

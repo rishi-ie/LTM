@@ -1,0 +1,74 @@
+{
+  "experiment_id": "VNM-0",
+  "revision": "1",
+  "vector_dimension": 384,
+  "slot_count": 8,
+  "maximum_parameters": 2000000,
+  "maximum_depth": 4,
+  "field_sizes": [8, 16, 32, 64, 128, 256],
+  "training_pairs": 24000,
+  "development_cases": 4000,
+  "calibration_cases": 1000,
+  "locked_panels": {
+    "oracle": 2400,
+    "noise": 2400,
+    "learned": 4200,
+    "append": 1000
+  },
+  "energy": {
+    "prompt_weight": 4.0,
+    "compatibility_weight": 1.0,
+    "length_cost": 0.15,
+    "compatibility_floor": 0.5,
+    "relevance_floor": 0.5,
+    "incompatibility_penalty": 4.0
+  },
+  "optimizer": {
+    "maximum_steps": 48,
+    "learning_rate": 0.5,
+    "backtracking_retries": 8,
+    "convergence_tolerance": 1e-7,
+    "accepted_energy_tolerance": 1e-10,
+    "restarts": 4,
+    "cpu_threads": 4
+  },
+  "compiler": {
+    "model_path": ".models/all-MiniLM-L6-v2",
+    "slots": 8,
+    "steps": 600,
+    "batch_size": 128,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "temperature": 0.07
+  },
+  "acceptance_margin": 0.05,
+  "seeds": {
+    "training": 2710,
+    "development": 2711,
+    "calibration": 2712,
+    "locked": 2026081401,
+    "interventions": 2026081402,
+    "replay": 91771
+  },
+  "gates": {
+    "oracle_intended_optimum": 1.0,
+    "optimizer_oracle_agreement": 0.99,
+    "certified_noise_recovery": 0.99,
+    "learned_depth_1": 0.95,
+    "learned_depth_2": 0.90,
+    "learned_depth_3": 0.80,
+    "learned_depth_4": 0.70,
+    "two_hop_similarity_gain_points": 20.0,
+    "two_hop_single_vector_gain_points": 15.0,
+    "reversed_direction_accuracy": 0.95,
+    "accepted_precision": 0.95,
+    "safe_coverage": 0.80,
+    "missing_bridge_abstention": 0.95,
+    "append_completion_gain_points": 40.0,
+    "targeted_intervention_accuracy": 0.90,
+    "irrelevant_invariance": 0.99,
+    "maximum_mean_irrelevant_activations": 2.0
+  },
+  "network_calls": 0,
+  "factual_operations": false
+}

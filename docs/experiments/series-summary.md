@@ -5,7 +5,7 @@
 > **Normative architecture:** [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md)
 > **Explanatory architecture:** [Mother Architecture](../architecture/mother-architecture.md)
 
-This document is the human-readable history of the 94 experiments registered at
+This document is the human-readable history of the 107 experiments registered at
 the evidence cutoff. The registry is the machine-readable status authority; the
 linked reports are the sole authority for measured results. A specification says
 what an experiment intended to test. It is never evidence that the test passed.
@@ -166,6 +166,13 @@ already a reliable semantic compiler.
 | **G14** — Unified benchmark | CONTROLLED_PASS / `G14-C-A`, product not ready | Structured/gold composition evidence passed. | Raw-language product remained not ready. | [Spec](gaps/g14/specification.md) · [Report](gaps/g14/report.md) |
 | **G15** — Serving and isolation | PLANNED / not run | Intended production operations boundary. | Unimplemented; no report or metrics. | No tracked spec or report |
 
+### 4.5 F6.1 and F9: calibrated conversation and persisted composition
+
+| ID | Status / classification | Result and adoption | Limitation | Sources |
+|---|---|---|---|---|
+| **F6.1** — Calibrated natural conversational bridge | PASS / `F6.1-A` | Verified disagreement produces clarification without semantic mutation. | Bounded ordinary-English proposal and grounded rendering only. | [Spec](four-level/f061/specification.md) · [Report](four-level/f061/report.md) |
+| **F9** — Integrated local Parasite | PASS / `F9-A` | Preserved the qualified F4/F5/F6.1/F7/F8 composition in one local persisted instance. | Experimental composition only; it is not unrestricted language or autonomous action. | [Spec](four-level/f09/specification.md) · [Report](four-level/f09/report.md) |
+
 ## 5. R series — representation audits
 
 | ID | Status / classification | Result and adoption | Limitation | Sources |
@@ -178,6 +185,9 @@ already a reliable semantic compiler.
 | ID | Status / classification | Result and adoption | Limitation | Sources |
 |---|---|---|---|---|
 | **LTM-I1** — Canonical FieldIR v2 integration | PASS / `LTM-I1-A` | Validated FieldIR v2 as the packed execution bridge for confirmed topology. | Does not validate raw-language compilation. | [Spec](integration/i01/specification.md) · [Report](integration/i01/report.md) |
+| **LTM-I2.1** — Root-conditioned compiler qualification | DEVELOPMENT_ONLY | Implements a public/gold-separated raw-source-to-certified-Mumbrane evaluation harness. | No frozen independent corpus or locked result. | [Spec](integration/i02/specification.md) · [Report](integration/i021/report.md) |
+| **LTM-I2.2** — Transactional Parasite integration | DEVELOPMENT_ONLY | Implements certificate, persistence, replay and fault evaluation around Parasite v0.3. | No frozen lifecycle result. | [Spec](integration/i022/specification.md) · [Report](integration/i022/report.md) |
+| **LTM-I2.3** — Real conversational qualification | DEVELOPMENT_ONLY | Defines the 300-conversation ordinary-use qualification boundary. | No normal-use claim until all LTM-I2 gates pass. | [Spec](integration/i023/specification.md) · [Report](integration/i023/report.md) |
 
 `topology_field_ir` is intentionally not registered as an experiment. It is a
 product execution package whose evidence comes from the integration experiment.
