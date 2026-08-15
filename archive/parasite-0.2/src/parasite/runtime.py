@@ -12,7 +12,16 @@ from parasite.contracts import CompileResult, IngestRequest, QueryRequest, Runti
 from parasite.decoder import decode
 from parasite.field import FieldStore
 from parasite.integrity import digest
-from parasite.optimizer import execute_exact, solve_equilibrium, verify_equilibrium, SignedFactor, SignedInput, SignedPolicy, optimize_signed, verify_signed
+from parasite.optimizer import (
+    SignedFactor,
+    SignedInput,
+    SignedPolicy,
+    execute_exact,
+    optimize_signed,
+    solve_equilibrium,
+    verify_equilibrium,
+    verify_signed,
+)
 
 
 class ParasiteRuntime:
@@ -22,7 +31,7 @@ class ParasiteRuntime:
         self.config = json.loads(config_path.read_text(encoding="utf-8"))
         if self.config.get("runtime_revision") != "parasite-runtime/0.1":
             raise ValueError("UNSUPPORTED_RUNTIME_REVISION")
-        self.repository_root = config_path.resolve().parents[2]
+        self.repository_root = config_path.resolve().parents[3]
         self.field = FieldStore(state_path)
         self.renderer = None
         if self.config.get("decoder", {}).get("use_flan_candidate_scorer", False):

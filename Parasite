@@ -1,0 +1,5 @@
+#!/bin/sh
+REPOSITORY_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$REPOSITORY_DIR" || exit 1
+PYTHONPATH="$REPOSITORY_DIR/Parasite-v1/src${PYTHONPATH:+:$PYTHONPATH}" \
+    exec "$REPOSITORY_DIR/.venv/bin/python" -m parasite_v1 "$@"

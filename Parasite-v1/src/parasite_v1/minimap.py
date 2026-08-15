@@ -88,6 +88,20 @@ class MinimapFieldStore:
         self._generation: str | None = None
         self._nodes_by_id: dict[str, _Node] = {}
 
+    def _artifact_path(self, value: str | Path) -> Path:
+        """Resolve a sealed vector path after a workspace directory is moved."""
+        path = Path(value)
+        if path.exists():
+            return path
+        if not path.is_absolute():
+            return self.workspace / path
+        for index in range(len(path.parts) - 1, -1, -1):
+            if path.parts[index] == "vectors":
+                relocated = self.workspace.joinpath(*path.parts[index:]).resolve()
+                if relocated.is_relative_to(self.workspace) and relocated.exists():
+                    return relocated
+        return path
+
     def publish(self, mumbranes: tuple[LoadedMumbrane, ...], *, parent: str | None = None) -> str:
         if len(mumbranes) > self.root.field_limit:
             raise ValueError("FIELD_LIMIT_EXCEEDED")
@@ -127,7 +141,7 @@ class MinimapFieldStore:
         base = {key: value for key, value in manifest.items() if key != "generation_sha256"}
         if digest(base) != generation or manifest["root_sha256"] != self.root.sha256:
             raise ValueError("MINIMAP_MANIFEST_CORRUPT")
-        if _sha_file(Path(manifest["vector_path"])) != manifest["vector_sha256"]:
+        if _sha_file(self._artifact_path(manifest["vector_path"])) != manifest["vector_sha256"]:
             raise ValueError("VECTOR_HASH_MISMATCH")
         self._manifest, self._generation = manifest, generation
         self._nodes_by_id = {item["mumbrane_id"]: _Node(**item) for item in manifest["nodes"]}
@@ -172,7 +186,7 @@ class MinimapFieldStore:
         if len(identifiers) > int(self.root.minimap_value("active_window_limit")):
             raise ValueError("ACTIVE_WINDOW_LIMIT_EXCEEDED")
         nodes = [by_id[item] for item in identifiers]
-        with np.load(manifest["vector_path"], allow_pickle=False) as values:
+        with np.load(self._artifact_path(manifest["vector_path"]), allow_pickle=False) as values:
             self._validate_sparse(values, len(by_id))
             output = []
             for item in nodes:

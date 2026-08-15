@@ -8,8 +8,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "Parasite/src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "archive/parasite-0.2/src"))
 sys.path.insert(0, str(ROOT / "src"))
 
 from parasite.contracts import IngestRequest, QueryRequest

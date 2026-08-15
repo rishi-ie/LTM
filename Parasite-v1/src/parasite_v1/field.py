@@ -112,6 +112,21 @@ class FieldStore:
         self.connection.execute("PRAGMA foreign_keys=ON")
         self._schema()
 
+    def _artifact_path(self, value: str | Path) -> Path:
+        """Resolve sealed paths after an atomic workspace-directory publication."""
+        path = Path(value)
+        if path.exists():
+            return path
+        if not path.is_absolute():
+            return self.workspace / path
+        markers = {"sources", "mumbranes", "vectors", "generations", "results", "responses"}
+        for index in range(len(path.parts) - 1, -1, -1):
+            if path.parts[index] in markers:
+                relocated = self.workspace.joinpath(*path.parts[index:]).resolve()
+                if relocated.is_relative_to(self.workspace) and relocated.exists():
+                    return relocated
+        return path
+
     def _fault(self, point: str) -> None:
         if self._fault_hook is not None:
             self._fault_hook(point)
@@ -530,7 +545,7 @@ class FieldStore:
         loaded = json.loads(manifest_path.read_text(encoding="utf-8"))
         if canonical(loaded) != canonical(record):
             raise ValueError("SOURCE_MANIFEST_MISMATCH")
-        sidecar = Path(record["sidecar_path"])
+        sidecar = self._artifact_path(record["sidecar_path"])
         if _sha_file(sidecar) != record["sidecar_sha256"]:
             raise ValueError("VECTOR_HASH_MISMATCH")
         with np.load(sidecar, allow_pickle=False) as arrays:
@@ -703,19 +718,19 @@ class FieldStore:
             )
 
     def _load_source(self, row: sqlite3.Row) -> tuple[LoadedMumbrane, ...]:
-        manifest_path = Path(row["manifest_path"])
+        manifest_path = self._artifact_path(row["manifest_path"])
         record = json.loads(manifest_path.read_text(encoding="utf-8"))
         self._verify_source_artifacts(record, manifest_path)
         source = SourceEnvelope(
             tenant_id=self._root_identity("tenant_id"),
             reality_id=self._root_identity("reality_id"),
             source_id=row["source_id"], tier=row["tier"],
-            source_bytes=Path(row["source_path"]).read_bytes(), source_sha256=row["source_sha256"],
+            source_bytes=self._artifact_path(row["source_path"]).read_bytes(), source_sha256=row["source_sha256"],
             authority=float(row["authority"]), scope_id=row["scope_id"],
             session_id=row["session_id"],
             kind=str(row["source_kind"]),
         )
-        with np.load(row["sidecar_path"], allow_pickle=False) as payload:
+        with np.load(self._artifact_path(row["sidecar_path"]), allow_pickle=False) as payload:
             arrays = {name: payload[name] for name in payload.files}
         values = []
         for item in record["mumbranes"]:
@@ -852,13 +867,14 @@ class FieldStore:
         ).fetchall()
         values = []
         for row in rows:
-            record = json.loads(Path(row["manifest_path"]).read_text(encoding="utf-8"))
-            self._verify_source_artifacts(record, Path(row["manifest_path"]))
+            manifest_path = self._artifact_path(row["manifest_path"])
+            record = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self._verify_source_artifacts(record, manifest_path)
             for item in record.get("policies", ()):
                 span = SourceSpan(**item["span"])
                 source = SourceEnvelope(
                     self._root_identity("tenant_id"), self._root_identity("reality_id"),
-                    row["source_id"], row["tier"], Path(row["source_path"]).read_bytes(),
+                    row["source_id"], row["tier"], self._artifact_path(row["source_path"]).read_bytes(),
                     row["source_sha256"], authority=float(row["authority"]),
                     scope_id=row["scope_id"], kind="behavioral_policy",
                 )
@@ -903,7 +919,7 @@ class FieldStore:
                AND k.evidence_kind='preference' ORDER BY s.source_id""",
             (session_id,),
         ).fetchall()
-        return tuple(Path(row["source_path"]).read_text(encoding="utf-8") for row in rows)
+        return tuple(self._artifact_path(row["source_path"]).read_text(encoding="utf-8") for row in rows)
 
     def verify(self) -> dict[str, Any]:
         failures = []
@@ -925,7 +941,7 @@ class FieldStore:
         if row is None:
             failures.append("ACTIVE_GENERATION_MISSING")
         else:
-            record = json.loads(Path(row["manifest_path"]).read_text(encoding="utf-8"))
+            record = json.loads(self._artifact_path(row["manifest_path"]).read_text(encoding="utf-8"))
             actual = digest({key: value for key, value in record.items() if key != "generation_sha256"})
             if actual != generation:
                 failures.append("GENERATION_HASH_MISMATCH")
@@ -946,9 +962,9 @@ class FieldStore:
                 failures.append("ACTIVE_POINTER_MEMBERSHIP_MISMATCH")
         for source in self.connection.execute("SELECT * FROM sources WHERE active=1"):
             try:
-                if _sha_file(Path(source["source_path"])) != source["source_sha256"]:
+                if _sha_file(self._artifact_path(source["source_path"])) != source["source_sha256"]:
                     raise ValueError("SOURCE_HASH_MISMATCH")
-                manifest_path = Path(source["manifest_path"])
+                manifest_path = self._artifact_path(source["manifest_path"])
                 if digest(json.loads(manifest_path.read_text(encoding="utf-8"))) != manifest_path.stem:
                     raise ValueError("SOURCE_MANIFEST_HASH_MISMATCH")
                 self._load_source(source)
@@ -956,11 +972,11 @@ class FieldStore:
                 failures.append(f"SOURCE_VERIFY_FAILED:{source['source_id']}")
         for result in self.connection.execute("SELECT * FROM results"):
             try:
-                payload = json.loads(Path(result["result_path"]).read_text(encoding="utf-8"))
+                payload = json.loads(self._artifact_path(result["result_path"]).read_text(encoding="utf-8"))
                 actual = digest({
                     key: value for key, value in payload.items() if key != "result_sha256"
                 })
-                response_path = Path(result["response_path"])
+                response_path = self._artifact_path(result["response_path"])
                 if (
                     actual != result["result_sha256"]
                     or not response_path.is_file()
@@ -979,10 +995,12 @@ class FieldStore:
         ).fetchone()
         if row is None:
             raise ValueError("SEALED_ARTIFACT_MISSING")
-        result = json.loads(Path(row["result_path"]).read_text(encoding="utf-8"))
-        response = json.loads(Path(row["response_path"]).read_text(encoding="utf-8"))
+        result_path = self._artifact_path(row["result_path"])
+        response_path = self._artifact_path(row["response_path"])
+        result = json.loads(result_path.read_text(encoding="utf-8"))
+        response = json.loads(response_path.read_text(encoding="utf-8"))
         if digest({key: value for key, value in result.items() if key != "result_sha256"}) != result_sha256:
             raise ValueError("REPLAY_HASH_MISMATCH")
-        if digest(response) != Path(row["response_path"]).stem:
+        if digest(response) != response_path.stem:
             raise ValueError("REPLAY_HASH_MISMATCH")
         return {"result": result, "response": response, "verified": True}

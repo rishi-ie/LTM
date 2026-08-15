@@ -14,7 +14,7 @@ from parasite.runtime import ParasiteRuntime
 
 
 def main() -> None:
-    repository = Path(__file__).resolve().parents[2]
+    repository = Path(__file__).resolve().parents[3]
     atoms = [{"id": f"path-{index}", "expression": f"path-state-{index}", "sort": "custom"} for index in range(21)]
     factors = [{"id": f"path-body-{index}", "inputs": [f"path-{index}"], "outcome": f"path-{index + 1}", "source_key": f"path-source-{index}"} for index in range(20)]
     for index in range(492):
@@ -32,7 +32,7 @@ def main() -> None:
         "benchmark", "custom", "baseline-query", "fixed_equilibrium", "formal",
         {"assumptions": ["path-state-0"], "query_expression": "path-state-20", "query_sort": "custom"},
     )
-    with tempfile.TemporaryDirectory() as state, ParasiteRuntime.open(state, repository / "Parasite/config/runtime-v1.json") as runtime:
+    with tempfile.TemporaryDirectory() as state, ParasiteRuntime.open(state, repository / "archive/parasite-0.2/config/runtime-v1.json") as runtime:
         started = time.perf_counter(); compiled = runtime.ingest(request); compile_ms = (time.perf_counter() - started) * 1000
         latencies = []
         results = []

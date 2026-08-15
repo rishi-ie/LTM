@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from parasite_v1 import ParasiteRuntime, QueryRequest, SourceEnvelope
+from parasite_v1.observations import snapshot as observation_snapshot
 
 ROOT = Path(__file__).resolve().parents[1] / "config" / "root-v1.json"
 ROOT_V3 = Path(__file__).resolve().parents[1] / "config" / "root-v3.json"
@@ -75,6 +76,34 @@ def test_runtime_end_to_end_restart_and_idempotency(tmp_path, monkeypatch) -> No
     restarted = ParasiteRuntime.open(tmp_path, encoder=encoder)
     assert restarted.replay(first.canonical.result_sha256)["verified"]
     restarted.close()
+
+
+def test_workspace_artifacts_survive_atomic_directory_publication(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("MINIMAX_API_KEY", "fixture")
+    temporary, published = tmp_path / ".temporary", tmp_path / "published"
+    runtime = ParasiteRuntime.open(
+        temporary, encoder=encoder, compiler_transport=transport,
+        decoder_transport=lambda *_: response("submit_authorized_response", {
+            "disposition": "answer", "selections": [], "disclose_tension": False,
+        }),
+    )
+    runtime.init(ROOT)
+    runtime.ingest(SourceEnvelope.from_text(
+        tenant_id="local", reality_id="default", source_id="relocated",
+        tier="weight", text="A leads B.",
+    ), idempotency_key="relocated:ingest")
+    answer = runtime.ask(QueryRequest(
+        "local", "default", "relocated", "relocated:turn", "A to B?",
+    ))
+    runtime.close()
+    temporary.rename(published)
+
+    reopened = ParasiteRuntime.open(published, encoder=encoder)
+    verification = reopened.verify()
+    assert verification["verified"], verification
+    assert reopened.store.pin("relocated")[1][0].source_id == "relocated"
+    assert reopened.replay(answer.canonical.result_sha256)["verified"]
+    reopened.close()
 
 
 def test_failed_prompt_compiler_does_not_mutate_secondary(tmp_path, monkeypatch) -> None:
@@ -297,4 +326,15 @@ def test_v13_minimap_projected_flow_and_request_local_proposals(
     assert runtime.inspect("v13-session")["active_generation"] == before
     assert runtime.inspect("v13-session")["session_sources"] == 0
     assert runtime.replay(answer.canonical.result_sha256)["verified"]
+    observed = observation_snapshot(tmp_path, "v13:question")
+    assert observed["timeline"] == (
+        "reserved", "prompt_compiled", "field_pinned", "prompt_aligned",
+        "minimap_built", "problem_built", "optimized", "verified", "fallback",
+        "completed",
+    )
+    assert observed["snapshot"]["selected_mumbrane_ids"] == list(
+        answer.canonical.selected_mumbranes
+    )
+    assert observed["snapshot"]["optimizer_oracle_agreement"] is True
+    assert len(observed["snapshot"]["optimizer"]["phase_activations"]) == 3
     runtime.close()

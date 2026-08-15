@@ -30,10 +30,39 @@ After installation, start the default `workspaces/parasite-v1` workspace and ses
 Parasite
 ```
 
-From inside the repository's existing `Parasite` directory, `./Parasite` launches the same entry
-point using the repository `.venv` directly. A missing default workspace is initialized with Root
+From the repository root, `./Parasite` launches the same entry point using the repository `.venv`
+directly. A missing default workspace is initialized with Root
 v13 and Primary identity, verified, and atomically published. An existing partial workspace is
 reported and never repaired or overwritten automatically.
+
+Start the read-only local runtime control panel with:
+
+```bash
+./Parasite panel
+```
+
+It serves `http://127.0.0.1:8765`, observes session `main`, and displays the active field,
+Mumbrane identities, minimap membership, optimizer activations, independent verification, and
+decoder authorization. It has no ingestion, query, retraction, or session-mutation endpoints.
+
+## Checkpoints
+
+Export the complete persistent field, generations, session evidence, results, replay artifacts,
+observations, minimap indexes, and safe compiler/decoder caches to a relocatable folder:
+
+```bash
+./Parasite checkpoint export /path/to/parasite-checkpoint
+```
+
+The checkpoint excludes runtime code, the local encoder, MiniMax credentials, `.env`, temporary
+files, and qualification workspaces. It verifies hashes, result replay, observations, minimaps,
+and API-key absence before publication. Use it directly with the installed runtime:
+
+```bash
+./Parasite --workspace /path/to/parasite-checkpoint verify
+./Parasite --workspace /path/to/parasite-checkpoint chat --session main
+./Parasite --workspace /path/to/parasite-checkpoint panel
+```
 
 ## Initialize and ingest
 

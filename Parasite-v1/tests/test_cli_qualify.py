@@ -89,7 +89,7 @@ def test_social_turns_are_deterministic_and_not_factual() -> None:
 
 
 def test_repository_launcher_is_executable() -> None:
-    launcher = Path(__file__).resolve().parents[2] / "Parasite" / "Parasite"
+    launcher = Path(__file__).resolve().parents[2] / "Parasite"
     completed = subprocess.run(
         [str(launcher), "--help"], check=False, capture_output=True, text=True,
     )

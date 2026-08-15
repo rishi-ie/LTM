@@ -37,6 +37,7 @@ from .frontier import (
     verify_frontier_independent,
 )
 from .minimap import MinimapFieldStore, build_minimap
+from .observations import record as record_observation
 from .optimizer import build_problem, optimize
 from .policy import decide
 from .verifier import verify_independent
@@ -141,6 +142,13 @@ class ParasiteRuntime:
             raise ValueError("ROOT_NOT_INITIALIZED")
         return self.root, self.compiler, self.decoder
 
+    def _observe(self, request_id: str, stage: str, payload: Any = None) -> None:
+        """Best-effort diagnostics must never alter the reasoning result."""
+        try:
+            record_observation(self.workspace, request_id, stage, payload or {})
+        except (OSError, TypeError, ValueError):
+            pass
+
     def _v12_active_field(
         self, generation: str, mumbranes: tuple[Any, ...], prompt_rows: tuple[Any, ...]
     ) -> tuple[tuple[Any, ...], dict[str, Any]]:
@@ -165,6 +173,13 @@ class ParasiteRuntime:
             "exclusion_certificate_sha256": minimap.exclusion_certificate.certificate_sha256,
             "active_mumbrane_count": len(active),
             "field_mumbrane_count": len(self._v12_minimap.all_ids()),
+            "active_mumbrane_ids": minimap.active_mumbrane_ids,
+            "transitions": minimap.transitions,
+            "inclusion_reasons": minimap.inclusion_reasons,
+            "excluded_count": minimap.exclusion_certificate.excluded_count,
+            "boundary_keys": minimap.exclusion_certificate.boundary_keys,
+            "unresolved_exclusions": minimap.exclusion_certificate.unresolved_exclusions,
+            "work": minimap.work,
         }
 
     def _v13_active_field(
@@ -218,6 +233,13 @@ class ParasiteRuntime:
             "exclusion_certificate_sha256": minimap.exclusion_certificate.certificate_sha256,
             "active_mumbrane_count": len(active),
             "field_mumbrane_count": len(self._v12_minimap.all_ids()),
+            "active_mumbrane_ids": minimap.active_mumbrane_ids,
+            "transitions": minimap.transitions,
+            "inclusion_reasons": minimap.inclusion_reasons,
+            "excluded_count": minimap.exclusion_certificate.excluded_count,
+            "boundary_keys": minimap.exclusion_certificate.boundary_keys,
+            "unresolved_exclusions": minimap.exclusion_certificate.unresolved_exclusions,
+            "work": minimap.work,
         }
 
     def init(
@@ -297,6 +319,11 @@ class ParasiteRuntime:
             request.request_id, "completed", result_sha256=result.result_sha256,
             response_json=canonical(answer),
         )
+        self._observe(request.request_id, "completed", {
+            "disposition": result.disposition,
+            "result_sha256": result.result_sha256,
+            "generation_sha256": result.generation_sha256,
+        })
         return answer
 
     def _fallback(
@@ -315,6 +342,10 @@ class ParasiteRuntime:
         response = decoder.fallback(result, reason)
         self.store.update_turn(request.request_id, "fallback")
         trace.append(("failure", reason))
+        self._observe(request.request_id, "fallback", {
+            "disposition": disposition, "failure_codes": (reason,),
+            "renderer": response.renderer,
+        })
         return self._complete(request, result, response, trace)
 
     def _policy_fallback(
@@ -330,6 +361,10 @@ class ParasiteRuntime:
         response = decoder.fallback(result, reason, policy=decision)
         self.store.update_turn(request.request_id, "fallback")
         trace.append(("failure", reason))
+        self._observe(request.request_id, "fallback", {
+            "disposition": decision.action, "failure_codes": (reason,),
+            "policy_decision": decision, "renderer": response.renderer,
+        })
         return self._complete(request, result, response, trace)
 
     def ask(self, request: QueryRequest) -> RuntimeAnswer:
@@ -347,6 +382,13 @@ class ParasiteRuntime:
             return _answer(json.loads(previous["response_json"]))
 
         trace: list[tuple[str, Any]] = [("state", "reserved")]
+        self._observe(request.request_id, "reserved", {
+            "root_revision": root.revision,
+            "root_sha256": root.sha256,
+            "compiler_revision": "segment-semantic-v11" if root.revision.endswith("-13") else None,
+            "model": root.model,
+            "session_id": request.session_id,
+        })
         try:
             boundary, proposals = compiler.compile_prompt(
                 request_id=request.request_id, prompt=request.prompt,
@@ -358,6 +400,10 @@ class ParasiteRuntime:
             )
         self.store.update_turn(request.request_id, "prompt_compiled")
         trace.append(("state", "prompt_compiled"))
+        self._observe(request.request_id, "prompt_compiled", {
+            "prompt_boundary": boundary,
+            "request_local_proposals": proposals,
+        })
         pre_policy_sha = ""
 
         # Policy rows are field-resident but never factual Mumbranes.  A pre-policy
@@ -416,6 +462,10 @@ class ParasiteRuntime:
             return self._fallback(request, "abstain", str(exc), trace)
         self.store.update_turn(request.request_id, "field_pinned")
         trace.append(("state", "field_pinned"))
+        self._observe(request.request_id, "field_pinned", {
+            "generation_sha256": generation,
+            "field_mumbrane_ids": tuple(item.mumbrane_id for item in mumbranes),
+        })
         prompt_rows = compiler.prompt_mumbranes(boundary)
         if root.revision.endswith(("-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12", "-13")):
             try:
@@ -423,6 +473,9 @@ class ParasiteRuntime:
             except ValueError as exc:
                 return self._fallback(request, "abstain", str(exc), trace, generation)
             trace.append(("state", "prompt_aligned"))
+            self._observe(request.request_id, "prompt_aligned", {
+                "prompt_mumbranes": prompt_rows,
+            })
         minimap_trace: dict[str, Any] = {}
         if root.revision == "parasite-root/vector-native-12":
             try:
@@ -431,6 +484,7 @@ class ParasiteRuntime:
                 trace.append(("minimap_active_mumbrane_count", minimap_trace["active_mumbrane_count"]))
                 trace.append(("minimap_field_mumbrane_count", minimap_trace["field_mumbrane_count"]))
                 trace.append(("exclusion_certificate_sha256", minimap_trace["exclusion_certificate_sha256"]))
+                self._observe(request.request_id, "minimap_built", minimap_trace)
             except (OSError, RuntimeError, TypeError, ValueError) as exc:
                 return self._fallback(request, "abstain", str(exc), trace, generation)
         elif root.revision == "parasite-root/vector-native-13":
@@ -442,6 +496,7 @@ class ParasiteRuntime:
                 trace.append(("minimap_active_mumbrane_count", minimap_trace["active_mumbrane_count"]))
                 trace.append(("minimap_field_mumbrane_count", minimap_trace["field_mumbrane_count"]))
                 trace.append(("exclusion_certificate_sha256", minimap_trace["exclusion_certificate_sha256"]))
+                self._observe(request.request_id, "minimap_built", minimap_trace)
             except (OSError, RuntimeError, TypeError, ValueError) as exc:
                 return self._fallback(request, "abstain", str(exc), trace, generation)
         assertion_count, preference_count = self.store.session_evidence_counts(request.session_id)
@@ -520,15 +575,43 @@ class ParasiteRuntime:
             problem = build_problem(root, boundary, mumbranes, start, goal, request_field)
         except ValueError as exc:
             return self._fallback(request, "abstain", str(exc), trace)
+        self._observe(request.request_id, "problem_built", {
+            "problem_id": problem.problem_id,
+            "problem_mumbrane_ids": problem.mumbrane_ids,
+            "start_relevance": problem.start_relevance,
+            "goal_relevance": problem.goal_relevance,
+            "compatibility_edges": tuple(
+                (problem.mumbrane_ids[left], problem.mumbrane_ids[right], float(value))
+                for left, row in enumerate(problem.compatibility)
+                for right, value in enumerate(row)
+                if value >= 0 and left != right
+            ),
+            "secondary_assertion_count": assertion_count,
+            "secondary_preference_count": preference_count,
+        })
         proposal = optimize(problem, root)
         self.store.update_turn(request.request_id, "optimized")
         trace.append(("state", "optimized"))
-        _, result = verify_independent(
+        self._observe(request.request_id, "optimized", {
+            "optimizer": proposal,
+            "optimizer_trace_sha256": digest(proposal.trace),
+            "selected_mumbrane_ids": tuple(
+                problem.mumbrane_ids[index] for index in proposal.selected_path
+            ),
+        })
+        oracle, result = verify_independent(
             proposal, root, boundary, generation, mumbranes, start, goal, request_field,
         )
         self.store.update_turn(request.request_id, "verified")
         trace.append(("state", "verified"))
         policy = self._post_policy(root, boundary, generation, result, trace)
+        self._observe(request.request_id, "verified", {
+            "oracle": oracle,
+            "oracle_sha256": result.oracle_sha256,
+            "optimizer_oracle_agreement": proposal.selected_path == oracle.optimum_path,
+            "canonical_result": result,
+            "policy_decision": policy,
+        })
         if policy is not None and policy.action != "answer":
             return self._policy_fallback(request, policy, trace, generation)
         if policy is not None and policy.presentation != "inherit":
@@ -537,6 +620,11 @@ class ParasiteRuntime:
         state = "rendered" if response.renderer.startswith("minimax-") else "fallback"
         self.store.update_turn(request.request_id, state)
         trace.append(("state", state))
+        self._observe(request.request_id, state, {
+            "response": response,
+            "authorized_claim_ids": response.claim_ids,
+            "authorized_evidence_ids": response.evidence_ids,
+        })
         return self._complete(request, result, response, trace)
 
     def _post_policy(

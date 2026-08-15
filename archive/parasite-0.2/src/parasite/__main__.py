@@ -8,8 +8,8 @@ from pathlib import Path
 
 from parasite import legacy
 from parasite.migration import import_v01
-from parasite.v02.runtime import LocalParasiteRuntime
 from parasite.v02.chat import main as chat_main
+from parasite.v02.runtime import LocalParasiteRuntime
 
 
 def _load(path: str) -> dict:

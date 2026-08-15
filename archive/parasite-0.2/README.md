@@ -17,7 +17,7 @@ python -m parasite verify --workspace var/parasite-v02
 From this repository, start a persistent local conversation with:
 
 ```bash
-PYTHONPATH=Parasite/src:src .venv/bin/python -m parasite \
+PYTHONPATH=archive/parasite-0.2/src:src .venv/bin/python -m parasite \
   --workspace workspaces/my-parasite chat --session main
 ```
 
@@ -80,7 +80,7 @@ the authorized bundle; if its returned claim inventory differs, Parasite falls
 back to deterministic text.
 
 ```bash
-.venv/bin/python -m pip install --no-build-isolation --no-deps -e ./Parasite
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e ./archive/parasite-0.2
 .venv/bin/python -m parasite init
 .venv/bin/python -m parasite demo
 ```
@@ -90,7 +90,7 @@ verification hashes. A custom reality never changes another reality.
 
 ## State and refinement
 
-Persistent state is ignored under `Parasite/var/`:
+Persistent historical state is archived under `workspaces/archive/parasite-0.2/`:
 
 ```text
 catalog.sqlite
@@ -107,9 +107,9 @@ plugin framework; package boundaries and immutable contracts provide modularity.
 ## Verification
 
 ```bash
-.venv/bin/python -m pytest -q Parasite/tests
-.venv/bin/python -m ruff check Parasite
-.venv/bin/python -m compileall -q Parasite/src Parasite/tests
+.venv/bin/python -m pytest -q archive/parasite-0.2/tests
+.venv/bin/python -m ruff check archive/parasite-0.2
+.venv/bin/python -m compileall -q archive/parasite-0.2/src archive/parasite-0.2/tests
 .venv/bin/python -m parasite demo
 ```
 
@@ -120,8 +120,8 @@ worker, an independent fixed-point oracle, and six causal controls. It does
 not reuse the transparent baseline chain. Run it with:
 
 ```bash
-.venv/bin/python Parasite/benchmarks/run_acceptance.py \
-  --workspace Parasite/var/checks/parasite-p10 --offline
+.venv/bin/python archive/parasite-0.2/benchmarks/run_acceptance.py \
+  --workspace workspaces/archive/parasite-0.2/checks/parasite-p10 --offline
 ```
 
 The completed local `r10` evidence is classified `PARASITE-P1-A`: compiler and

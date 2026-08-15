@@ -1,7 +1,8 @@
 # PARASITE-P1 — Bounded Prototype Acceptance Report
 
 **Status:** CONTROLLED_PASS / `PARASITE-P1-A`  
-**Source workspace:** `Parasite/var/checks/parasite-p1-r10`  
+**Source workspace:** `workspaces/archive/parasite-0.2/checks/parasite-p1-r10`
+(relocated from `Parasite/var/checks/parasite-p1-r10`)
 **Source report SHA-256:** `6a24effb886ea03533299cbae03fd60fb8bcd662eb62d79f43887e4aaa32f2c4`
 
 The 72-case supplied-formal acceptance suite reported exactness, compiler and

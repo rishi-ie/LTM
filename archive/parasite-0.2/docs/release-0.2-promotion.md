@@ -25,8 +25,8 @@ python -m parasite turn --input turn.json --workspace var/v02
 python -m parasite controlled --input turn.json --workspace var/v02
 python -m parasite inspect --session session-a --workspace var/v02
 python -m parasite verify --workspace var/v02
-python -m parasite legacy init --state Parasite/var --config Parasite/config/runtime-v1.json
-python -m parasite legacy export-v01 --state Parasite/var --output backup.json
+python -m parasite legacy init --state workspaces/archive/parasite-0.2 --config archive/parasite-0.2/config/runtime-v1.json
+python -m parasite legacy export-v01 --state workspaces/archive/parasite-0.2 --output backup.json
 python -m parasite import-v01 --input backup.json --workspace var/v02
 ```
 
@@ -36,7 +36,7 @@ All action and planning commands are unavailable unless the active profile is
 ## Project Structure
 
 ```text
-Parasite/src/parasite/
+archive/parasite-0.2/src/parasite/
   v02/          Root-driven canonical release modules
   legacy.py     v0.1 command compatibility and export
   migration.py  explicit v0.1-to-v0.2 import boundary

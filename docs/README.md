@@ -20,7 +20,8 @@ authority.
 - [Evidence boundary](architecture/evidence-boundary.md)
 - [Scaling laws and runtime metrics](architecture/scaling-laws.md)
 - [LTM-R1 compatibility contract](architecture/fieldir-v1.md)
-- [Parasite 0.2 interactive local runtime](../Parasite/README.md)
+- [Parasite v1 active runtime](../Parasite-v1/README.md)
+- [Archived Parasite 0.2 runtime](../archive/parasite-0.2/README.md)
 
 ## Audits
 

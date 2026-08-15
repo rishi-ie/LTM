@@ -9,8 +9,8 @@ from parasite.contracts import IngestRequest, QueryRequest
 from parasite.optimizer.equilibrium import solve_equilibrium
 from parasite.runtime import ParasiteRuntime
 
-ROOT = Path(__file__).resolve().parents[2]
-CONFIG = ROOT / "Parasite/config/runtime-v1.json"
+ROOT = Path(__file__).resolve().parents[3]
+CONFIG = ROOT / "archive/parasite-0.2/config/runtime-v1.json"
 
 
 def request(kind: str, payload: dict, *, tenant: str = "tenant-a", reality: str = "reality-a", source: str = "source-a", session: str | None = None) -> IngestRequest:

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 from ltm_four_level_f61.runtime import CalibratedNaturalRuntime
@@ -114,7 +113,7 @@ class Chat:
                 print("parasite> " + result.get("response_text", _line(result)))
             except KeyboardInterrupt:
                 print("\nparasite> Inference cancelled. No state was changed.")
-            except Exception as error:
+            except Exception as error:  # noqa: BLE001 - historical terminal safety boundary
                 print(f"parasite> Safe failure: {type(error).__name__}. No state was changed.")
 
 

@@ -92,7 +92,7 @@ PYTHONPATH=src:Parasite-v0.5.1/src .venv/bin/python -m pytest -q \
   tests/ltm_four_level_f1 tests/ltm_four_level_f2 \
   tests/ltm_four_level_f3 tests/ltm_four_level_f4 \
   tests/ltm_four_level_f5 tests/ltm_four_level_f6 \
-  tests/ltm_four_level_f7 tests/ltm_four_level_f8 Parasite/tests
+  tests/ltm_four_level_f7 tests/ltm_four_level_f8 archive/parasite-0.2/tests
 
 PYTHONPATH=src:Parasite-v0.5.1/src .venv/bin/python \
   -m ltm_four_level_f8 run-all \

@@ -56,6 +56,15 @@ def _parser() -> argparse.ArgumentParser:
     chat = commands.add_parser("chat")
     chat.add_argument("--session", required=True)
 
+    panel = commands.add_parser("panel")
+    panel.add_argument("--session", default="main")
+    panel.add_argument("--port", type=int, default=8765)
+
+    checkpoint = commands.add_parser("checkpoint")
+    checkpoint_commands = checkpoint.add_subparsers(dest="checkpoint_command", required=True)
+    checkpoint_export = checkpoint_commands.add_parser("export")
+    checkpoint_export.add_argument("output", type=Path)
+
     inspect = commands.add_parser("inspect")
     inspect.add_argument("--session")
 
@@ -272,6 +281,16 @@ def chat(
 
 
 def _execute(args: argparse.Namespace) -> int:
+    if args.command == "checkpoint":
+        from .checkpoint import export_checkpoint
+
+        _write(export_checkpoint(args.workspace, args.output))
+        return EXIT_OK
+    if args.command == "panel":
+        from .panel import serve
+
+        serve(args.workspace, args.session, args.port)
+        return EXIT_OK
     if args.command == "chat":
         _bootstrap(args.workspace)
     runtime = ParasiteRuntime.open(args.workspace)
@@ -317,6 +336,8 @@ def main(argv: list[str] | None = None) -> int:
         effective_argv = [
             "--workspace", str(Path.cwd() / DEFAULT_WORKSPACE), "chat", "--session", "main",
         ]
+    elif effective_argv[0] in {"panel", "checkpoint"}:
+        effective_argv = ["--workspace", str(DEFAULT_WORKSPACE), *effective_argv]
     parser = _parser()
     try:
         try:
@@ -328,7 +349,9 @@ def main(argv: list[str] | None = None) -> int:
         code = str(exc)
         print(code, file=sys.stderr)
         if code in {"SEALED_ARTIFACT_MISSING", "REPLAY_HASH_MISMATCH",
-                    "GENERATION_HASH_MISMATCH", "ROOT_HASH_MISMATCH"}:
+                    "GENERATION_HASH_MISMATCH", "ROOT_HASH_MISMATCH",
+                    "CHECKPOINT_SOURCE_INVALID", "CHECKPOINT_VERIFICATION_FAILED",
+                    "CHECKPOINT_REPLAY_FAILED", "CHECKPOINT_MANIFEST_CORRUPT"}:
             return EXIT_INTEGRITY
         if code in {"COMPILER_UNAVAILABLE", "DECODER_UNAVAILABLE"}:
             return EXIT_UNAVAILABLE

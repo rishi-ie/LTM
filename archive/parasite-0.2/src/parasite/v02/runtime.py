@@ -15,7 +15,6 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-
 REVISION = "parasite-local/0.2"
 CAPABILITY_PROFILES = {
     "local-conversation": {"conversation": True, "tools": False, "planning": False},

@@ -29,7 +29,7 @@ chat profile has no tool or planning authority.
 cd /Users/rishi/work/ltm
 git switch codex/parasite-0.2-release
 
-PYTHONPATH=Parasite/src:src .venv/bin/python -m parasite \
+PYTHONPATH=archive/parasite-0.2/src:src .venv/bin/python -m parasite \
   --workspace workspaces/my-parasite \
   chat --session main
 ```
@@ -53,16 +53,16 @@ CPU and may take tens of seconds.
 Reproduce the focused check:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Parasite/src:src \
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=archive/parasite-0.2/src:src \
   .venv/bin/python -m pytest \
-  Parasite/tests \
+  archive/parasite-0.2/tests \
   tests/ltm_four_level_f4 \
   tests/ltm_four_level_f5 \
   tests/ltm_four_level_f6 \
   tests/ltm_four_level_f61 -q
 
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Parasite/src:src \
-  .venv/bin/python -m compileall -q Parasite/src/parasite
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=archive/parasite-0.2/src:src \
+  .venv/bin/python -m compileall -q archive/parasite-0.2/src/parasite
 
 git diff --check
 ```
@@ -75,7 +75,7 @@ packages. This is the intentional shortest path to a usable prototype, not the
 final packaging boundary.
 
 The next engineering milestone is to port F4/F5/F6.1 into canonical
-`Parasite/src/parasite/` modules without changing behavior, then remove every
+`archive/parasite-0.2/src/parasite/` modules without changing behavior, then remove every
 runtime import of `ltm_four_level_f*`. Preserve the existing tests as parity
 oracles during that move.
 
@@ -110,8 +110,8 @@ the immediate gap is product consolidation, not a missing conceptual layer.
 ## Evidence map
 
 - Normative architecture: `docs/architecture/architecture-lock-v2.md`
-- Product usage: `Parasite/README.md`
+- Historical product usage: `archive/parasite-0.2/README.md`
 - Session evidence: `Parasite-v0.6/session.md`
 - F-series registry: `docs/experiments/registry.json`
 - F1–F9 specifications/reports: `docs/experiments/four-level/`
-- Current chat entrypoint: `Parasite/src/parasite/v02/chat.py`
+- Archived chat entrypoint: `archive/parasite-0.2/src/parasite/v02/chat.py`

@@ -24,7 +24,7 @@ separately.
 9. [Semantic topology representation](docs/architecture/semantic-topology.md)
 10. [LTM v1 build plan](docs/roadmap/ltm-v1-build-plan.md)
 11. [Authoritative results ledger](docs/roadmap/results-ledger.md)
-12. [Parasite 0.2 interactive local runtime](Parasite/README.md)
+12. [Parasite v1 active runtime](Parasite-v1/README.md)
 13. [Parasite-L8 policy-equilibrium experiment](Parasite-L8/README.md)
 14. [Parasite-L9 compositional policy-equilibrium experiment](Parasite-L9/README.md)
 15. [Parasite-A3 semantic policy-compatibility experiment](docs/experiments/prototype/a3p/report.md)
@@ -109,7 +109,9 @@ while Mumbrane IR is promoted from its isolated validated package.
 - `src/topology_*` and `src/micro_ltm*` — independent historical experiments;
 - `tests/` — tests matching each source package;
 - `configs/` — one frozen configuration per experiment;
-- `Parasite/` — the canonical Parasite 0.2 local runtime and terminal chat;
+- `Parasite` — executable launcher for the active Parasite v1 terminal and control panel;
+- `Parasite-v1/` — the active Root v13 runtime, tests, configuration, and documentation;
+- `archive/parasite-0.2/` — preserved historical Parasite 0.2 implementation;
 - `src/ltm_four_level_f1/`–`src/ltm_four_level_f9/` — preserved four-tier experiment evidence and the currently qualified chat implementation source;
 - `Parasite-L8/` — isolated compiled-policy equilibrium experiment (state ignored);
 - `Parasite-L9/` — isolated compositional signed-policy equilibrium experiment (state ignored);
