@@ -10,6 +10,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from .anthropic_transport import MiniMaxAnthropicTransport
 from .contracts import (
     CanonicalGroundedResult,
     PolicyDecision,
@@ -67,7 +68,14 @@ class ConstrainedDecoder:
     ):
         self.root = root
         self.cache_dir = Path(cache_dir)
-        self.transport = transport or self._transport
+        self.transport = transport or (
+            MiniMaxAnthropicTransport(root.endpoint, root.limit("timeout_seconds"))
+            if root.revision == "parasite-root/vector-native-13" else self._transport
+        )
+
+    @property
+    def live_renderer(self) -> str:
+        return f"{self.root.model.casefold()}/1"
 
     def _transport(self, payload: dict[str, Any], api_key: str) -> dict[str, Any]:
         request = urllib.request.Request(
@@ -83,9 +91,8 @@ class ConstrainedDecoder:
         except (TimeoutError, urllib.error.URLError, urllib.error.HTTPError) as exc:
             raise RuntimeError("DECODER_UNAVAILABLE") from exc
 
-    @staticmethod
-    def _arguments(response: dict[str, Any]) -> dict[str, Any]:
-        if response.get("model") != "MiniMax-M3":
+    def _arguments(self, response: dict[str, Any]) -> dict[str, Any]:
+        if response.get("model") != self.root.model:
             raise ValueError("DECODER_MODEL_MISMATCH")
         try:
             calls = response["choices"][0]["message"]["tool_calls"]
@@ -181,7 +188,7 @@ class ConstrainedDecoder:
             try:
                 record = json.loads(path.read_text(encoding="utf-8"))
                 selected = self._validate(record["value"], result)
-                return self._realize(result, selected, "minimax-m3/1", policy=policy)
+                return self._realize(result, selected, self.live_renderer, policy=policy)
             except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
                 return self.fallback(result, "DECODER_CACHE_INVALID", str(exc))
         api_key = os.environ.get("MINIMAX_API_KEY")
@@ -214,8 +221,9 @@ class ConstrainedDecoder:
                     {"role": "user", "content": canonical(user)},
                 ],
                 "tools": [_tool()], "tool_choice": "auto", "temperature": 0.1,
-                "top_p": 0.95, "max_tokens": self.root.limit("maximum_model_tokens"),
-                "thinking": {"type": "disabled"},
+                "top_p": 0.95,
+                "max_completion_tokens": self.root.limit("maximum_model_tokens"),
+                "thinking": {"type": "adaptive"},
             }
             try:
                 response = self.transport(payload, api_key)
@@ -228,7 +236,7 @@ class ConstrainedDecoder:
                 temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
                 temporary.write_text(canonical(record), encoding="utf-8")
                 os.replace(temporary, path)
-                return self._realize(result, selected, "minimax-m3/1", policy=policy)
+                return self._realize(result, selected, self.live_renderer, policy=policy)
             except RuntimeError as exc:
                 return self.fallback(result, str(exc))
             except (TypeError, ValueError) as exc:

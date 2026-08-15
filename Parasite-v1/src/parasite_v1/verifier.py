@@ -195,7 +195,7 @@ def rebuild_problem(
     ), key=lambda item: item.mumbrane_id))
     if not eligible:
         raise ValueError("FIELD_HAS_NO_DIRECTIONAL_EVIDENCE")
-    if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5"} and request_field is not None:
+    if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-13"} and request_field is not None:
         start = np.array([_verified_prompt_relevance(
             request_field.prompt_mumbranes, item, "start", start_vectors,
         ) for item in eligible])
@@ -216,12 +216,12 @@ def rebuild_problem(
         for right, target in enumerate(eligible):
             value = (
                 _verified_identity_compatibility(source, target)
-                if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5"}
+                if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-13"}
                 else _cosine(source.outbound, target.inbound)
             )
             if left == right:
                 value = 0.0
-            elif source.source_id == target.source_id:
+            elif source.source_id == target.source_id and not root.revision.endswith("-13"):
                 value *= 0.5
             if (
                 source.context.size
@@ -323,8 +323,13 @@ def verify(
             and float(item.content @ terminal.content) >= 0.9
         ]
         if opposite:
-            disposition = "tension"
             tensions = tuple(item.segment.text for item in opposite)
+            if root.revision == "parasite-root/vector-native-13":
+                failures.append("CONTRADICTION_UNRESOLVED")
+                disposition = "abstain"
+                claims = ()
+            else:
+                disposition = "tension"
     base = CanonicalGroundedResult(
         disposition, claims, tensions, failures[0] if failures else None,
         selected_ids if not failures else (), supporting if not failures else (),

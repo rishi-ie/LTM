@@ -30,7 +30,13 @@ from .contracts import (
 )
 from .decoder import ConstrainedDecoder
 from .field import FieldStore
-from .frontier import align_prompt_mumbranes, optimize_frontier, verify_frontier_independent
+from .frontier import (
+    _semantic_goal_key,
+    align_prompt_mumbranes,
+    optimize_frontier,
+    verify_frontier_independent,
+)
+from .minimap import MinimapFieldStore, build_minimap
 from .optimizer import build_problem, optimize
 from .policy import decide
 from .verifier import verify_independent
@@ -95,6 +101,8 @@ class ParasiteRuntime:
         self.root: RootProgram | None = None
         self.compiler: SemanticCompiler | None = None
         self.decoder: ConstrainedDecoder | None = None
+        self._v12_minimap: MinimapFieldStore | None = None
+        self._v12_minimap_source_generation: str | None = None
         if self.store.root_sha256 is not None:
             self._load_components()
 
@@ -133,6 +141,85 @@ class ParasiteRuntime:
             raise ValueError("ROOT_NOT_INITIALIZED")
         return self.root, self.compiler, self.decoder
 
+    def _v12_active_field(
+        self, generation: str, mumbranes: tuple[Any, ...], prompt_rows: tuple[Any, ...]
+    ) -> tuple[tuple[Any, ...], dict[str, Any]]:
+        """Build/reopen the v12 sparse index and return only the request minimap rows."""
+        root = self.root
+        if root is None or root.revision != "parasite-root/vector-native-12":
+            return mumbranes, {}
+        workspace = self.workspace / "minimap-v12"
+        if self._v12_minimap is None or self._v12_minimap_source_generation != generation:
+            self._v12_minimap = MinimapFieldStore(workspace, root)
+            self._v12_minimap.publish(tuple(mumbranes), parent=generation)
+            self._v12_minimap_source_generation = generation
+        starts = tuple(row.identity_key for row in prompt_rows if row.kind == "start" and row.identity_key)
+        goal = next((row for row in prompt_rows if row.kind == "goal"), None)
+        if not starts or goal is None:
+            raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
+        goal_key = goal.identity_key or _semantic_goal_key(goal, mumbranes, root.energy_value("relevance_floor"))
+        minimap = build_minimap(self._v12_minimap, str(starts[0]), str(goal_key))
+        active = self._v12_minimap.load(minimap.active_mumbrane_ids)
+        return active, {
+            "minimap_sha256": minimap.minimap_sha256,
+            "exclusion_certificate_sha256": minimap.exclusion_certificate.certificate_sha256,
+            "active_mumbrane_count": len(active),
+            "field_mumbrane_count": len(self._v12_minimap.all_ids()),
+        }
+
+    def _v13_active_field(
+        self, generation: str, mumbranes: tuple[Any, ...], prompt_rows: tuple[Any, ...]
+    ) -> tuple[tuple[Any, ...], tuple[Any, ...], dict[str, Any]]:
+        """Select a minimap, then recover original grounded Mumbranes for flow."""
+        root = self.root
+        if root is None or root.revision != "parasite-root/vector-native-13":
+            return mumbranes, prompt_rows, {}
+        workspace = self.workspace / "minimap-v13"
+        if self._v12_minimap is None or self._v12_minimap_source_generation != generation:
+            self._v12_minimap = MinimapFieldStore(workspace, root)
+            self._v12_minimap.publish(tuple(mumbranes), parent=generation)
+            self._v12_minimap_source_generation = generation
+        starts = tuple(row.identity_key for row in prompt_rows if row.kind == "start" and row.identity_key)
+        goal = next((row for row in prompt_rows if row.kind == "goal"), None)
+        if not starts or goal is None:
+            raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
+        goal_key = goal.identity_key
+        if goal_key is None:
+            exact = [
+                key for item in mumbranes
+                for text, key in zip(item.outbound_identity_texts, item.outbound_identity_keys, strict=True)
+                if text == goal.span.text or text in goal.span.text or goal.span.text in text
+            ]
+            if len(set(exact)) == 1:
+                goal_key = exact[0]
+        if goal_key is None:
+            raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
+        minimap = build_minimap(self._v12_minimap, str(starts[0]), str(goal_key))
+        by_id = {item.mumbrane_id: item for item in mumbranes}
+        active = tuple(by_id[item] for item in minimap.active_mumbrane_ids)
+        if goal.identity_key is None:
+            matches = [
+                (text, vector) for item in active
+                for text, key, vector in zip(
+                    item.outbound_identity_texts, item.outbound_identity_keys,
+                    item.outbound, strict=True,
+                ) if key == goal_key
+            ]
+            if not matches:
+                raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
+            text, vector = matches[0]
+            prompt_rows = tuple(
+                replace(row, identity_text=text, identity_key=str(goal_key),
+                        vector=tuple(float(value) for value in vector))
+                if row is goal else row for row in prompt_rows
+            )
+        return active, prompt_rows, {
+            "minimap_sha256": minimap.minimap_sha256,
+            "exclusion_certificate_sha256": minimap.exclusion_certificate.certificate_sha256,
+            "active_mumbrane_count": len(active),
+            "field_mumbrane_count": len(self._v12_minimap.all_ids()),
+        }
+
     def init(
         self, root_path: str | Path, primary_path: str | Path | None = None
     ) -> MutationReceipt:
@@ -169,6 +256,10 @@ class ParasiteRuntime:
             raise ValueError("AUTHORITY_POLICY_VIOLATION")
         self.store.archive(source)
         compilation = compiler.compile_document(source)
+        if "COMPILER_UNAVAILABLE" in compilation.diagnostics and compilation.disposition == "opaque_preserved":
+            # The source archive is retained for retry, but no opaque provider outage
+            # is allowed to become an idempotent evidence publication.
+            raise RuntimeError("COMPILER_UNAVAILABLE")
         return self.store.publish(source, compilation, idempotency_key=idempotency_key)
 
     def _failure_result(
@@ -272,7 +363,7 @@ class ParasiteRuntime:
         # Policy rows are field-resident but never factual Mumbranes.  A pre-policy
         # gate may stop a request before session evidence or optimisation is entered.
         policy_generation = self.store.active_generation
-        if root.revision.endswith("-5") and policy_generation is not None:
+        if root.revision.endswith(("-5", "-12", "-13")) and policy_generation is not None:
             pre = decide(self.store.policy_mumbranes(policy_generation), intent=boundary.intent,
                          phase="pre_verification", condition="prompt")
             if pre is not None and pre.action != "answer":
@@ -284,7 +375,7 @@ class ParasiteRuntime:
                 pre_policy_sha = pre.decision_sha256
 
         committed = []
-        for index, proposal in enumerate(proposals):
+        for index, proposal in enumerate(() if root.revision.endswith("-13") else proposals):
             evidence = SourceEnvelope.from_text(
                 tenant_id=request.tenant_id, reality_id=request.reality_id,
                 source_id=f"{request.request_id}:secondary:{index}", tier="secondary",
@@ -306,6 +397,8 @@ class ParasiteRuntime:
         if committed:
             self.store.update_turn(request.request_id, "secondary_committed")
             trace.append(("state", "secondary_committed"))
+        elif proposals and root.revision.endswith("-13"):
+            trace.append(("secondary_proposals_request_local", len(proposals)))
 
         preferences = self.store.session_preferences(request.session_id)
         if any("brief" in item.casefold() or "concise" in item.casefold() for item in preferences):
@@ -313,7 +406,7 @@ class ParasiteRuntime:
         elif any("detailed" in item.casefold() for item in preferences):
             boundary = replace(boundary, presentation="detailed")
 
-        checkpoints = self.store.frontier_checkpoints(request.request_id) if root.revision.endswith(("-4", "-5")) else ()
+        checkpoints = self.store.frontier_checkpoints(request.request_id) if root.revision.endswith(("-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12")) else ()
         pinned_generation = (
             str(checkpoints[-1]["state"]["generation_sha256"]) if checkpoints else None
         )
@@ -324,10 +417,32 @@ class ParasiteRuntime:
         self.store.update_turn(request.request_id, "field_pinned")
         trace.append(("state", "field_pinned"))
         prompt_rows = compiler.prompt_mumbranes(boundary)
-        if root.revision.endswith(("-4", "-5")):
+        if root.revision.endswith(("-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12", "-13")):
             try:
-                prompt_rows = align_prompt_mumbranes(prompt_rows, mumbranes)
+                prompt_rows = align_prompt_mumbranes(prompt_rows, mumbranes, root)
             except ValueError as exc:
+                return self._fallback(request, "abstain", str(exc), trace, generation)
+            trace.append(("state", "prompt_aligned"))
+        minimap_trace: dict[str, Any] = {}
+        if root.revision == "parasite-root/vector-native-12":
+            try:
+                mumbranes, minimap_trace = self._v12_active_field(generation, mumbranes, prompt_rows)
+                trace.append(("minimap_sha256", minimap_trace["minimap_sha256"]))
+                trace.append(("minimap_active_mumbrane_count", minimap_trace["active_mumbrane_count"]))
+                trace.append(("minimap_field_mumbrane_count", minimap_trace["field_mumbrane_count"]))
+                trace.append(("exclusion_certificate_sha256", minimap_trace["exclusion_certificate_sha256"]))
+            except (OSError, RuntimeError, TypeError, ValueError) as exc:
+                return self._fallback(request, "abstain", str(exc), trace, generation)
+        elif root.revision == "parasite-root/vector-native-13":
+            try:
+                mumbranes, prompt_rows, minimap_trace = self._v13_active_field(
+                    generation, mumbranes, prompt_rows,
+                )
+                trace.append(("minimap_sha256", minimap_trace["minimap_sha256"]))
+                trace.append(("minimap_active_mumbrane_count", minimap_trace["active_mumbrane_count"]))
+                trace.append(("minimap_field_mumbrane_count", minimap_trace["field_mumbrane_count"]))
+                trace.append(("exclusion_certificate_sha256", minimap_trace["exclusion_certificate_sha256"]))
+            except (OSError, RuntimeError, TypeError, ValueError) as exc:
                 return self._fallback(request, "abstain", str(exc), trace, generation)
         assertion_count, preference_count = self.store.session_evidence_counts(request.session_id)
         identity_fingerprint = digest(tuple(sorted(
@@ -347,7 +462,7 @@ class ParasiteRuntime:
         trace.append(("identity_fingerprint", identity_fingerprint))
         trace.append(("secondary_assertion_count", assertion_count))
         trace.append(("secondary_preference_count", preference_count))
-        if root.revision.endswith(("-4", "-5")):
+        if root.revision.endswith(("-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12")):
             resumed = None
             if checkpoints:
                 state_value = checkpoints[-1]["state"]
@@ -397,7 +512,7 @@ class ParasiteRuntime:
             if policy is not None and policy.presentation != "inherit":
                 boundary = replace(boundary, presentation=policy.presentation)
             response = decoder.render(result, boundary, policy)
-            state = "rendered" if response.renderer == "minimax-m3/1" else "fallback"
+            state = "rendered" if response.renderer.startswith("minimax-") else "fallback"
             self.store.update_turn(request.request_id, state)
             trace.append(("state", state))
             return self._complete(request, result, response, trace)
@@ -419,7 +534,7 @@ class ParasiteRuntime:
         if policy is not None and policy.presentation != "inherit":
             boundary = replace(boundary, presentation=policy.presentation)
         response = decoder.render(result, boundary, policy)
-        state = "rendered" if response.renderer == "minimax-m3/1" else "fallback"
+        state = "rendered" if response.renderer.startswith("minimax-") else "fallback"
         self.store.update_turn(request.request_id, state)
         trace.append(("state", state))
         return self._complete(request, result, response, trace)
@@ -428,7 +543,7 @@ class ParasiteRuntime:
         self, root: RootProgram, boundary: Any, generation: str,
         result: CanonicalGroundedResult, trace: list[tuple[str, Any]],
     ) -> PolicyDecision | None:
-        if not root.revision.endswith("-5"):
+        if not root.revision.endswith(("-5", "-12", "-13")):
             return None
         condition = "verified_answer" if result.disposition == "answer" else (
             "tension" if result.disposition == "tension" else "unverified"

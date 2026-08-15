@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
+import re
 import shlex
+import shutil
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 from typing import Any, TextIO
@@ -18,6 +22,11 @@ EXIT_ABSTAIN = 2
 EXIT_USAGE = 64
 EXIT_INTEGRITY = 65
 EXIT_UNAVAILABLE = 69
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+REPOSITORY_ROOT = PACKAGE_ROOT.parent
+DEFAULT_WORKSPACE = REPOSITORY_ROOT / "workspaces/parasite-v1"
+BOOTSTRAP_ROOT = PACKAGE_ROOT / "config/root-v13.json"
+BOOTSTRAP_PRIMARY = PACKAGE_ROOT / "config/primary-v1.json"
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -36,6 +45,7 @@ def _parser() -> argparse.ArgumentParser:
     ingest.add_argument("--file", required=True, type=Path)
     ingest.add_argument("--session")
     ingest.add_argument("--scope", default="global")
+    ingest.add_argument("--document-anchor")
     ingest.add_argument("--idempotency-key")
 
     ask = commands.add_parser("ask")
@@ -73,6 +83,56 @@ def _write(value: Any, output: TextIO | None = None) -> None:
     output.flush()
 
 
+def _failure_code(exc: BaseException) -> str:
+    match = re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", str(exc))
+    return match.group(0) if match else type(exc).__name__.upper()
+
+
+def _social_response(text: str) -> str | None:
+    normalized = " ".join(text.lower().strip().rstrip("!?.").split())
+    if normalized in {"hi", "hello", "hey", "good morning", "good evening"}:
+        return "Hello. What would you like to reason about?"
+    if normalized in {"thanks", "thank you", "thank you very much", "thx"}:
+        return "You're welcome."
+    if normalized in {"who are you", "what are you", "what is your name"}:
+        return "I'm Parasite v1, a grounded reasoning runtime."
+    if normalized in {"what can you do", "what do you do", "help"}:
+        return (
+            "I answer from explicitly ingested evidence, verify 1–4-hop paths, and abstain "
+            "when support is insufficient. Use /help for terminal commands."
+        )
+    return None
+
+
+def _bootstrap(workspace: Path) -> None:
+    """Create a missing default workspace, publishing only after verification."""
+    if workspace.exists():
+        if not (workspace / "catalog.sqlite3").is_file() or not any(
+            (workspace / "roots").glob("*.json")
+        ):
+            raise ValueError("WORKSPACE_PARTIAL_INITIALIZATION")
+        return
+    encoder = REPOSITORY_ROOT / ".models/all-MiniLM-L6-v2"
+    if not encoder.is_dir():
+        raise ValueError("LOCAL_ENCODER_MISSING")
+    if not os.environ.get("MINIMAX_API_KEY"):
+        raise ValueError("MINIMAX_API_KEY_REQUIRED")
+    workspace.parent.mkdir(parents=True, exist_ok=True)
+    temporary = Path(tempfile.mkdtemp(prefix=f".{workspace.name}.", dir=workspace.parent))
+    try:
+        runtime = ParasiteRuntime.open(temporary)
+        try:
+            runtime.init(BOOTSTRAP_ROOT, BOOTSTRAP_PRIMARY)
+            if not runtime.verify()["verified"]:
+                raise ValueError("BOOTSTRAP_VERIFICATION_FAILED")
+        finally:
+            runtime.close()
+        os.replace(temporary, workspace)
+    except BaseException:
+        shutil.rmtree(temporary, ignore_errors=True)
+        raise
+
+
 def _source(runtime: ParasiteRuntime, args: argparse.Namespace) -> SourceEnvelope:
     if runtime.root is None:
         raise ValueError("ROOT_NOT_INITIALIZED")
@@ -89,6 +149,7 @@ def _source(runtime: ParasiteRuntime, args: argparse.Namespace) -> SourceEnvelop
         source_sha256=hashlib.sha256(payload).hexdigest(),
         authority=runtime.root.prior(args.tier), scope_id=args.scope,
         session_id=args.session, kind=args.kind.replace("behavioral-policy", "behavioral_policy"),
+        document_anchor_text=args.document_anchor,
     )
 
 
@@ -106,6 +167,62 @@ def _ask(
     return answer, code
 
 
+def _chat_command(
+    runtime: ParasiteRuntime, session: str, parts: list[str], output: TextIO,
+    diagnostics: TextIO,
+) -> bool:
+    command = parts[0]
+    if command == "/exit":
+        return True
+    if command == "/help":
+        diagnostics.write(
+            "/inspect /verify /field /evidence /source ID /ingest TIER ID FILE "
+            "/retract ID /clear /exit\n"
+        )
+    elif command == "/inspect":
+        _write(runtime.inspect(session), output)
+    elif command == "/verify":
+        _write(runtime.verify(), output)
+    elif command == "/field":
+        generation, rows = runtime.store.pin(session)
+        _write({
+            "generation_sha256": generation,
+            "mumbranes": tuple(item.mumbrane_id for item in rows),
+        }, output)
+    elif command == "/evidence":
+        _write(runtime.evidence(session), output)
+    elif command == "/source" and len(parts) == 2:
+        _write(runtime.source(parts[1]), output)
+    elif command == "/ingest" and len(parts) == 4:
+        if runtime.root is None:
+            raise ValueError("ROOT_NOT_INITIALIZED")
+        tier, source_id, filename = parts[1:]
+        if tier not in {"primary", "weight", "secondary"}:
+            raise ValueError("TIER_INVALID")
+        payload = Path(filename).read_bytes()
+        envelope = SourceEnvelope(
+            runtime.root.tenant_id, runtime.root.reality_id, source_id, tier,
+            payload, hashlib.sha256(payload).hexdigest(),
+            authority=runtime.root.prior(tier),
+            session_id=session if tier == "secondary" else None,
+        )
+        _write(runtime.ingest(
+            envelope, idempotency_key=f"chat-ingest:{source_id}:{envelope.source_sha256}",
+        ), output)
+    elif command == "/retract" and len(parts) == 2:
+        _write(runtime.retract(
+            parts[1], idempotency_key=f"chat-retract:{parts[1]}:{uuid.uuid4().hex}",
+        ), output)
+    elif command == "/clear":
+        _write(runtime.clear_session(
+            session, idempotency_key=f"chat-clear:{session}:{uuid.uuid4().hex}",
+        ), output)
+    else:
+        diagnostics.write("Invalid chat command. Use /help.\n")
+    diagnostics.flush()
+    return False
+
+
 def chat(
     runtime: ParasiteRuntime,
     session: str,
@@ -115,76 +232,48 @@ def chat(
     diagnostics: TextIO = sys.stderr,
 ) -> int:
     """Run an inspectable terminal conversation without granting transcript authority."""
-    diagnostics.write("Parasite v1 chat. Use /help for commands.\n")
+    revision = runtime.root.revision if runtime.root is not None else "uninitialized"
+    diagnostics.write(f"Parasite v1 — {revision}. Use /help for commands.\n")
+    diagnostics.flush()
     counter = 0
     while True:
         try:
-            line = input_fn("parasite> ").strip()
+            line = input_fn("you> ").strip()
         except EOFError:
             return EXIT_OK
         if not line:
             continue
         if not line.startswith("/"):
+            social = _social_response(line)
+            if social is not None:
+                output.write(f"Parasite> {social}\n")
+                output.flush()
+                continue
             counter += 1
-            answer, _ = _ask(
-                runtime, session=session,
-                request_id=f"chat:{session}:{counter}:{uuid.uuid4().hex[:12]}", text=line,
-            )
-            _write(answer, output)
+            try:
+                answer, _ = _ask(
+                    runtime, session=session,
+                    request_id=f"chat:{session}:{counter}:{uuid.uuid4().hex[:12]}", text=line,
+                )
+                output.write(f"Parasite> {answer.response.response_text}\n")
+                output.flush()
+            except (OSError, RuntimeError, TypeError, ValueError) as exc:
+                output.write(
+                    f"Parasite> I couldn't complete that turn. [{_failure_code(exc)}]\n"
+                )
+                output.flush()
             continue
-        parts = shlex.split(line)
-        command = parts[0]
-        if command == "/exit":
-            return EXIT_OK
-        if command == "/help":
-            diagnostics.write(
-                "/inspect /verify /field /evidence /source ID /ingest TIER ID FILE "
-                "/retract ID /clear /exit\n"
-            )
-        elif command == "/inspect":
-            _write(runtime.inspect(session), output)
-        elif command == "/verify":
-            _write(runtime.verify(), output)
-        elif command == "/field":
-            generation, rows = runtime.store.pin(session)
-            _write({
-                "generation_sha256": generation,
-                "mumbranes": tuple(item.mumbrane_id for item in rows),
-            }, output)
-        elif command == "/evidence":
-            _write(runtime.evidence(session), output)
-        elif command == "/source" and len(parts) == 2:
-            _write(runtime.source(parts[1]), output)
-        elif command == "/ingest" and len(parts) == 4:
-            if runtime.root is None:
-                raise ValueError("ROOT_NOT_INITIALIZED")
-            tier, source_id, filename = parts[1:]
-            if tier not in {"primary", "weight", "secondary"}:
-                raise ValueError("TIER_INVALID")
-            payload = Path(filename).read_bytes()
-            envelope = SourceEnvelope(
-                runtime.root.tenant_id, runtime.root.reality_id, source_id, tier,
-                payload, hashlib.sha256(payload).hexdigest(),
-                authority=runtime.root.prior(tier),
-                session_id=session if tier == "secondary" else None,
-            )
-            _write(runtime.ingest(
-                envelope, idempotency_key=f"chat-ingest:{source_id}:{envelope.source_sha256}",
-            ), output)
-        elif command == "/retract" and len(parts) == 2:
-            _write(runtime.retract(
-                parts[1], idempotency_key=f"chat-retract:{parts[1]}:{uuid.uuid4().hex}",
-            ), output)
-        elif command == "/clear":
-            _write(runtime.clear_session(
-                session, idempotency_key=f"chat-clear:{session}:{uuid.uuid4().hex}",
-            ), output)
-        else:
-            diagnostics.write("Invalid chat command. Use /help.\n")
-        diagnostics.flush()
+        try:
+            if _chat_command(runtime, session, shlex.split(line), output, diagnostics):
+                return EXIT_OK
+        except (OSError, RuntimeError, TypeError, ValueError) as exc:
+            output.write(f"Parasite> Command failed. [{_failure_code(exc)}]\n")
+            output.flush()
 
 
 def _execute(args: argparse.Namespace) -> int:
+    if args.command == "chat":
+        _bootstrap(args.workspace)
     runtime = ParasiteRuntime.open(args.workspace)
     try:
         if args.command == "init":
@@ -223,14 +312,19 @@ def _execute(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    effective_argv = list(sys.argv[1:] if argv is None else argv)
+    if not effective_argv:
+        effective_argv = [
+            "--workspace", str(Path.cwd() / DEFAULT_WORKSPACE), "chat", "--session", "main",
+        ]
     parser = _parser()
     try:
         try:
-            args = parser.parse_args(argv)
+            args = parser.parse_args(effective_argv)
         except SystemExit as exc:
             return EXIT_OK if exc.code == 0 else EXIT_USAGE
         return _execute(args)
-    except (OSError, TypeError, ValueError) as exc:
+    except (OSError, RuntimeError, TypeError, ValueError) as exc:
         code = str(exc)
         print(code, file=sys.stderr)
         if code in {"SEALED_ARTIFACT_MISSING", "REPLAY_HASH_MISMATCH",

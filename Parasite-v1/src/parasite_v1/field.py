@@ -17,7 +17,15 @@ from typing import Any
 
 import numpy as np
 
-from .contracts import MutationReceipt, RootProgram, SourceEnvelope, SourceSpan, canonical, digest
+from .contracts import (
+    MutationReceipt,
+    RootProgram,
+    SourceEnvelope,
+    SourceSpan,
+    canonical,
+    digest,
+    normalized_anchor_text,
+)
 
 
 def _sha_file(path: Path) -> str:
@@ -328,7 +336,7 @@ class FieldStore:
             evidence_kind = "assertion"
         if source.tier != "secondary" and evidence_kind is not None:
             raise ValueError("SESSION_EVIDENCE_KIND_REQUIRED")
-        request_sha256 = digest((source.source_sha256, source.tier, source.session_id, evidence_kind, source.kind))
+        request_sha256 = digest((source.source_sha256, source.tier, source.session_id, evidence_kind, source.kind, source.document_anchor_text))
         previous = self.transaction(idempotency_key, request_sha256)
         if previous is not None:
             return previous
@@ -394,6 +402,7 @@ class FieldStore:
                         "compiler_sha256": compilation.compiler_sha256,
                         "tier": source.tier,
                         "source_kind": source.kind,
+                        "document_anchor_text": source.document_anchor_text,
                         "session_id": source.session_id,
                         "segment": segment.segment,
                         "row": index,
@@ -433,6 +442,7 @@ class FieldStore:
                     "sidecar_sha256": sidecar_sha256,
                     "sidecar_path": str(sidecar_path),
                     "disposition": compilation.disposition,
+                    "document_anchor_text": source.document_anchor_text,
                     "mumbranes": mumbranes,
                     "policies": getattr(compilation, "policies", ()),
                 }
@@ -547,7 +557,7 @@ class FieldStore:
                     raise ValueError("VECTOR_NORM_INVALID")
                 if np.any(values[~mask]):
                     raise ValueError("VECTOR_UNUSED_ROW_INVALID")
-            if self._root_revision() in {"parasite-root/vector-native-3", "parasite-root/vector-native-5"}:
+            if self._root_revision() in {"parasite-root/vector-native-3", "parasite-root/vector-native-5", "parasite-root/vector-native-7", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"}:
                 for item in record["mumbranes"]:
                     for direction in ("inbound", "outbound"):
                         count = int(item[f"{direction}_count"])
@@ -559,9 +569,12 @@ class FieldStore:
                             or any(not isinstance(key, str) or len(key) != 64 for key in keys)
                         ):
                             raise ValueError("ENDPOINT_IDENTITY_METADATA_INVALID")
+                        identity_value = (lambda text: normalized_anchor_text(text)
+                                          if self._root_revision() in {"parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"}
+                                          else text)
                         expected = tuple(digest((
                             "endpoint-identity/1", self.root_sha256,
-                            "directional-projection-v3", text.encode("utf-8"),
+                            "directional-projection-v3", identity_value(text).encode("utf-8"),
                         )) for text in texts)
                         if tuple(keys) != expected:
                             raise ValueError("ENDPOINT_IDENTITY_HASH_MISMATCH")

@@ -11,6 +11,11 @@ from parasite_v1.contracts import RootProgram, SourceEnvelope
 ROOT = Path(__file__).resolve().parents[1] / "config" / "root-v1.json"
 ROOT_V2 = Path(__file__).resolve().parents[1] / "config" / "root-v2.json"
 ROOT_V3 = Path(__file__).resolve().parents[1] / "config" / "root-v3.json"
+ROOT_V7 = Path(__file__).resolve().parents[1] / "config" / "root-v7.json"
+ROOT_V10 = Path(__file__).resolve().parents[1] / "config" / "root-v10.json"
+ROOT_V11 = Path(__file__).resolve().parents[1] / "config" / "root-v11.json"
+ROOT_V12 = Path(__file__).resolve().parents[1] / "config" / "root-v12.json"
+ROOT_V13 = Path(__file__).resolve().parents[1] / "config" / "root-v13.json"
 
 
 def encoder(texts: list[str]) -> np.ndarray:
@@ -22,8 +27,8 @@ def encoder(texts: list[str]) -> np.ndarray:
     return np.stack(rows) if rows else np.zeros((0, 384), dtype=np.float32)
 
 
-def response(tool: str, value: dict) -> dict:
-    return {"model": "MiniMax-M3", "id": "response-1", "choices": [{"message": {
+def response(tool: str, value: dict, model: str = "MiniMax-M3") -> dict:
+    return {"model": model, "id": "response-1", "choices": [{"message": {
         "tool_calls": [{"function": {"name": tool, "arguments": json.dumps(value)}}]
     }}]}
 
@@ -102,6 +107,101 @@ def test_segment_v1_preserves_exact_offsets() -> None:
     assert [span.text for span in spans] == ["One sentence.", "Second sentence!"]
     for span in spans:
         span.validate(item)
+
+
+def test_v10_compiler_uses_local_document_anchor_and_two_relation_rows(tmp_path, monkeypatch) -> None:
+    text = "Alpha Title\nAlpha Title is connected to Beta. Beta determines 2024."
+    value = {"segments": [{"relations": []}, {"relations": [
+        {"inbound_origin": "document_anchor", "inbound_text": "Alpha Title", "outbound_origin": "segment", "outbound_text": "Beta", "relation_family": "dependency", "polarity": "positive", "modality": "asserted", "quotation": False, "confidence": 0.99, "ambiguity": "none", "object_type": "entity"},
+        {"inbound_origin": "segment", "inbound_text": "Beta", "outbound_origin": "segment", "outbound_text": "2024", "relation_family": "temporal", "polarity": "positive", "modality": "asserted", "quotation": False, "confidence": 0.99, "ambiguity": "none", "object_type": "date"},
+    ]}]}
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    item = SourceEnvelope.from_text(tenant_id="local", reality_id="default", source_id="doc:v10", tier="weight", text=text, document_anchor_text="Alpha Title")
+    compiler = SemanticCompiler(RootProgram.load(ROOT_V10), tmp_path, encoder=encoder,
+                                transport=lambda *_: response("submit_segment_semantics", value))
+    result = compiler.compile_document(item)
+    assert result.disposition == "partially_compiled"
+    assert result.segments[1].inbound_identity_texts[0] == "Alpha Title"
+    assert len(result.segments[1].outbound) == 1
+
+
+def test_v12_prompt_uses_intent_and_authority_zero_full_question_goal(tmp_path, monkeypatch) -> None:
+    prompt = "What signal is activated when Aster Relay transfers control?"
+    value = {
+        "start_texts": ["Aster Relay"],
+        "goal_texts": ["identify the signal activated during Aster Relay control transfer"],
+        "assertion_texts": [], "preference_texts": [], "confidence": 0.7,
+        "presentation": "brief", "answer_type": "entity", "intent": "grounded_question",
+    }
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    compiler = SemanticCompiler(
+        RootProgram.load(ROOT_V12), tmp_path, encoder=encoder,
+        transport=lambda *_: response("submit_prompt_semantics", value, "MiniMax-M2.7"),
+    )
+    boundary, evidence = compiler.compile_prompt(
+        request_id="prompt:v12", prompt=prompt, tenant_id="local", reality_id="default",
+    )
+    assert boundary.start_spans[0].text == "Aster Relay"
+    assert boundary.goal_spans[0].text == prompt
+    assert evidence == ()
+
+
+def test_v13_anchorless_single_sentence_uses_from_to_and_replays_semantically(tmp_path, monkeypatch) -> None:
+    text = "Alpha leads directly to beta."
+    value = {"relations": [{
+        "segment_id": "s0", "from_text": "Alpha", "from_occurrence": 0,
+        "to_text": "beta", "to_occurrence": 0, "relation_family": "causal",
+        "polarity": "positive", "modality": "asserted", "quotation": False,
+    }]}
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    calls = []
+    def transport(payload, _key):
+        calls.append(payload)
+        return response("submit_segment_semantics", value, "MiniMax-M2.7")
+    compiler = SemanticCompiler(RootProgram.load(ROOT_V13), tmp_path, encoder=encoder, transport=transport)
+    first = compiler.compile_document(source(text))
+    second = compiler.compile_document(source(text))
+    assert len(calls) == 1
+    assert first.disposition == second.disposition == "compiled"
+    assert first.segments[0].inbound[0].text == "Alpha"
+    assert first.segments[0].outbound[0].text == "beta"
+    assert first.segments[0].directional_evidence_eligible
+    assert first.evidence_sha256 != second.evidence_sha256
+
+
+def test_v13_explicit_anchor_is_metadata_not_an_endpoint(tmp_path, monkeypatch) -> None:
+    text = "Alpha Title\nAlpha Title controls Beta."
+    value = {"relations": [{
+        "segment_id": "s1", "from_text": "Alpha Title", "from_occurrence": 0,
+        "to_text": "Beta", "to_occurrence": 0, "relation_family": "dependency",
+        "polarity": "positive", "modality": "asserted", "quotation": False,
+    }]}
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    item = SourceEnvelope.from_text(tenant_id="local", reality_id="default", source_id="doc:v13",
+                                    tier="weight", text=text, document_anchor_text="Alpha Title")
+    compiler = SemanticCompiler(RootProgram.load(ROOT_V13), tmp_path, encoder=encoder,
+                                transport=lambda *_: response("submit_segment_semantics", value, "MiniMax-M2.7"))
+    result = compiler.compile_document(item)
+    assert result.segments[1].inbound_identity_texts == ("Alpha Title",)
+    assert result.segments[1].outbound_identity_texts == ("Beta",)
+
+
+def test_v11_compiler_accepts_the_root_selected_model(tmp_path, monkeypatch) -> None:
+    root = RootProgram.load(ROOT_V11)
+    value = {"segments": [{"relations": []}, {"relations": [{
+        "inbound_origin": "document_anchor", "inbound_text": "Aster Relay",
+        "outbound_origin": "segment", "outbound_text": "Bronze Gate",
+        "relation_family": "causal", "polarity": "positive", "modality": "asserted",
+        "quotation": False, "confidence": 1.0, "ambiguity": "none", "object_type": "entity",
+    }]}]}
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    item = SourceEnvelope.from_text(tenant_id="local", reality_id="default", source_id="doc:v11",
+                                    tier="weight", text="Aster Relay\nAster Relay transfers control to Bronze Gate.",
+                                    document_anchor_text="Aster Relay")
+    compiler = SemanticCompiler(root, tmp_path, encoder=encoder,
+                                transport=lambda *_: response("submit_segment_semantics", value, root.model))
+    result = compiler.compile_document(item)
+    assert result.segments[1].directional_evidence_eligible
 
 
 def test_question_cannot_become_session_evidence(tmp_path, monkeypatch) -> None:
@@ -248,3 +348,70 @@ def test_v3_resolves_endpoint_identities_and_full_secondary_sentences(
         ("assertion", 1.0), ("preference", 1.0),
     ]
     assert evidence[0].span.text.startswith("I assert that if")
+
+
+def test_v7_compact_positional_semantics_keep_structure_local(tmp_path, monkeypatch) -> None:
+    text = (
+        "If condition alpha is present, state beta follows.\n"
+        "If state beta is present, state gamma follows."
+    )
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    seen = []
+
+    def transport(payload, _key):
+        input_value = json.loads(payload["messages"][1]["content"])
+        seen.append(input_value)
+        return response("submit_segment_semantics", {"segments": [
+            {"relations": [{
+                "inbound_text": "condition alpha is present", "outbound_text": "state beta follows",
+                "inbound_identity_text": "condition alpha", "outbound_identity_text": "state beta",
+                "relation_family": "conditional", "polarity": "positive", "modality": "conditional",
+                "quotation": False, "confidence": 0.99, "ambiguity": "none",
+            }]},
+            {"relations": [{
+                "inbound_text": "state beta is present", "outbound_text": "state gamma follows",
+                "inbound_identity_text": "state beta", "outbound_identity_text": "state gamma",
+                "relation_family": "conditional", "polarity": "positive", "modality": "conditional",
+                "quotation": False, "confidence": 0.99, "ambiguity": "none",
+            }]},
+        ]})
+
+    compiled = SemanticCompiler(RootProgram.load(ROOT_V7), tmp_path, encoder=encoder, transport=transport).compile_document(source(text))
+    assert compiled.disposition == "compiled"
+    assert all("segment_id" not in item and set(item) == {"text"} for item in seen[0]["segments"])
+    assert compiled.segments[0].outbound_identity_texts == ("state beta",)
+    assert len(compiled.segments[0].outbound_identity_keys[0]) == 64
+
+
+def test_v7_rejects_provider_structure_and_positional_mismatch(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    calls = []
+
+    def transport(_payload, _key):
+        calls.append(1)
+        return response("submit_segment_semantics", {"segments": [{
+            "segment_id": "provider-owned", "relations": [],
+        }]})
+
+    compiled = SemanticCompiler(RootProgram.load(ROOT_V7), tmp_path, encoder=encoder, transport=transport).compile_document(source("If condition alpha is present, state beta follows."))
+    assert len(calls) == 2
+    assert compiled.disposition == "opaque_preserved"
+    assert "COMPILER_SCHEMA_INVALID" in compiled.diagnostics
+
+
+def test_v7_explicit_conditional_derives_identity_locally(tmp_path, monkeypatch) -> None:
+    text = "If state minimap-00 is present, state minimap-01 follows."
+    monkeypatch.setenv("MINIMAX_API_KEY", "test")
+    value = {"segments": [{"relations": [{
+        "inbound_text": "minimap-00", "outbound_text": "minimap-01",
+        "inbound_identity_text": "state minimap-00", "outbound_identity_text": "state minimap-01",
+        "relation_family": "conditional", "polarity": "positive", "modality": "conditional",
+        "quotation": False, "confidence": 0.99, "ambiguity": "none",
+    }]}]}
+    compiled = SemanticCompiler(
+        RootProgram.load(ROOT_V7), tmp_path, encoder=encoder,
+        transport=lambda *_: response("submit_segment_semantics", value),
+    ).compile_document(source(text))
+    assert compiled.disposition == "compiled"
+    assert compiled.segments[0].inbound_identity_texts == ("state minimap-00",)
+    assert compiled.segments[0].outbound_identity_texts == ("state minimap-01",)

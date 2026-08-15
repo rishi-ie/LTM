@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+import unicodedata
 from dataclasses import asdict, dataclass, is_dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -72,6 +73,7 @@ class SourceEnvelope:
     valid_to: int | None = None
     session_id: str | None = None
     kind: Literal["factual", "behavioral_policy"] = "factual"
+    document_anchor_text: str | None = None
 
     def __post_init__(self) -> None:
         for value, name in (
@@ -93,6 +95,11 @@ class SourceEnvelope:
             self.source_bytes.decode("utf-8")
         except UnicodeDecodeError as exc:
             raise ValueError("SOURCE_UTF8_INVALID") from exc
+        if self.document_anchor_text is not None and (
+            not self.document_anchor_text.strip()
+            or self.document_anchor_text not in self.text
+        ):
+            raise ValueError("DOCUMENT_ANCHOR_INVALID")
         _unit(self.authority, "source_authority")
         if self.tier == "secondary" and not self.session_id:
             raise ValueError("SECONDARY_SESSION_REQUIRED")
@@ -117,6 +124,11 @@ class SourceEnvelope:
         return self.source_bytes.decode("utf-8")
 
 
+def normalized_anchor_text(text: str) -> str:
+    """Frozen v10 anchor identity normalization; never used for vector edges."""
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
 @dataclass(frozen=True, slots=True)
 class SourceSpan:
     char_start: int
@@ -138,6 +150,19 @@ class SourceSpan:
 
 
 @dataclass(frozen=True, slots=True)
+class DocumentAnchor:
+    text: str
+    span: SourceSpan
+    identity_key: str
+    source_sha256: str
+    tenant_id: str
+    reality_id: str
+    scope_id: str
+    valid_from: int | None
+    valid_to: int | None
+
+
+@dataclass(frozen=True, slots=True)
 class CompilerFingerprint:
     endpoint: str
     requested_model: str
@@ -154,7 +179,7 @@ class CompilerFingerprint:
     projection_revision: str
 
     def __post_init__(self) -> None:
-        if self.requested_model != "MiniMax-M3" or self.reported_model != self.requested_model:
+        if self.requested_model not in {"MiniMax-M3", "MiniMax-M2.7"} or self.reported_model != self.requested_model:
             raise ValueError("COMPILER_MODEL_MISMATCH")
         if self.role not in {"document_compiler", "prompt_compiler", "decoder"}:
             raise ValueError("COMPILER_ROLE_INVALID")
@@ -263,6 +288,7 @@ class RootProgram:
     compiler_policy: tuple[tuple[str, tuple[str, ...]], ...] = ()
     frontier_policy: tuple[tuple[str, str | int], ...] = ()
     behavior_policy: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    minimap_policy: tuple[tuple[str, str | int], ...] = ()
 
     REQUIRED = frozenset({
         "revision", "tenant_id", "reality_id", "model", "endpoint", "encoder_path",
@@ -277,10 +303,12 @@ class RootProgram:
         required = cls.REQUIRED if revision == "parasite-root/vector-native-1" else (
             cls.REQUIRED | {"compiler_policy"}
         )
-        if revision in {"parasite-root/vector-native-4", "parasite-root/vector-native-5"}:
+        if revision in {"parasite-root/vector-native-4", "parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"}:
             required |= {"frontier_policy"}
-        if revision == "parasite-root/vector-native-5":
+        if revision in {"parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"}:
             required |= {"behavior_policy"}
+        if revision in {"parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"}:
+            required |= {"minimap_policy"}
         if set(value) != required:
             raise ValueError("ROOT_SCHEMA_INVALID")
         root = cls(
@@ -297,6 +325,7 @@ class RootProgram:
             compiler_policy=tuple(sorted((key, tuple(item)) for key, item in value.get("compiler_policy", {}).items())),
             frontier_policy=tuple(sorted(value.get("frontier_policy", {}).items())),
             behavior_policy=tuple(sorted((key, tuple(item)) for key, item in value.get("behavior_policy", {}).items())),
+            minimap_policy=tuple(sorted(value.get("minimap_policy", {}).items())),
         )
         root.validate()
         return root
@@ -309,15 +338,21 @@ class RootProgram:
         _identity(self.tenant_id, "tenant_id")
         _identity(self.reality_id, "reality_id")
         if (
-            self.revision not in {"parasite-root/vector-native-1", "parasite-root/vector-native-2", "parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5"}
-            or self.model != "MiniMax-M3"
-            or self.endpoint != "https://api.minimax.io/v1/text/chatcompletion_v2"
+            self.revision not in {"parasite-root/vector-native-1", "parasite-root/vector-native-2", "parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"}
+            or (self.model != "MiniMax-M3" if self.revision not in {"parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} else self.model != "MiniMax-M2.7")
+            or self.endpoint not in {
+                "https://api.minimax.io/v1/text/chatcompletion_v2",
+                "https://api.minimax.io/v1/chat/completions",
+                "https://api.minimax.io/anthropic/v1/messages",
+            }
+            or (self.revision.endswith(("-10", "-11", "-12")) and self.endpoint != "https://api.minimax.io/v1/chat/completions")
+            or (self.revision == "parasite-root/vector-native-13" and self.endpoint != "https://api.minimax.io/anthropic/v1/messages")
             or self.encoder_path != ".models/all-MiniLM-L6-v2"
             or self.encoder_manifest_sha256
             != "94b7c8fa7f9690a69944a642d5b50dcd2985a3784421c1af212a18d424916043"
         ):
             raise ValueError("ROOT_MODEL_INVALID")
-        expected_field_limit = 32 if self.revision.endswith(("-4", "-5")) else 256
+        expected_field_limit = 10_000 if self.revision.endswith(("-6", "-7", "-8", "-9", "-10", "-11", "-12", "-13")) else (32 if self.revision.endswith(("-4", "-5")) else 256)
         if (self.dimensions, self.slot_limit, self.field_limit, self.maximum_depth) != (
             384, 8, expected_field_limit, 4,
         ):
@@ -325,7 +360,8 @@ class RootProgram:
         priors = dict(self.tier_priors)
         if priors != {"primary": 1.0, "secondary": 0.9, "weight": 1.0}:
             raise ValueError("ROOT_TIER_PRIORS_INVALID")
-        if self.semantic_confidence_threshold != 0.9:
+        expected_semantic_threshold = 0.8 if self.revision == "parasite-root/vector-native-13" else 0.9
+        if self.semantic_confidence_threshold != expected_semantic_threshold:
             raise ValueError("ROOT_SEMANTIC_THRESHOLD_INVALID")
         if self.persistence_confidence_threshold != 0.95:
             raise ValueError("ROOT_PERSISTENCE_THRESHOLD_INVALID")
@@ -341,11 +377,12 @@ class RootProgram:
             "maximum_steps": 48, "restarts": 4,
         }:
             raise ValueError("ROOT_OPTIMIZER_INVALID")
+        expected_tokens = 1536 if self.revision in {"parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} else (1024 if self.revision == "parasite-root/vector-native-9" else (2048 if self.revision == "parasite-root/vector-native-8" else 4096))
         if dict(self.limits) != {
-            "maximum_model_tokens": 4096, "maximum_prompt_bytes": 65536,
+            "maximum_model_tokens": expected_tokens, "maximum_prompt_bytes": 65536,
             "maximum_response_sentences": 16, "maximum_segments": 512,
             "maximum_source_bytes": 1048576, "repair_attempts": 1,
-            "timeout_seconds": 60,
+            "timeout_seconds": 90 if self.revision in {"parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} else 60,
         }:
             raise ValueError("ROOT_LIMITS_INVALID")
         if self.revision == "parasite-root/vector-native-2" and dict(self.compiler_policy) != {
@@ -357,7 +394,7 @@ class RootProgram:
             "relation_families": ("causal", "conditional", "constraint", "dependency", "identity", "temporal"),
         }:
             raise ValueError("ROOT_COMPILER_POLICY_INVALID")
-        if self.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5"} and dict(self.compiler_policy) != {
+        if self.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7"} and dict(self.compiler_policy) != {
             "ambiguity": ("none", "semantic", "multiple_groundings"),
             "batch_size": ("8",),
             "modalities": ("asserted", "conditional", "may", "necessary", "prohibited", "quoted"),
@@ -366,12 +403,53 @@ class RootProgram:
             "relation_families": ("causal", "conditional", "constraint", "dependency", "identity", "temporal"),
         }:
             raise ValueError("ROOT_COMPILER_POLICY_INVALID")
-        if self.revision.endswith(("-4", "-5")) and dict(self.frontier_policy) != {
+        if self.revision == "parasite-root/vector-native-8" and dict(self.compiler_policy) != {
+            "ambiguity": ("none", "semantic", "multiple_groundings"),
+            "batch_bytes": ("6144",), "batch_size": ("4",),
+            "endpoint_chars": ("384",), "modalities": ("asserted", "conditional", "may", "necessary", "prohibited", "quoted"),
+            "polarities": ("positive", "negative"), "projection": ("directional-projection-v3", "exact-identity-plus-vector"),
+            "relation_families": ("causal", "conditional", "constraint", "dependency", "identity", "temporal"),
+            "relation_limit": ("1",),
+        }:
+            raise ValueError("ROOT_COMPILER_POLICY_INVALID")
+        if self.revision == "parasite-root/vector-native-9" and dict(self.compiler_policy) != {
+            "ambiguity": ("none", "semantic", "multiple_groundings"), "batch_bytes": ("6144",),
+            "batch_size": ("4",), "endpoint_chars": ("384",),
+            "modalities": ("asserted", "conditional", "may", "necessary", "prohibited", "quoted"),
+            "polarities": ("positive", "negative"),
+            "projection": ("directional-projection-v3", "exact-identity-plus-vector"),
+            "relation_families": ("causal", "conditional", "constraint", "dependency", "identity", "temporal"),
+            "relation_limit": ("1",),
+        }:
+            raise ValueError("ROOT_COMPILER_POLICY_INVALID")
+        if self.revision in {"parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} and dict(self.compiler_policy) != {
+            "ambiguity": ("none", "semantic", "multiple_groundings"), "batch_bytes": ("4096",),
+            "batch_size": ("2",), "endpoint_chars": ("384",),
+            "modalities": ("asserted", "conditional", "may", "necessary", "prohibited", "quoted"),
+            "polarities": ("positive", "negative"),
+            "projection": ("directional-projection-v3", "normalized-anchor-exact-v1"),
+            "relation_families": ("causal", "conditional", "constraint", "dependency", "identity", "temporal"),
+            "relation_limit": ("2",),
+        }:
+            raise ValueError("ROOT_COMPILER_POLICY_INVALID")
+        expected_frontier = ({
+            "beam_width": 1, "branching": "projected_flow", "checkpoint_revision": "none",
+            "maximum_iterations": 1, "maximum_path_length": 4,
+            "maximum_start_anchors": 1, "maximum_terminal_candidates": 1,
+        } if self.revision.endswith("-13") else {
+            "beam_width": 8, "branching": "verified_beam", "checkpoint_revision": "frontier-checkpoint-v3",
+            "maximum_iterations": 8, "maximum_path_length": 32,
+            "maximum_start_anchors": 4, "maximum_terminal_candidates": 8,
+        } if self.revision.endswith(("-10", "-11", "-12")) else {
+            "branching": "unique", "checkpoint_revision": "frontier-checkpoint-v2",
+            "maximum_iterations": 8, "maximum_path_length": 32,
+        } if self.revision.endswith(("-6", "-7", "-8", "-9")) else {
             "branching": "unique", "checkpoint_revision": "frontier-checkpoint-v1",
             "maximum_iterations": 2, "maximum_path_length": 8,
-        }:
+        })
+        if self.revision.endswith(("-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12", "-13")) and dict(self.frontier_policy) != expected_frontier:
             raise ValueError("ROOT_FRONTIER_POLICY_INVALID")
-        if not self.revision.endswith(("-4", "-5")) and self.frontier_policy:
+        if not self.revision.endswith(("-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12", "-13")) and self.frontier_policy:
             raise ValueError("ROOT_FRONTIER_POLICY_INVALID")
         expected_behavior = {
             "actions": ("answer", "clarification_required", "abstain", "decline"),
@@ -380,10 +458,18 @@ class RootProgram:
             "phases": ("pre_verification", "post_verification"),
             "presentation": ("inherit", "brief", "detailed"),
         }
-        if self.revision == "parasite-root/vector-native-5" and dict(self.behavior_policy) != expected_behavior:
+        if self.revision in {"parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} and dict(self.behavior_policy) != expected_behavior:
             raise ValueError("ROOT_BEHAVIOR_POLICY_INVALID")
-        if self.revision != "parasite-root/vector-native-5" and self.behavior_policy:
+        if self.revision not in {"parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} and self.behavior_policy:
             raise ValueError("ROOT_BEHAVIOR_POLICY_INVALID")
+        expected_minimap = {
+            "active_window_limit": 32, "posting_shards": 16,
+            "revision": "minimap-v1", "work_counter_revision": "work-counters-v1",
+        }
+        if self.revision in {"parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} and dict(self.minimap_policy) != expected_minimap:
+            raise ValueError("ROOT_MINIMAP_POLICY_INVALID")
+        if self.revision not in {"parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-8", "parasite-root/vector-native-9", "parasite-root/vector-native-10", "parasite-root/vector-native-11", "parasite-root/vector-native-12", "parasite-root/vector-native-13"} and self.minimap_policy:
+            raise ValueError("ROOT_MINIMAP_POLICY_INVALID")
 
     @property
     def sha256(self) -> str:
@@ -407,6 +493,7 @@ class RootProgram:
             **({"frontier_policy": dict(self.frontier_policy)} if self.frontier_policy else {}),
             **({"behavior_policy": {key: list(value) for key, value in self.behavior_policy}}
                if self.behavior_policy else {}),
+            **({"minimap_policy": dict(self.minimap_policy)} if self.minimap_policy else {}),
         }
 
     def prior(self, tier: str) -> float:
@@ -430,6 +517,9 @@ class RootProgram:
     def behavior(self, name: str) -> tuple[str, ...]:
         return dict(self.behavior_policy)[name]
 
+    def minimap_value(self, name: str) -> str | int:
+        return dict(self.minimap_policy)[name]
+
 
 @dataclass(frozen=True, slots=True)
 class PromptBoundary:
@@ -445,6 +535,7 @@ class PromptBoundary:
     presentation: str
     compiler_sha256: str
     intent: str = "grounded_question"
+    answer_type: str = "text"
 
 
 @dataclass(frozen=True, slots=True)
@@ -522,6 +613,47 @@ class IdentityIndex:
     inbound: tuple[IdentityPosting, ...]
     outbound: tuple[IdentityPosting, ...]
     index_sha256: str
+
+
+@dataclass(frozen=True, slots=True)
+class IdentityPostingManifest:
+    generation_sha256: str
+    inbound_blocks: tuple[tuple[str, str], ...]
+    outbound_blocks: tuple[tuple[str, str], ...]
+    manifest_sha256: str
+
+
+@dataclass(frozen=True, slots=True)
+class InferenceWorkCounters:
+    posting_visits: int = 0
+    metadata_loads: int = 0
+    vector_loads: int = 0
+    transition_evaluations: int = 0
+    optimizer_evaluations: int = 0
+    oracle_evaluations: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class ExclusionCertificate:
+    generation_sha256: str
+    visited_blocks: tuple[str, ...]
+    excluded_count: int
+    boundary_keys: tuple[str, ...]
+    unresolved_exclusions: tuple[str, ...]
+    certificate_sha256: str
+
+
+@dataclass(frozen=True, slots=True)
+class RequestMinimap:
+    generation_sha256: str
+    start_key: str
+    goal_key: str
+    active_mumbrane_ids: tuple[str, ...]
+    transitions: tuple[tuple[str, str], ...]
+    inclusion_reasons: tuple[tuple[str, str], ...]
+    exclusion_certificate: ExclusionCertificate
+    work: InferenceWorkCounters
+    minimap_sha256: str
 
 
 @dataclass(frozen=True, slots=True)

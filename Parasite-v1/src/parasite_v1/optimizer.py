@@ -104,7 +104,7 @@ def build_problem(
         raise ValueError("FIELD_HAS_NO_DIRECTIONAL_EVIDENCE")
     if len(eligible) > root.field_limit:
         raise ValueError("FIELD_LIMIT_EXCEEDED")
-    if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5"} and request_field is not None:
+    if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-13"} and request_field is not None:
         start = np.array([_prompt_identity_relevance(
             request_field.prompt_mumbranes, item, "start", start_vectors,
         ) for item in eligible])
@@ -125,12 +125,12 @@ def build_problem(
         for right, target in enumerate(eligible):
             score = (
                 identity_compatibility(source, target)
-                if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5"}
+                if root.revision in {"parasite-root/vector-native-3", "parasite-root/vector-native-4", "parasite-root/vector-native-5", "parasite-root/vector-native-6", "parasite-root/vector-native-7", "parasite-root/vector-native-13"}
                 else _maximum_cosine(source.outbound, target.inbound)
             )
             if left == right:
                 score = 0.0
-            elif source.source_id == target.source_id:
+            elif source.source_id == target.source_id and not root.revision.endswith(("-7", "-13")):
                 score *= 0.5
             if (
                 source.context.size

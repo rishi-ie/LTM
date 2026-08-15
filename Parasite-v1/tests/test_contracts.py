@@ -14,6 +14,7 @@ from parasite_v1.contracts import (
 
 ROOT = Path(__file__).resolve().parents[1] / "config" / "root-v1.json"
 ROOT_V4 = Path(__file__).resolve().parents[1] / "config" / "root-v4.json"
+ROOT_V12 = Path(__file__).resolve().parents[1] / "config" / "root-v12.json"
 
 
 def test_root_is_frozen_and_hashes_canonically() -> None:
@@ -27,6 +28,15 @@ def test_v4_frontier_root_is_frozen() -> None:
     root = RootProgram.load(ROOT_V4)
     assert root.field_limit == 32 and root.maximum_depth == 4
     assert root.frontier_value("maximum_path_length") == 8
+
+
+def test_v12_m27_policy_and_minimap_root_is_frozen() -> None:
+    root = RootProgram.load(ROOT_V12)
+    assert root.model == "MiniMax-M2.7"
+    assert root.field_limit == 10_000
+    assert root.frontier_value("maximum_path_length") == 32
+    assert root.minimap_value("active_window_limit") == 32
+    assert "restricted_request" in root.behavior("intents")
 
 
 def test_root_rejects_unknown_or_changed_boundary() -> None:

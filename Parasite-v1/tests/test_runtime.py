@@ -10,6 +10,7 @@ from parasite_v1 import ParasiteRuntime, QueryRequest, SourceEnvelope
 ROOT = Path(__file__).resolve().parents[1] / "config" / "root-v1.json"
 ROOT_V3 = Path(__file__).resolve().parents[1] / "config" / "root-v3.json"
 ROOT_V4 = Path(__file__).resolve().parents[1] / "config" / "root-v4.json"
+ROOT_V13 = Path(__file__).resolve().parents[1] / "config" / "root-v13.json"
 
 
 def encoder(texts: list[str]) -> np.ndarray:
@@ -227,4 +228,73 @@ def test_v4_runtime_answers_eight_hops_and_persists_two_checkpoints(
     assert len(answer.canonical.selected_mumbranes) == 8
     assert len(runtime.store.frontier_checkpoints(request.request_id)) == 2
     assert runtime.ask(request).canonical.result_sha256 == answer.canonical.result_sha256
+    runtime.close()
+
+
+def test_v13_minimap_projected_flow_and_request_local_proposals(
+    tmp_path, monkeypatch
+) -> None:
+    monkeypatch.setenv("MINIMAX_API_KEY", "fixture")
+
+    def identity_encoder(texts: list[str]) -> np.ndarray:
+        rows = []
+        for text in texts:
+            row = np.zeros(384, dtype=np.float32)
+            matches = __import__("re").findall(r"node-(\d+)", text)
+            row[int(matches[-1]) if matches else 100] = 1.0
+            rows.append(row)
+        return np.stack(rows) if rows else np.zeros((0, 384), dtype=np.float32)
+
+    def v13_response(tool: str, value: dict) -> dict:
+        result = response(tool, value)
+        result["model"] = "MiniMax-M2.7"
+        return result
+
+    def v13_transport(payload, _key):
+        tool = payload["tools"][0]["function"]["name"]
+        body = json.loads(payload["messages"][1]["content"])
+        if tool == "submit_prompt_semantics":
+            return v13_response(tool, {
+                "start_texts": ["node-0"], "goal_texts": ["node-3"],
+                "assertion_texts": ["I assert this only for this request."],
+                "preference_texts": [], "confidence": 0.99, "presentation": "brief",
+                "answer_type": "entity", "intent": "grounded_question",
+            })
+        relations = []
+        for segment_index, item in enumerate(body["segments"]):
+            matches = __import__("re").findall(r"node-\d+", item["text"])
+            if len(matches) >= 2:
+                relations.append({
+                    "segment_id": f"s{segment_index}", "from_text": matches[0],
+                    "from_occurrence": 0, "to_text": matches[1], "to_occurrence": 0,
+                    "relation_family": "conditional", "polarity": "positive",
+                    "modality": "conditional", "quotation": False,
+                })
+        return v13_response(tool, {"relations": relations})
+
+    runtime = ParasiteRuntime.open(
+        tmp_path, encoder=identity_encoder, compiler_transport=v13_transport,
+        decoder_transport=lambda *_: v13_response("submit_authorized_response", {
+            "disposition": "answer", "selections": [], "disclose_tension": False,
+        }),
+    )
+    runtime.init(ROOT_V13)
+    for index in range(3):
+        text = f"Evidence {index}\nWhen node-{index} occurs, node-{index + 1} follows."
+        runtime.ingest(SourceEnvelope.from_text(
+            tenant_id="local", reality_id="default", source_id=f"v13:{index}",
+            tier="weight", text=text, document_anchor_text=f"Evidence {index}",
+        ), idempotency_key=f"v13:{index}")
+    before = runtime.inspect("v13-session")["active_generation"]
+    answer = runtime.ask(QueryRequest(
+        "local", "default", "v13-session", "v13:question",
+        "I assert this only for this request. Given node-0, what reaches node-3?",
+    ))
+    assert answer.canonical.disposition == "answer", answer.canonical.abstention_reason
+    assert len(answer.canonical.selected_mumbranes) == 3
+    assert any(key == "minimap_sha256" for key, _ in answer.trace)
+    assert ("secondary_proposals_request_local", 1) in answer.trace
+    assert runtime.inspect("v13-session")["active_generation"] == before
+    assert runtime.inspect("v13-session")["session_sources"] == 0
+    assert runtime.replay(answer.canonical.result_sha256)["verified"]
     runtime.close()

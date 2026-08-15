@@ -22,6 +22,7 @@ from .contracts import (
     RequestField,
     RootProgram,
     digest,
+    normalized_anchor_text,
     plain,
 )
 from .field import LoadedMumbrane
@@ -60,34 +61,92 @@ def _eligible(
 
 
 def align_prompt_mumbranes(
-    rows: tuple[PromptMumbrane, ...], mumbranes: tuple[LoadedMumbrane, ...]
+    rows: tuple[PromptMumbrane, ...], mumbranes: tuple[LoadedMumbrane, ...],
+    root: RootProgram | None = None,
 ) -> tuple[PromptMumbrane, ...]:
     """Resolve MiniMax-grounded boundaries against exact stored endpoint text."""
     resolved = []
+    v10 = root is not None and root.revision.endswith(("-10", "-11", "-12", "-13"))
     for row in rows:
+        if v10 and row.kind == "goal":
+            resolved.append(row)
+            continue
         candidates: dict[str, tuple[str, np.ndarray]] = {}
         for item in mumbranes:
             texts = item.inbound_identity_texts if row.kind == "start" else item.outbound_identity_texts
             keys = item.inbound_identity_keys if row.kind == "start" else item.outbound_identity_keys
             band = item.inbound if row.kind == "start" else item.outbound
             for slot, (text, key) in enumerate(zip(texts, keys, strict=True)):
-                if text and text in row.span.text:
+                normalized_text = normalized_anchor_text(text)
+                normalized_prompt = normalized_anchor_text(row.span.text)
+                exact = normalized_text and normalized_text in normalized_prompt
+                contained = (len([token for token in normalized_text.split() if len(token) > 2]) >= 2
+                             and (normalized_text in normalized_prompt or normalized_prompt in normalized_text))
+                if text and (exact or contained):
                     candidates.setdefault(key, (text, band[slot]))
+        # Natural questions often contain the entity anchor but the provider
+        # returns the whole question as its copied span.  For Root v10 this is
+        # still a deterministic local alignment: enumerate exact normalized
+        # endpoint phrases inside that span; MiniMax does not choose the ID.
+        if v10 and row.kind == "start" and not candidates:
+            normalized_prompt = normalized_anchor_text(row.span.text)
+            for item in mumbranes:
+                for slot, (text, key) in enumerate(zip(
+                    item.inbound_identity_texts, item.inbound_identity_keys, strict=True,
+                )):
+                    normalized_text = normalized_anchor_text(text)
+                    tokens = [token for token in normalized_text.split() if len(token) > 2]
+                    if len(tokens) >= 2 and normalized_text in normalized_prompt:
+                        candidates.setdefault(key, (text, item.inbound[slot]))
+        # Anchor proposals are a bounded candidate set, not four mandatory
+        # boundaries.  Ignore phrases that do not occur as field identities;
+        # retain every locally resolved candidate and fail only if none remain.
+        if v10 and row.kind == "start" and not candidates:
+            continue
         if row.identity_key in candidates:
             candidates = {row.identity_key: candidates[row.identity_key]}
+        if not candidates and row.kind == "goal" and row.identity_key is None:
+            # Root v8 permits a request-local semantic goal cue when the natural
+            # question does not contain an exact stored endpoint phrase.
+            resolved.append(row)
+            continue
         if not candidates:
             raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
-        if len(candidates) != 1:
+        if v10 and len(candidates) > 8:
+            raise ValueError("PROMPT_ANCHOR_BEAM_EXCEEDED")
+        if not v10 and len(candidates) != 1:
             raise ValueError("PROMPT_IDENTITY_AMBIGUOUS")
-        key, (text, vector) = next(iter(candidates.items()))
-        resolved.append(replace(
-            row, identity_text=text, identity_key=key,
-            vector=tuple(float(value) for value in vector),
-        ))
+        for key, (text, vector) in sorted(candidates.items()):
+            resolved.append(replace(row, identity_text=text, identity_key=key,
+                                    vector=tuple(float(value) for value in vector)))
     kinds = {item.kind for item in resolved}
     if kinds != {"start", "goal"}:
         raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
     return tuple(resolved)
+
+
+def _semantic_goal_key(goal: PromptMumbrane, mumbranes: tuple[LoadedMumbrane, ...],
+                       threshold: float) -> str | None:
+    target = np.asarray(goal.vector, dtype=np.float32)
+    candidates: list[tuple[float, str]] = []
+    for item in mumbranes:
+        for vector, key in zip(item.outbound, item.outbound_identity_keys, strict=True):
+            score = float(np.dot(target, vector))
+            candidates.append((score, key))
+    if not candidates:
+        return None
+    qualified = [item for item in candidates if item[0] >= threshold]
+    if qualified:
+        return min(qualified, key=lambda value: (-value[0], value[1]))[1]
+    # A natural-language question may be semantically broad while the field
+    # has exactly one reachable terminal candidate.  Accept that candidate
+    # only when its score is non-negative; multiple terminals still fail closed
+    # instead of guessing.
+    inbound_keys = {key for item in mumbranes for key in item.inbound_identity_keys}
+    terminals = [item for item in candidates if item[1] not in inbound_keys and item[0] >= 0.0]
+    if len(terminals) == 1:
+        return terminals[0][1]
+    return None
 
 
 def _posting_map(index: IdentityIndex) -> dict[str, tuple[str, ...]]:
@@ -118,21 +177,28 @@ def optimize_frontier(
     checkpoint: Callable[[FrontierState, FrontierWindowResult], None] | None = None,
     resumed: tuple[FrontierState, tuple[FrontierWindowResult, ...]] | None = None,
 ) -> FrontierOptimizationResult:
-    if not root.revision.endswith(("-4", "-5")):
+    if not root.revision.endswith(("-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12")):
         raise ValueError("FRONTIER_ROOT_REQUIRED")
     mumbranes = _eligible(root, prompt, mumbranes)
+    if root.revision.endswith(("-10", "-11", "-12")):
+        return _optimize_frontier_v10(root, prompt, generation_sha256, mumbranes, prompt_rows)
     by_id = {item.mumbrane_id: item for item in mumbranes}
     index = build_identity_index(mumbranes)
     inbound = _posting_map(index)
     starts = tuple(row for row in prompt_rows if row.kind == "start")
     goals = tuple(row for row in prompt_rows if row.kind == "goal")
     start_key, goal_key = starts[0].identity_key, goals[0].identity_key
-    if start_key is None or goal_key is None:
+    if start_key is None:
+        raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
+    if goal_key is None and root.revision.endswith(("-8", "-9", "-10", "-11", "-12")):
+        goal_key = _semantic_goal_key(goals[0], mumbranes, root.energy_value("relevance_floor"))
+    if goal_key is None:
         raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
     assembled: list[str] = []
     windows: list[FrontierWindowResult] = []
     frontier_keys = (start_key,)
     first_iteration = 1
+    reached_goal = False
     if resumed is not None:
         state, prior = resumed
         if state.generation_sha256 != generation_sha256:
@@ -141,9 +207,13 @@ def optimize_frontier(
         frontier_keys = state.frontier_identity_keys
         windows.extend(prior)
         first_iteration = state.iteration + 1
+        # A checkpoint is written after a verified window.  If that window
+        # already reached the original goal, an interrupted turn must finish
+        # verification/decoding from the sealed state rather than attempting a
+        # nonexistent ninth window on resume.
+        reached_goal = bool(assembled) and goal_key in frontier_keys
     max_iterations = int(root.frontier_value("maximum_iterations"))
-    reached_goal = False
-    for iteration in range(first_iteration, max_iterations + 1):
+    for iteration in (() if reached_goal else range(first_iteration, max_iterations + 1)):
         local_ids: list[str] = []
         current_keys = frontier_keys
         reached_goal = False
@@ -247,11 +317,78 @@ def optimize_frontier(
     return FrontierOptimizationResult("candidate", tuple(assembled), tuple(windows), energy)
 
 
+def _optimize_frontier_v10(
+    root: RootProgram, prompt: PromptBoundary, generation_sha256: str,
+    mumbranes: tuple[LoadedMumbrane, ...], prompt_rows: tuple[PromptMumbrane, ...],
+) -> FrontierOptimizationResult:
+    """Bounded v10 multi-anchor search; the verifier rebuilds this independently."""
+    by_id = {item.mumbrane_id: item for item in mumbranes}
+    index = build_identity_index(mumbranes)
+    inbound = _posting_map(index)
+    starts = tuple(row for row in prompt_rows if row.kind == "start" and row.identity_key)
+    goals = tuple(row for row in prompt_rows if row.kind == "goal")
+    if not starts or not goals:
+        return FrontierOptimizationResult("abstain", (), (), 0.0, ("PROMPT_ANCHOR_UNRESOLVED",))
+    if len({row.identity_key for row in starts}) > int(root.frontier_value("beam_width")):
+        return FrontierOptimizationResult("abstain", (), (), 0.0, ("PROMPT_ANCHOR_BEAM_EXCEEDED",))
+    goal_key = _semantic_goal_key(goals[0], mumbranes, root.energy_value("relevance_floor"))
+    if goal_key is None:
+        return FrontierOptimizationResult("abstain", (), (), 0.0, ("FRONTIER_EXHAUSTED",))
+    oracle, ids = _sparse_oracle_multi(root, by_id, inbound, tuple(str(row.identity_key) for row in starts), goal_key)
+    if not oracle.verified or not oracle.optimum_path:
+        return FrontierOptimizationResult("abstain", (), (), oracle.optimum_energy, oracle.failure_codes or ("FRONTIER_EXHAUSTED",))
+    selected_ids = tuple(ids[position] for position in oracle.optimum_path)
+    if len(selected_ids) > int(root.frontier_value("maximum_path_length")):
+        return FrontierOptimizationResult("abstain", (), (), oracle.optimum_energy, ("PATH_LIMIT_EXCEEDED",))
+    active = set(selected_ids)
+    for position in oracle.runner_up_path:
+        active.add(ids[position])
+    if len(active) > int(root.minimap_value("active_window_limit")):
+        return FrontierOptimizationResult("abstain", (), (), oracle.optimum_energy, ("ACTIVE_WINDOW_LIMIT_EXCEEDED",))
+    start = next(row for row in starts if row.identity_key in by_id[selected_ids[0]].inbound_identity_keys)
+    windows: list[FrontierWindowResult] = []
+    incoming_key = str(start.identity_key)
+    for iteration, offset in enumerate(range(0, len(selected_ids), root.maximum_depth), start=1):
+        chunk_ids = selected_ids[offset:offset + root.maximum_depth]
+        chunk = tuple(by_id[item] for item in chunk_ids)
+        first, last = chunk[0], chunk[-1]
+        try:
+            start_slot = first.inbound_identity_keys.index(incoming_key)
+        except ValueError:
+            return FrontierOptimizationResult("abstain", (), tuple(windows), oracle.optimum_energy, ("FRONTIER_WINDOW_DISAGREEMENT",))
+        local_start = _boundary_row(start, "start", incoming_key, first.inbound_identity_texts[start_slot], first.inbound[start_slot])
+        final = offset + root.maximum_depth >= len(selected_ids)
+        if final:
+            outgoing_key = goal_key
+            template = goals[0]
+        else:
+            next_item = by_id[selected_ids[offset + root.maximum_depth]]
+            candidates = sorted(set(last.outbound_identity_keys) & set(next_item.inbound_identity_keys))
+            if len(candidates) != 1:
+                return FrontierOptimizationResult("abstain", (), tuple(windows), oracle.optimum_energy, ("FRONTIER_BEAM_EXCEEDED",))
+            outgoing_key, template = candidates[0], goals[0]
+        try:
+            goal_slot = last.outbound_identity_keys.index(outgoing_key)
+        except ValueError:
+            return FrontierOptimizationResult("abstain", (), tuple(windows), oracle.optimum_energy, ("FRONTIER_WINDOW_DISAGREEMENT",))
+        local_goal = _boundary_row(template, "goal", outgoing_key, last.outbound_identity_texts[goal_slot], last.outbound[goal_slot])
+        field = RequestField(generation_sha256, chunk_ids, (local_start, local_goal), index.index_sha256)
+        problem = build_problem(root, prompt, chunk, np.asarray([local_start.vector], dtype=np.float32), np.asarray([local_goal.vector], dtype=np.float32), field)
+        proposal = optimize(problem, root)
+        local_oracle = solve_oracle(problem)
+        expected = tuple(problem.mumbrane_ids.index(identifier) for identifier in chunk_ids)
+        if proposal.selected_path != expected or local_oracle.optimum_path != expected or not local_oracle.verified:
+            return FrontierOptimizationResult("abstain", (), tuple(windows), proposal.energy, ("FRONTIER_WINDOW_DISAGREEMENT",))
+        windows.append(FrontierWindowResult(iteration, digest(problem), digest(proposal), digest(local_oracle), chunk_ids, local_oracle.optimum_energy, oracle.margin))
+        incoming_key = outgoing_key
+    return FrontierOptimizationResult("candidate", selected_ids, tuple(windows), oracle.optimum_energy)
+
+
 def _edge(source: LoadedMumbrane, target: LoadedMumbrane, root: RootProgram) -> float | None:
     value = identity_compatibility(source, target)
     if source.mumbrane_id == target.mumbrane_id:
         return None
-    if source.source_id == target.source_id:
+    if source.source_id == target.source_id and not root.revision.endswith("-7"):
         value *= 0.5
     if source.context.size and target.context.size:
         left = source.context / np.maximum(np.linalg.norm(source.context, axis=1, keepdims=True), 1e-12)
@@ -332,6 +469,38 @@ def _sparse_oracle(
     ), ids
 
 
+def _sparse_oracle_multi(
+    root: RootProgram, by_id: dict[str, LoadedMumbrane], inbound: dict[str, tuple[str, ...]],
+    start_keys: tuple[str, ...], goal_key: str,
+) -> tuple[OracleCertificate, tuple[str, ...]]:
+    """Merge independent start-anchor oracles into deterministic top-two results."""
+    ids = tuple(sorted(by_id))
+    positions = {item: index for index, item in enumerate(ids)}
+    rows: list[tuple[float, tuple[str, ...]]] = []
+    failures: list[str] = []
+    for key in sorted(set(start_keys)):
+        certificate, local_ids = _sparse_oracle(root, by_id, inbound, key, goal_key)
+        if certificate.optimum_path:
+            rows.append((certificate.optimum_energy, tuple(local_ids[position] for position in certificate.optimum_path)))
+        if certificate.runner_up_path:
+            rows.append((certificate.runner_up_energy, tuple(local_ids[position] for position in certificate.runner_up_path)))
+        failures.extend(code for code in certificate.failure_codes if code == "UNSUPPORTED_CYCLE")
+    unique: list[tuple[float, tuple[str, ...]]] = []
+    for item in sorted(rows, key=lambda item: (item[0], item[1])):
+        if item[1] not in {path for _, path in unique}:
+            unique.append(item)
+        if len(unique) == 2:
+            break
+    if not unique:
+        return OracleCertificate((), (), 0.0, 0.0, 0.0, False, ("NO_SATISFIABLE_PATH",)), ids
+    if len(unique) == 1:
+        unique.append((1e12, ()))
+    optimum, runner = unique
+    repeated = any(len(set(path)) != len(path) for _, path in (optimum, runner))
+    codes = tuple(sorted(set(failures + (["UNSUPPORTED_CYCLE"] if repeated else []))))
+    return OracleCertificate(tuple(positions[item] for item in optimum[1]), tuple(positions[item] for item in runner[1]), optimum[0], runner[0], runner[0] - optimum[0], not codes, codes), ids
+
+
 def verify_frontier_independent(
     proposal: FrontierOptimizationResult,
     root: RootProgram,
@@ -345,9 +514,16 @@ def verify_frontier_independent(
     by_id = {item.mumbrane_id: item for item in mumbranes}
     index = build_identity_index(mumbranes)
     inbound = _posting_map(index)
-    start_key = next(row.identity_key for row in prompt_rows if row.kind == "start")
-    goal_key = next(row.identity_key for row in prompt_rows if row.kind == "goal")
-    oracle, ids = _sparse_oracle(root, by_id, inbound, str(start_key), str(goal_key))
+    start_keys = tuple(str(row.identity_key) for row in prompt_rows if row.kind == "start" and row.identity_key)
+    start_key = start_keys[0] if start_keys else None
+    goal_row = next(row for row in prompt_rows if row.kind == "goal")
+    goal_key = goal_row.identity_key
+    if goal_key is None and root.revision.endswith(("-8", "-9", "-10", "-11")):
+        goal_key = _semantic_goal_key(goal_row, mumbranes, root.energy_value("relevance_floor"))
+    if start_key is None or goal_key is None:
+        raise ValueError("PROMPT_IDENTITY_UNRESOLVED")
+    oracle, ids = (_sparse_oracle_multi(root, by_id, inbound, start_keys, str(goal_key))
+                   if root.revision.endswith(("-10", "-11", "-12")) else _sparse_oracle(root, by_id, inbound, str(start_key), str(goal_key)))
     optimum_ids = tuple(ids[index] for index in oracle.optimum_path)
     failures = list(oracle.failure_codes)
     if proposal.disposition != "candidate" or proposal.selected_mumbrane_ids != optimum_ids:

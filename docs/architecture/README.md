@@ -6,6 +6,7 @@
 - [Best-evidenced equilibrium target](best-equilibrium.md) — selected L7/L9 equilibrium and Frontier LLM handoff contract
 - [Vector-Native Mother MVP architecture](vector-native-mother-mvp-specification.md) — separate non-normative implementation design
 - [Parasite v1 implementation specification](parasite-v1-implementation.md) — candidate vector-native conversational pipeline
+- [Parasite v1 Technical Runtime Architecture — Root v7](parasite-v1-technical-runtime-architecture-v7.md) — as-built candidate, qualification status, and integration boundaries
 - [Component internals](component-internals.md) — compiler, field, optimization, and decoder
 - [Canonical LTM v1 architecture](overview.md)
 - [Mumbrane semantic topology and FieldIR execution bridge](semantic-topology.md)

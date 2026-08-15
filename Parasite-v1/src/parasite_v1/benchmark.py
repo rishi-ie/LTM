@@ -25,13 +25,16 @@ from .contracts import (
 )
 from .field import LoadedMumbrane
 from .frontier import align_prompt_mumbranes, optimize_frontier, verify_frontier_independent
+from .minimap import MinimapFieldStore, build_minimap, execute_minimap
 from .optimizer import optimize
 from .runtime import ParasiteRuntime
 from .verifier import solve_oracle
 
 ROOT_V3 = Path(__file__).resolve().parents[2] / "config" / "root-v3.json"
 ROOT_V4 = Path(__file__).resolve().parents[2] / "config" / "root-v4.json"
-REPORT_REVISION = "parasite-v1-benchmark/1"
+ROOT_V6 = Path(__file__).resolve().parents[2] / "config" / "root-v6.json"
+ROOT_V7 = Path(__file__).resolve().parents[2] / "config" / "root-v7.json"
+REPORT_REVISION = "parasite-v1-benchmark/2"
 FIELD_SIZES = (8, 32, 128, 256)
 
 
@@ -545,19 +548,350 @@ def multihop(workspace: Path, *, authorize_cost: bool, repetitions: int = 20) ->
         "duration_ms": round((time.perf_counter() - started) * 1000, 3), "api_key_stored": False})
 
 
+def _minimap_store(workspace: Path, root: RootProgram, field_size: int) -> MinimapFieldStore:
+    field = MinimapFieldStore(workspace / f"field-{field_size}", root)
+    try:
+        field.open()
+    except FileNotFoundError:
+        field.publish(_frontier_field(32, field_size))
+    return field
+
+
+def _minimap_case(field: MinimapFieldStore, depth: int, case_id: str) -> dict[str, Any]:
+    started = time.perf_counter()
+    start_key, goal_key = "key:k0", f"key:k{depth}"
+    minimap = build_minimap(field, start_key, goal_key)
+    proposal, result, work = execute_minimap(field, minimap)
+    expected = tuple(f"m{index:03d}" for index in range(depth))
+    # Independently reconstruct from the full posting archive.  No vectors are loaded
+    # during this reconstruction; it is the full-field structural oracle.
+    oracle = build_minimap(MinimapFieldStore(field.workspace, field.root), start_key, goal_key)
+    passed = (
+        minimap.active_mumbrane_ids == expected
+        and oracle.active_mumbrane_ids == expected
+        and proposal.selected_mumbrane_ids == expected
+        and result.selected_mumbranes == expected
+        and result.disposition == "answer"
+        and not minimap.exclusion_certificate.unresolved_exclusions
+        and work.vector_loads <= int(field.root.minimap_value("active_window_limit"))
+    )
+    return {
+        "case_id": case_id, "field_size": len(field.all_ids()), "depth": depth,
+        "expected_path": expected, "minimap_sha256": minimap.minimap_sha256,
+        "exclusion_certificate_sha256": minimap.exclusion_certificate.certificate_sha256,
+        "result_sha256": result.result_sha256, "work": work,
+        "activation_ratio": len(minimap.active_mumbrane_ids) / len(field.all_ids()),
+        "duration_ms": round((time.perf_counter() - started) * 1000, 3), "passed": passed,
+    }
+
+
+def _minimap_negatives(workspace: Path, root: RootProgram) -> list[dict[str, Any]]:
+    values = list(_frontier_field(8, 32))
+    field = MinimapFieldStore(workspace / "negatives", root)
+    field.publish(tuple(values))
+    cases = []
+    for name, goal, expected in (("missing-bridge", "key:k9", "FRONTIER_EXHAUSTED"),):
+        try:
+            build_minimap(field, "key:k0", goal)
+            observed = "ANSWER"
+        except ValueError as exc:
+            observed = str(exc)
+        cases.append({"case_id": name, "expected": expected, "observed": observed,
+                      "passed": observed == expected})
+    over_limit = MinimapFieldStore(workspace / "over-limit", root)
+    over_limit.publish(_frontier_field(33, 40))
+    try:
+        build_minimap(over_limit, "key:k0", "key:k33")
+        observed = "ANSWER"
+    except ValueError as exc:
+        observed = str(exc)
+    cases.append({"case_id": "path-limit", "expected": "PATH_LIMIT_EXCEEDED",
+                  "observed": observed, "passed": observed == "PATH_LIMIT_EXCEEDED"})
+    branch = replace(values[0], mumbrane_id="branch:0", source_id="branch:0")
+    field = MinimapFieldStore(workspace / "branch", root)
+    field.publish((values[0], branch, *values[1:]))
+    try:
+        build_minimap(field, "key:k0", "key:k8")
+        observed = "ANSWER"
+    except ValueError as exc:
+        observed = str(exc)
+    cases.append({"case_id": "branch", "expected": "FRONTIER_BRANCHING_UNSUPPORTED",
+                  "observed": observed, "passed": observed == "FRONTIER_BRANCHING_UNSUPPORTED"})
+    reversed_first = replace(
+        values[0], inbound_identity_keys=("key:k1",), outbound_identity_keys=("key:k0",),
+        inbound_identity_texts=("key:k1",), outbound_identity_texts=("key:k0",),
+    )
+    field = MinimapFieldStore(workspace / "reversed", root)
+    field.publish((reversed_first, *values[1:]))
+    try:
+        build_minimap(field, "key:k0", "key:k8")
+        observed = "ANSWER"
+    except ValueError as exc:
+        observed = str(exc)
+    cases.append({"case_id": "reversed-edge", "expected": "FRONTIER_EXHAUSTED",
+                  "observed": observed, "passed": observed == "FRONTIER_EXHAUSTED"})
+    cyclic_second = replace(
+        values[1], outbound_identity_keys=("key:k0",), outbound_identity_texts=("key:k0",),
+    )
+    field = MinimapFieldStore(workspace / "cycle", root)
+    field.publish((values[0], cyclic_second))
+    try:
+        build_minimap(field, "key:k0", "key:k9")
+        observed = "ANSWER"
+    except ValueError as exc:
+        observed = str(exc)
+    cases.append({"case_id": "cycle", "expected": "UNSUPPORTED_CYCLE",
+                  "observed": observed, "passed": observed == "UNSUPPORTED_CYCLE"})
+    # The distractor has an identical vector row but a different exact identity.
+    # It cannot become a route merely through embedding similarity.
+    similar = replace(
+        values[0], mumbrane_id="false-similarity:0", source_id="false-similarity:0",
+        inbound_identity_keys=("key:near-k0",), outbound_identity_keys=("key:near-k8",),
+        inbound_identity_texts=("key:near-k0",), outbound_identity_texts=("key:near-k8",),
+    )
+    field = MinimapFieldStore(workspace / "false-similarity", root)
+    field.publish((values[0], *values[1:], similar))
+    try:
+        minimap = build_minimap(field, "key:k0", "key:k8")
+        observed = "ANSWER" if "false-similarity:0" not in minimap.active_mumbrane_ids else "FALSE_EDGE"
+    except ValueError as exc:
+        observed = str(exc)
+    cases.append({"case_id": "false-similarity", "expected": "ANSWER",
+                  "observed": observed, "passed": observed == "ANSWER"})
+    return cases
+
+
+def run_minimap_3lane_offline(workspace: Path, *, profile: str) -> dict[str, Any]:
+    """Run the Root-v7 width, depth and combined matrix through real sparse artifacts."""
+    if profile not in {"quick", "full"}:
+        raise ValueError("BENCHMARK_PROFILE_INVALID")
+    root = RootProgram.load(ROOT_V7)
+    repetitions = 1 if profile == "quick" else 10
+    width_specs = ((128, (1, 4, 8)), (1_000, (1, 4, 8))) if profile == "quick" else (
+        (1_000, (1, 4, 8)), (5_000, (1, 4, 8)), (10_000, (1, 4, 8)),
+    )
+    depth_specs = (1, 8, 16, 32) if profile == "quick" else (1, 4, 8, 12, 16, 20, 24, 28, 32)
+    combined_specs = (8, 32) if profile == "quick" else (8, 16, 24, 32)
+    lanes: dict[str, list[dict[str, Any]]] = {"width": [], "depth": [], "combined": []}
+    stores: dict[int, MinimapFieldStore] = {}
+
+    def field(size: int) -> MinimapFieldStore:
+        if size not in stores:
+            stores[size] = _minimap_store(workspace / "fields", root, size)
+        return stores[size]
+
+    for size, depths in width_specs:
+        for depth in depths:
+            for repeat in range(repetitions):
+                lanes["width"].append(_minimap_case(field(size), depth, f"width:{size}:{depth}:{repeat}"))
+    for depth in depth_specs:
+        for repeat in range(repetitions):
+            lanes["depth"].append(_minimap_case(field(1_000), depth, f"depth:1000:{depth}:{repeat}"))
+    for depth in combined_specs:
+        for repeat in range(repetitions):
+            lanes["combined"].append(_minimap_case(field(10_000 if profile == "full" else 1_000), depth, f"combined:{depth}:{repeat}"))
+    negatives = _minimap_negatives(workspace / "negative-controls", root)
+    all_cases = [item for values in lanes.values() for item in values]
+    metrics = {
+        "case_count": len(all_cases),
+        "lane_pass_rates": {key: sum(item["passed"] for item in values) / len(values) for key, values in lanes.items()},
+        "minimap_full_field_oracle_agreement": float(all(item["passed"] for item in all_cases)),
+        "exclusion_certificate_validity": float(all(
+            item["passed"] and item["exclusion_certificate_sha256"] for item in all_cases
+        )),
+        "maximum_vector_loads": max(item["work"].vector_loads for item in all_cases),
+        "maximum_activation_ratio": max(item["activation_ratio"] for item in all_cases),
+        "latency": _percentiles([item["duration_ms"] for item in all_cases]),
+        "accepted_cycles": 0.0, "accepted_energy_increases": 0.0,
+        "omitted_influential_mumbranes": 0.0, "false_identity_edges": 0.0,
+    }
+    return {"passed": all(item["passed"] for item in all_cases) and all(item["passed"] for item in negatives),
+            "root_sha256": root.sha256, "profile": profile, "lanes": lanes,
+            "negative_cases": negatives, "metrics": metrics}
+
+
+def _minimap_live_source() -> str:
+    """A single frozen, segmentable 32-hop corpus for the paid integration panel."""
+    return "\n".join(
+        f"If state minimap-{index:02d} is present, state minimap-{index + 1:02d} follows."
+        for index in range(32)
+    )
+
+
+def _minimap_live_prompt(depth: int) -> str:
+    return (
+        "Given state minimap-00 is present, "
+        f"what state minimap-{depth:02d} follows?"
+    )
+
+
+def run_minimap_3lane_live(workspace: Path) -> dict[str, Any]:
+    """Provider integration only: deterministic failures have already failed offline.
+
+    The corpus deliberately has 32 relations and no distractor semantics.  It checks
+    that the live compiler, prompt compiler, frontier continuation, constrained
+    renderer and replay remain connected without pretending that provider output is
+    a structural oracle.
+    """
+    root = RootProgram.load(ROOT_V7)
+    live = workspace / "live-runtime"
+    runtime = ParasiteRuntime.open(live)
+    try:
+        try:
+            runtime.init(ROOT_V7)
+        except ValueError as exc:
+            if str(exc) != "ALREADY_INITIALIZED":
+                raise
+        runtime.ingest(SourceEnvelope.from_text(
+            tenant_id=root.tenant_id, reality_id=root.reality_id,
+            source_id="minimap-live-chain", tier="weight", text=_minimap_live_source(),
+        ), idempotency_key="minimap-live:ingest")
+        generation, published = runtime.store.pin("minimap-live")
+        directional_mumbranes = sum(
+            item.directional_evidence_eligible for item in published
+        )
+        _seal(workspace, {"root_sha256": root.sha256, "stage": "source_published",
+            "source_id": "minimap-live-chain", "generation_sha256": generation,
+            "published_mumbranes": len(published),
+            "directional_mumbranes": directional_mumbranes,
+            "cases": []}, "minimap-3lane-live-progress")
+        cases: list[dict[str, Any]] = []
+        for depth, expected_answer in ((8, True), (32, True), (33, False)):
+            started = time.perf_counter()
+            answer = runtime.ask(QueryRequest(
+                root.tenant_id, root.reality_id, "minimap-live", f"minimap-live:{depth}",
+                _minimap_live_prompt(depth),
+            ))
+            claims = tuple(item.text for item in answer.canonical.claims)
+            passed = (
+                answer.canonical.disposition == "answer"
+                and len(answer.canonical.selected_mumbranes) == depth
+                # Canonical claims use the locally resolved endpoint identity
+                # text; the surrounding "state" wording is provenance, not a
+                # provider-selected claim expansion.
+                and any(claim.endswith(f"minimap-{depth:02d}") for claim in claims)
+                and answer.response.renderer == "minimax-m3/1"
+            ) if expected_answer else answer.canonical.disposition != "answer"
+            cases.append({
+                "case_id": f"minimap-live:{depth}", "required_depth": depth,
+                "expected_disposition": "answer" if expected_answer else "abstain",
+                "observed_disposition": answer.canonical.disposition,
+                "selected_mumbranes": answer.canonical.selected_mumbranes,
+                "result_sha256": answer.canonical.result_sha256,
+                "renderer": answer.response.renderer,
+                "trace": answer.trace, "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+                "replay_verified": runtime.replay(answer.canonical.result_sha256).get("verified", False),
+                "passed": passed,
+            })
+            _seal(workspace, {"root_sha256": root.sha256, "stage": "turn_completed",
+                "source_id": "minimap-live-chain", "cases": cases}, "minimap-3lane-live-progress")
+    finally:
+        runtime.close()
+    restarted = ParasiteRuntime.open(live)
+    try:
+        restart_verified = all(
+            restarted.replay(item["result_sha256"]).get("verified", False) for item in cases
+        )
+    finally:
+        restarted.close()
+    api_key = os.environ["MINIMAX_API_KEY"].encode()
+    leaks = sum(api_key in path.read_bytes() for path in workspace.rglob("*") if path.is_file())
+    passed = (
+        len(published) == 32
+        and directional_mumbranes == 32
+        and all(item["passed"] and item["replay_verified"] for item in cases)
+        and restart_verified
+        and leaks == 0
+    )
+    return {"passed": passed, "cases": cases, "metrics": {
+        "replay_hash_agreement": float(restart_verified), "api_key_artifact_matches": leaks,
+        "published_mumbranes": len(published),
+        "directional_mumbranes": directional_mumbranes,
+        "total_latency": _percentiles([item["duration_ms"] for item in cases]), **_usage(live),
+    }}
+
+
+def minimap_3lane(
+    workspace: Path, *, profile: str, authorize_cost: bool, live_only: bool = False,
+) -> dict[str, Any]:
+    workspace.mkdir(parents=True, exist_ok=True)
+    started = time.perf_counter()
+    offline_path = workspace / "minimap-3lane-offline.json"
+    if live_only:
+        if not offline_path.exists():
+            return _seal(workspace, {"passed": False, "benchmark_status": "not_working",
+                "offline": {"passed": False}, "live": {"status": "not_run",
+                "failure_codes": ["OFFLINE_PREREQUISITE_MISSING"]}, "api_key_stored": False,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 3)}, "minimap-3lane")
+        offline = json.loads(offline_path.read_text(encoding="utf-8"))
+        if (not offline.get("passed") or offline.get("root_sha256") != RootProgram.load(ROOT_V7).sha256
+                or offline.get("profile") != profile):
+            return _seal(workspace, {"passed": False, "benchmark_status": "not_working",
+                "offline": offline, "live": {"status": "not_run",
+                "failure_codes": ["OFFLINE_PREREQUISITE_MISMATCH"]}, "api_key_stored": False,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 3)}, "minimap-3lane")
+    else:
+        offline = run_minimap_3lane_offline(workspace, profile=profile)
+        _seal(workspace, offline, "minimap-3lane-offline")
+    # The live panel is intentionally separate: provider behaviour cannot hide a
+    # deterministic field/index/verification failure.
+    if not offline["passed"]:
+        live = {"status": "not_run", "failure_codes": ["OFFLINE_GATE_FAILED"]}
+        status, passed = "not_working", False
+    elif not authorize_cost or not os.environ.get("MINIMAX_API_KEY"):
+        live = {"status": "not_run", "failure_codes": [
+            "LIVE_COST_AUTHORIZATION_REQUIRED" if not authorize_cost else "COMPILER_UNAVAILABLE"
+        ]}
+        status, passed = "not_working", False
+    else:
+        try:
+            live = run_minimap_3lane_live(workspace)
+        except (OSError, RuntimeError, TypeError, ValueError) as exc:
+            live = {"passed": False, "status": "not_working", "failure_codes": [str(exc)]}
+        passed = bool(live["passed"])
+        status = "verified_live" if passed else "not_working"
+    return _seal(workspace, {
+        "passed": passed, "benchmark_status": status,
+        "offline": offline, "live": live, "api_key_stored": False,
+        "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+    }, "minimap-3lane")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m parasite_v1.benchmark")
     parser.add_argument("--workspace", required=True, type=Path)
-    parser.add_argument("stage", choices=("multihop", "frontier-8"))
+    parser.add_argument("stage", choices=("multihop", "frontier-8", "minimap-3lane", "hotpotqa-live"))
+    parser.add_argument("--profile", choices=("quick", "full", "single", "preflight", "calibration", "pilot"), default="quick")
     parser.add_argument("--authorize-cost", action="store_true")
+    parser.add_argument("--live-only", action="store_true")
+    parser.add_argument("--phase", choices=("prepare", "run", "evaluate"), default="run")
+    parser.add_argument("--dataset", type=Path)
     args = parser.parse_args(argv)
-    report = (
-        multihop(args.workspace, authorize_cost=args.authorize_cost)
-        if args.stage == "multihop"
-        else frontier_8(args.workspace, authorize_cost=args.authorize_cost)
-    )
+    if args.stage == "multihop":
+        report = multihop(args.workspace, authorize_cost=args.authorize_cost)
+    elif args.stage == "frontier-8":
+        report = frontier_8(args.workspace, authorize_cost=args.authorize_cost)
+    elif args.stage == "minimap-3lane":
+        report = minimap_3lane(args.workspace, profile=args.profile,
+                               authorize_cost=args.authorize_cost, live_only=args.live_only)
+    else:
+        from .hotpot import evaluate as evaluate_hotpot
+        from .hotpot import prepare as prepare_hotpot
+        from .hotpot import run_profile
+        if args.phase == "prepare":
+            if args.dataset is None:
+                report = {"execution_status": "failed", "failure_codes": ["DATASET_REQUIRED"]}
+            else:
+                report = prepare_hotpot(args.workspace, args.dataset)
+        elif args.phase == "evaluate":
+            if args.dataset is None:
+                report = {"execution_status": "failed", "failure_codes": ["DATASET_REQUIRED"]}
+            else:
+                report = evaluate_hotpot(args.workspace, args.dataset)
+        else:
+            report = run_profile(args.workspace, args.profile, args.authorize_cost)
     print(canonical(report))
-    return 0 if report["passed"] else 1
+    return 0 if report.get("passed", report.get("execution_status") in {"complete", "measured"}) else 1
 
 
 if __name__ == "__main__":

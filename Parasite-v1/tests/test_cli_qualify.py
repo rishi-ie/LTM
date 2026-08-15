@@ -1,12 +1,21 @@
 from __future__ import annotations
 
+import io
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 from parasite_v1 import QueryRequest
-from parasite_v1.cli import EXIT_ABSTAIN, EXIT_OK, EXIT_USAGE, main
+from parasite_v1.cli import (
+    EXIT_ABSTAIN,
+    EXIT_OK,
+    EXIT_USAGE,
+    _bootstrap,
+    _social_response,
+    chat,
+    main,
+)
 from parasite_v1.contracts import (
     CanonicalGroundedResult,
     RenderedResponse,
@@ -20,6 +29,7 @@ from parasite_v1.qualify import (
     faults,
     offline,
     prepare,
+    python_capability_live,
     quick,
     replay,
 )
@@ -72,6 +82,77 @@ def test_module_help_subprocess() -> None:
     assert "parasite-v1" in completed.stdout
 
 
+def test_social_turns_are_deterministic_and_not_factual() -> None:
+    assert _social_response("Hello!") == "Hello. What would you like to reason about?"
+    assert _social_response("Who are you?").startswith("I'm Parasite v1")
+    assert _social_response("What is the capital of France?") is None
+
+
+def test_repository_launcher_is_executable() -> None:
+    launcher = Path(__file__).resolve().parents[2] / "Parasite" / "Parasite"
+    completed = subprocess.run(
+        [str(launcher), "--help"], check=False, capture_output=True, text=True,
+    )
+    assert completed.returncode == 0
+    assert "parasite-v1" in completed.stdout
+
+
+def test_chat_uses_plain_text_and_recovers_from_turn_failure() -> None:
+    class RecoveringRuntime(FakeRuntime):
+        calls = 0
+
+        def ask(self, request: QueryRequest):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("COMPILER_UNAVAILABLE")
+            return super().ask(request)
+
+    lines = iter(("What is supported?", "Hello", "/exit"))
+    output, diagnostics = io.StringIO(), io.StringIO()
+    assert chat(
+        RecoveringRuntime(), "main", input_fn=lambda _: next(lines),
+        output=output, diagnostics=diagnostics,
+    ) == EXIT_OK
+    assert "Parasite> I couldn't complete that turn. [COMPILER_UNAVAILABLE]" in output.getvalue()
+    assert "Parasite> Hello." in output.getvalue()
+    assert "Parasite v1" in diagnostics.getvalue()
+
+
+def test_bootstrap_atomically_publishes_and_refuses_partial_workspace(
+    tmp_path, monkeypatch
+) -> None:
+    class BootstrapRuntime:
+        def __init__(self, workspace: Path):
+            self.workspace = workspace
+
+        def init(self, *_):
+            (self.workspace / "roots").mkdir(parents=True)
+            (self.workspace / "roots/root.json").write_text("{}", encoding="utf-8")
+            (self.workspace / "catalog.sqlite3").write_bytes(b"fixture")
+
+        def verify(self):
+            return {"verified": True}
+
+        def close(self):
+            return None
+
+    monkeypatch.setenv("MINIMAX_API_KEY", "fixture")
+    monkeypatch.setattr(
+        "parasite_v1.cli.ParasiteRuntime.open", lambda workspace: BootstrapRuntime(workspace),
+    )
+    workspace = tmp_path / "new-workspace"
+    _bootstrap(workspace)
+    assert (workspace / "catalog.sqlite3").is_file()
+    partial = tmp_path / "partial"
+    partial.mkdir()
+    try:
+        _bootstrap(partial)
+    except ValueError as exc:
+        assert str(exc) == "WORKSPACE_PARTIAL_INITIALIZATION"
+    else:
+        raise AssertionError("partial workspace was accepted")
+
+
 def test_offline_qualification_pipeline(tmp_path) -> None:
     assert prepare(tmp_path)["root_sha256"]
     fast = quick(tmp_path)
@@ -106,4 +187,12 @@ def test_conversation_v3_requires_explicit_live_authorization(tmp_path, monkeypa
     monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
     report = conversation_v3(tmp_path, authorize_cost=False)
     assert not report["passed"]
+    assert report["failure_codes"] == ["LIVE_COST_AUTHORIZATION_REQUIRED"]
+
+
+def test_python_capability_requires_explicit_live_authorization(tmp_path, monkeypatch) -> None:
+    monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+    report = python_capability_live(tmp_path, authorize_cost=False)
+    assert not report["passed"]
+    assert report["execution_status"] == "failed"
     assert report["failure_codes"] == ["LIVE_COST_AUTHORIZATION_REQUIRED"]

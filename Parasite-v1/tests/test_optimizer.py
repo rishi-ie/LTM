@@ -13,10 +13,11 @@ from parasite_v1.optimizer import (
     optimize,
     project_simplex,
 )
-from parasite_v1.verifier import solve_oracle
+from parasite_v1.verifier import solve_oracle, verify
 
 ROOT = Path(__file__).resolve().parents[1] / "config" / "root-v1.json"
 ROOT_V3 = Path(__file__).resolve().parents[1] / "config" / "root-v3.json"
+ROOT_V13 = Path(__file__).resolve().parents[1] / "config" / "root-v13.json"
 
 
 def problem() -> FlowProblem:
@@ -97,3 +98,37 @@ def test_v3_requires_exact_identity_before_vector_compatibility() -> None:
         vector[None, :], vector[None, :],
     )
     assert matched.compatibility[0, 1] == 1.0
+
+
+def test_v13_unresolved_contradiction_abstains() -> None:
+    root = RootProgram.load(ROOT_V13)
+    vector = np.zeros(384, dtype=np.float32)
+    vector[0] = 1.0
+    span = SourceSpan(0, 4, 0, 4, "goal")
+
+    def row(identifier: str, polarity: str) -> LoadedMumbrane:
+        return LoadedMumbrane(
+            mumbrane_id=identifier, source_id=identifier, source_sha256="0" * 64,
+            tier="weight", session_id=None, segment=span, content=vector,
+            inbound=vector[None, :], outbound=vector[None, :],
+            context=np.zeros((0, 384), dtype=np.float32), authority=1.0,
+            confidence=1.0, directional_evidence_eligible=True,
+            polarity=polarity, modality="asserted", outbound_spans=(span,),
+        )
+
+    problem = FlowProblem(
+        "contradiction", ("positive",), np.array([1.0]), np.array([1.0]),
+        np.array([[-4.0]]), 4, 4.0, 1.0, 0.15,
+    )
+    prompt = PromptBoundary(
+        "contradiction", "0" * 64, "goal", (span,), (span,), (), "global", None,
+        (), "brief", "1" * 64,
+    )
+    proposal = optimize(problem, root)
+    _, result = verify(
+        problem, proposal, root, prompt, "2" * 64,
+        (row("positive", "positive"), row("negative", "negative")),
+        goal_vectors=vector[None, :],
+    )
+    assert result.disposition == "abstain"
+    assert result.abstention_reason == "CONTRADICTION_UNRESOLVED"
