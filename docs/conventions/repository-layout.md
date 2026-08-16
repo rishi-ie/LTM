@@ -1,105 +1,71 @@
 # Repository Layout Convention
 
-The normative architecture is
-[LTM-ARCH-1.3](../architecture/architecture-lock-v1.md). Experiment ownership,
-classification, and paths are indexed in the
-[experiment registry](../experiments/registry.json); physical directories are
-not reorganized to make the naming visually uniform.
-
-Every experiment has one stable identifier and five matching locations:
+The repository has three clear authority areas:
 
 ```text
-src/topology_g8/                       Python package
-tests/topology_g8/                     focused tests
-configs/topology-g8.json               frozen configuration
-docs/experiments/gaps/g08/             specification and permanent report
-workspaces/topology-g8/                 ignored generated artifacts
+runtime/                        active Parasite v19 package
+architecture/                   current architecture and references
+experiments/                    implementations and research evidence
+docs/                           active roadmap, audits, and conventions
 ```
 
-The product foundation has a separate stable location:
+[LTM-ARCH-1.4](../../architecture/architecture-lock-v2.md) remains normative.
+[Proposed LTM-ARCH-1.5](../../architecture/mother-architecture.md) is the
+current prototype architecture and does not supersede 1.4. Experiment
+classification and paths are indexed in the
+[experiment registry](../../experiments/reports/registry.json).
+
+## Active runtime
+
+`runtime/` is the only active product runtime. It owns the `parasite_v1`
+package, v19 configuration, examples, and tests. The stable root `Parasite`
+launcher resolves `runtime/src` directly.
+
+## Experiments
+
+Tracked standalone packages live under `experiments/packages/`. The original
+root research package, tests, and configurations remain together under
+`experiments/ltm-series/`:
 
 ```text
-src/ltm/                                 canonical product contracts/codecs
-tests/ltm/                               product-foundation tests
-configs/ltm-v1.json                      product topology/field policy
-workspaces/ltm-v1-foundation/            ignored audit and codec artifacts
+experiments/ltm-series/src/topology_g8/
+experiments/ltm-series/tests/topology_g8/
+experiments/ltm-series/configs/topology-g8.json
+experiments/reports/gaps/g08/
+workspaces/topology-g8/
 ```
 
-MICRO-LTM studies use the existing `micro_ltm*` naming family. Historical
-package names such as `micro_ltm2` and `topology_g21` remain unchanged for
-compatibility.
+Historical architecture is kept in `experiments/architecture-history/`, and
+local unregistered trees are preserved under the ignored
+`experiments/unregistered/` directory. Old top-level path aliases are not
+created.
 
-Latent-inference studies use the explicit I-series family:
+## Evidence and generated state
 
-```text
-src/ltm_inference_i31/
-tests/ltm_inference_i31/
-configs/ltm-inference-i3-1.json
-docs/experiments/inference/i03-1/
-workspaces/ltm-inference-i3-1-r1/
-```
+Specifications and reports remain durable under `experiments/reports/`.
+Relocation may update paths but must not change results, measurements,
+classifications, or conclusions. The complete content-hash map is recorded in
+`experiments/relocation-manifest.json`.
 
-Development-only studies must say so in their configuration, report, index,
-and ledger entry. They may not be described as locked passes.
+Raw suites, checkpoints, models, field blocks, failed runs, and generated
+manifests remain ignored under `workspaces/`, `.models/`, experiment `var/`
+directories, or local virtual environments. Frozen workspaces are immutable;
+a new attempt uses a new workspace name.
 
-## Required experiment documents
+## Running research suites
 
-Before execution, the experiment directory contains `specification.md`. After
-the locked run it also contains `report.md`. Specifications define hypotheses,
-boundaries, interfaces, gates, seeds, controls, and commands. Reports contain
-only measured results and bounded conclusions.
-
-The cross-experiment classification is recorded once in
-[`docs/roadmap/results-ledger.md`](../roadmap/results-ledger.md). Architecture
-claims belong in the architecture documents, not in an individual report.
-
-## Generated data
-
-Raw suites, evaluator gold, checkpoints, model weights, field blocks, failed
-runs, and manifests stay under ignored workspaces. They must not be committed.
-Completed locked workspaces are immutable; a new attempt uses a new local
-workspace name.
-
-## Compatibility
-
-Source-package names, module commands, and existing frozen configurations are
-public research interfaces. Folder organization must not silently rename them.
-Future experiments follow the G8 pattern above.
-
-Historical experiment packages are evidence, not product runtime formats. Do
-not move, rename, or rewrite their locked reports, source packages, tests,
-configurations, or workspaces during product-foundation work. CNTG-1-R2 and
-MICRO-LTM-2 are documented legacy report-only studies and do not require
-retrospective specifications.
-
-## Local environments and generated catalogs
-
-`.venv` is the only supported repository environment and must use Python 3.11.
-`.venv-g101` is an ignored historical G10.1 environment and is preserved in the
-external pre-prototype archive after the archive operation. Models, environments,
-checkpoints, evaluator data, and every experiment workspace remain ignored.
-
-Repository audits write local catalogs to
-`workspaces/_repository-catalog/`. They catalog existing workspaces in place;
-they never move, delete, or hash all bulk artifacts unless the explicit archive
-command is run. Large top-level workspaces (at least 100 MiB) and unmanifested
-historical models are kept at:
-
-```text
-/Users/rishi/work/ltm-archive/2026-08-08-pre-prototype/
-```
-
-The archive is a reversible local research-artifact store, separate from the
-semantic source/archive plane. Its `archive-manifest.json` and journal are the
-authority. Restore explicitly, without compatibility symlinks:
+Run the LTM-series from the repository root. Absolute `PYTHONPATH` entries are
+required because several isolation tests intentionally change subprocess
+working directories:
 
 ```bash
-.venv/bin/python -m ltm archive-restore \
-  --archive /Users/rishi/work/ltm-archive/2026-08-08-pre-prototype \
-  --item workspaces/<workspace-name>
+PYTHONPATH="$PWD/experiments/ltm-series/src:$PWD/experiments/packages/Parasite-v0.5.1/src" \
+  .venv/bin/python -m pytest -q experiments/ltm-series/tests
 ```
 
-The retained prototype assets are `.venv`, MiniLM, FLAN, and
-`.models/model-manifest.json`. Historical reports, source packages,
-specifications, configurations, and classifications are never moved or
-rewritten by archival.
+Standalone package names, Python modules, public commands, and frozen
+configurations remain unchanged. Run a package from its relocated directory,
+or use the repository-root command documented in `experiments/README.md`.
+
+Repository consolidation never stages, commits, pushes, deletes evidence, or
+creates compatibility symlinks automatically.

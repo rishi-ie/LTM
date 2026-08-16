@@ -1,4 +1,4 @@
-# Local assets retained outside the architecture-only repository.
+# Local assets retained outside the tracked repository.
 .venv/
 .venv-*/
 .models/
@@ -10,43 +10,20 @@ artifacts/
 *.gguf
 *.mlx
 *.egg-info/
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-Parasite/var/
-Parasite-L8/var/
-Parasite-L9/var/
-Parasite-Scale/var/
-Parasite-B1/var/
-Parasite-B2/var/
-Parasite-B3/var/
-Parasite-B4/var/
-Parasite-L10/var/
-Parasite-L10-1/var/
-Parasite-G2-15/var/
-Parasite-G2-16/var/
-Parasite-G2-17/var/
-Parasite-G2-18/var/
-Parasite-G2-19/var/
-Parasite-G2-20/var/
-Parasite-G2-22/var/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+experiments/**/var/
+experiments/**/.venv/
+experiments/**/.venv-*/
 
 # Operating-system metadata.
 .DS_Store
 .env.local
 .env
 
-# Local unregistered experiment inventory. These source trees are preserved in
-# the working folder but are not part of the architecture/release evidence.
-Parasite-G2-25/
-Parasite-P2/
-Parasite-P3/
-Parasite-P9-M1/
+# Local unregistered experiment inventory. These source trees are preserved
+# under one ignored directory and are not release evidence.
+experiments/unregistered/
 
-# Generated workspaces for reconciled prototype evidence; durable summaries
-# live under docs/experiments/.
-Parasite-L13/var/
-Parasite-P5/var/
-Parasite-P12/var/
-Parasite-P13/var/
-Parasite-P9-R2/var/
+# Durable summaries live under experiments/reports/.

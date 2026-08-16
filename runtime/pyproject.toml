@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parasite-vector-native-runtime"
+version = "1.0.0a19"
+description = "Bounded compiled-field Best-Equilibrium Architecture prototype"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "numpy==2.4.6",
+  "sentence-transformers==5.6.1",
+]
+
+[project.scripts]
+parasite-v1 = "parasite_v1.cli:main"
+Parasite = "parasite_v1.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

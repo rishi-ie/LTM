@@ -101,9 +101,9 @@ experimental pass or claim raw semantic segmentation.
 
 ### Registration
 
-- Experiment: [G1 specification](../experiments/gaps/g01/specification.md)
+- Experiment: [G1 specification](../../experiments/reports/gaps/g01/specification.md)
 - Detailed gates: [G1 section in the gap experiment program](experiment-program.md#4-g1--executable-conversational-topology-schema)
-- Authoritative report: [G1 locked report](../experiments/gaps/g01/report.md)
+- Authoritative report: [G1 locked report](../../experiments/reports/gaps/g01/report.md)
 - Date completed: `2026-08-03`
 - Implementation: `src/topology_g1/`
 - Configuration: `configs/topology-g1.json`
@@ -236,16 +236,16 @@ correctness and structured optimization for soft reconciliation.
 
 Supporting reports:
 
-- [MICRO-LTM-1 report](../experiments/micro-ltm/01/report.md)
-- [MICRO-LTM-2 report](../experiments/micro-ltm/02/report.md)
-- [MICRO-LTM-3 report](../experiments/micro-ltm/03/report.md)
+- [MICRO-LTM-1 report](../../experiments/reports/micro-ltm/01/report.md)
+- [MICRO-LTM-2 report](../../experiments/reports/micro-ltm/02/report.md)
+- [MICRO-LTM-3 report](../../experiments/reports/micro-ltm/03/report.md)
 
 ## 5. G2 — Natural-language topology compiler
 
 ### Registration and locked result
 
-- Experiment: [G2 specification](../experiments/gaps/g02/specification.md)
-- Authoritative report: [G2 locked report](../experiments/gaps/g02/report.md)
+- Experiment: [G2 specification](../../experiments/reports/gaps/g02/specification.md)
+- Authoritative report: [G2 locked report](../../experiments/reports/gaps/g02/report.md)
 - Date completed: `2026-08-03`
 - Model: pinned local `Qwen2.5-0.5B-Instruct-mlx-4bit`, greedy MLX inference
 - Evaluation: one frozen, offline 300-case locked suite
@@ -288,8 +288,8 @@ different trained reasoning encoder before end-to-end integration.
 
 ### Registration and locked result
 
-- Experiment: [G2.1 specification](../experiments/gaps/g02-1/specification.md)
-- Authoritative report: [G2.1 locked report](../experiments/gaps/g02-1/report.md)
+- Experiment: [G2.1 specification](../../experiments/reports/gaps/g02-1/specification.md)
+- Authoritative report: [G2.1 locked report](../../experiments/reports/gaps/g02-1/report.md)
 - Date completed: `2026-08-03`
 - Encoder: frozen local `all-MiniLM-L6-v2`, 384-dimensional output
 - Dataset: 2,000 training, 500 development and 1,000 locked cases
@@ -327,8 +327,8 @@ prompting or frozen-head tuning.
 
 ### Registration and locked result
 
-- Experiment: [G3 specification](../experiments/gaps/g03/specification.md)
-- Authoritative report: [G3 locked report](../experiments/gaps/g03/report.md)
+- Experiment: [G3 specification](../../experiments/reports/gaps/g03/specification.md)
+- Authoritative report: [G3 locked report](../../experiments/reports/gaps/g03/report.md)
 - Date completed: `2026-08-03`
 - Boundary: gold-validated topology and evaluator-provided structured prompt
   signatures; this is an isolated addressing result.
@@ -371,8 +371,8 @@ controlled-language diagnostic.
 
 ### Registration and locked result
 
-- Experiment: [G4 specification](../experiments/gaps/g04/specification.md)
-- Authoritative report: [G4 locked report](../experiments/gaps/g04/report.md)
+- Experiment: [G4 specification](../../experiments/reports/gaps/g04/specification.md)
+- Authoritative report: [G4 locked report](../../experiments/reports/gaps/g04/report.md)
 - Date completed: `2026-08-03`
 - Boundary: gold topology and gold starting addresses for G4-Core; controlled
   G3 signatures form a separate integration diagnostic.
@@ -428,8 +428,8 @@ also does not repair G2/G2.1, test latent optimization, or establish
 
 ### Registration and locked result
 
-- Experiment: [G5 specification](../experiments/gaps/g05/specification.md)
-- Authoritative report: [G5 locked report](../experiments/gaps/g05/report.md)
+- Experiment: [G5 specification](../../experiments/reports/gaps/g05/specification.md)
+- Authoritative report: [G5 locked report](../../experiments/reports/gaps/g05/report.md)
 - Date completed: `2026-08-03`
 - Boundary: gold topology and starting addresses; deterministic region summaries
   and an additive 32-dimensional quadratic field only.
@@ -475,8 +475,8 @@ full end-to-end or 100-million-token reliability.
 
 ## 10. G6 — General typed relation engine
 
-- Experiment: [G6 specification](../experiments/gaps/g06/specification.md)
-- Authoritative report: [G6 locked report](../experiments/gaps/g06/report.md)
+- Experiment: [G6 specification](../../experiments/reports/gaps/g06/specification.md)
+- Authoritative report: [G6 locked report](../../experiments/reports/gaps/g06/report.md)
 - Date completed: `2026-08-03`
 - Locked suite: `280` controlled typed programs across 14 relation families.
 
@@ -494,8 +494,8 @@ validate latent optimization, or establish general real-world reasoning.
 
 ### Registration and locked result
 
-- Experiment: [G7 specification](../experiments/gaps/g07/specification.md)
-- Authoritative report: [G7 locked report](../experiments/gaps/g07/report.md)
+- Experiment: [G7 specification](../../experiments/reports/gaps/g07/specification.md)
+- Authoritative report: [G7 locked report](../../experiments/reports/gaps/g07/report.md)
 - Date completed: `2026-08-03`
 - Locked suite: `240` deterministic cases across six soft-reconciliation
   families; hard truth was supplied by the frozen G6 relation engine.
@@ -536,8 +536,8 @@ authority. It authorizes G8 only on this controlled boundary.
 
 ### Registration and locked result
 
-- Experiment: [G8 specification](../experiments/gaps/g08/specification.md)
-- Authoritative report: [G8 locked report](../experiments/gaps/g08/report.md)
+- Experiment: [G8 specification](../../experiments/reports/gaps/g08/specification.md)
+- Authoritative report: [G8 locked report](../../experiments/reports/gaps/g08/report.md)
 - Date completed: `2026-08-03`
 - Locked suite: `96` deterministic requests. Each selected `16` physical
   blocks of `256` factors from a `65,536`-factor field.
@@ -580,8 +580,8 @@ optimization, missing-region coverage, language ingestion, decoder quality, or
 
 ### Registration and locked result
 
-- Experiment: [G9 specification](../experiments/gaps/g09/specification.md)
-- Authoritative report: [G9 locked report](../experiments/gaps/g09/report.md)
+- Experiment: [G9 specification](../../experiments/reports/gaps/g09/specification.md)
+- Authoritative report: [G9 locked report](../../experiments/reports/gaps/g09/report.md)
 - Date completed: `2026-08-03`
 - Locked suite: `48` valid typed result bundles plus `48` plausible
   single-corruption twins across twelve adversarial categories.
@@ -618,8 +618,8 @@ security or large-context operation.
 
 ### Historical locked result
 
-- Experiment: [G10 specification](../experiments/gaps/g10/specification.md)
-- Authoritative report: [G10 locked report](../experiments/gaps/g10/report.md)
+- Experiment: [G10 specification](../../experiments/reports/gaps/g10/specification.md)
+- Authoritative report: [G10 locked report](../../experiments/reports/gaps/g10/report.md)
 - Locked suite: `64` verified opaque fictional bundles; controls: `32` no-state
   and `32` state-only generations; validator attacks: `64`.
 
@@ -656,8 +656,8 @@ the strict language-decoder gap decision by G10.1 below.
 
 ### Locked result
 
-- Experiment: [G10.1 specification](../experiments/gaps/g10-1/specification.md)
-- Authoritative report: [G10.1 report](../experiments/gaps/g10-1/report.md)
+- Experiment: [G10.1 specification](../../experiments/reports/gaps/g10-1/specification.md)
+- Authoritative report: [G10.1 report](../../experiments/reports/gaps/g10-1/report.md)
 - Locked suite: `256` fresh bundles; frozen FLAN-T5-small ranks only
   deterministic validator-safe candidates.
 
@@ -686,8 +686,8 @@ opaque latent vectors or unrestricted conversational generation.
 
 ### Locked result
 
-- Experiment: [G11 specification](../experiments/gaps/g11/specification.md)
-- Authoritative report: [G11 locked report](../experiments/gaps/g11/report.md)
+- Experiment: [G11 specification](../../experiments/reports/gaps/g11/specification.md)
+- Authoritative report: [G11 locked report](../../experiments/reports/gaps/g11/report.md)
 - Locked suite: `32` twelve-turn conversations (`384` turns), evaluated against
   an independent full-history oracle.
 
@@ -718,8 +718,8 @@ integration with the failed G2 ingestion boundary, unrestricted decoding or
 
 ### Locked result
 
-- Experiment: [G12 specification](../experiments/gaps/g12/specification.md)
-- Authoritative report: [G12 locked report](../experiments/gaps/g12/report.md)
+- Experiment: [G12 specification](../../experiments/reports/gaps/g12/specification.md)
+- Authoritative report: [G12 locked report](../../experiments/reports/gaps/g12/report.md)
 - Locked store: `1,000,000` compact topology objects across `1,000`
   independently checksummed memory-mapped regions.
 
@@ -755,8 +755,8 @@ prompt-to-field execution from raw language.
 
 ### Registration
 
-- Experiment: [G13 specification](../experiments/gaps/g13/specification.md)
-- Authoritative report: [G13 locked report](../experiments/gaps/g13/report.md)
+- Experiment: [G13 specification](../../experiments/reports/gaps/g13/specification.md)
+- Authoritative report: [G13 locked report](../../experiments/reports/gaps/g13/report.md)
 - Authoritative workspace: `workspaces/topology-g13-r1/` (ignored)
 - Locked source: `100,000,000` actual `uint32` token IDs.
 - Locked compiled field: `25,000,000` fixed-width factors in `97,657` logical
@@ -801,8 +801,8 @@ unmeasured.
 
 ### Locked result
 
-- Experiment: [G14 specification](../experiments/gaps/g14/specification.md)
-- Authoritative report: [G14 locked report](../experiments/gaps/g14/report.md)
+- Experiment: [G14 specification](../../experiments/reports/gaps/g14/specification.md)
+- Authoritative report: [G14 locked report](../../experiments/reports/gaps/g14/report.md)
 - Authoritative workspace: `workspaces/topology-g14-r5/` (ignored).
 - Controlled suite: `50` locked twelve-turn conversations and `300`
   evaluator-separated structured requests.
@@ -852,8 +852,8 @@ When a new experiment completes:
 
 ## 20. G2.2 — Sentence-level reasoning compiler
 
-- Experiment: [G2.2 specification](../experiments/gaps/g02-2/specification.md)
-- Authoritative report: [G2.2 locked report](../experiments/gaps/g02-2/report.md)
+- Experiment: [G2.2 specification](../../experiments/reports/gaps/g02-2/specification.md)
+- Authoritative report: [G2.2 locked report](../../experiments/reports/gaps/g02-2/report.md)
 - Mechanical classification: **`G2.2-C-FROZEN-REPRESENTATION-INSUFFICIENT / G2.2-H-NOT-DEMONSTRATED`**
 - Accepted sentence exact precision / safe coverage: `0.0000` / `0.0000`.
 - Link exact precision / safe coverage: `0.1020` / `0.1360`.
@@ -863,8 +863,8 @@ This is a controlled G1-ontology compiler result only. It does not revise the hi
 
 ## 21. LTM-R1 — Vector-native field representation compatibility audit
 
-- Specification: [LTM-R1](../experiments/representation/r01/specification.md)
-- Authoritative report: [LTM-R1 report](../experiments/representation/r01/report.md)
+- Specification: [LTM-R1](../../experiments/reports/representation/r01/specification.md)
+- Authoritative report: [LTM-R1 report](../../experiments/reports/representation/r01/report.md)
 - Authoritative workspace: `workspaces/topology-field-r1/` (ignored)
 
 ### Measured result
@@ -899,8 +899,8 @@ understanding. G2.5 remains the adopted safety-gated compiler baseline.
 
 ## 22. LTM-I1 — Canonical FieldIR v2 integration validation
 
-- Specification: [LTM-I1](../experiments/integration/i01/specification.md)
-- Authoritative report: [LTM-I1 report](../experiments/integration/i01/report.md)
+- Specification: [LTM-I1](../../experiments/reports/integration/i01/specification.md)
+- Authoritative report: [LTM-I1 report](../../experiments/reports/integration/i01/report.md)
 - Authoritative workspace: `workspaces/ltm-i1-r7/` (ignored; earlier r1–r6 workspaces retained as attempts).
 
 ### Locked result
@@ -939,10 +939,10 @@ ontology completeness, production serving, or G15.
 
 ## 23. F6.1 and F9 — calibrated conversation and persisted composition
 
-- F6.1: [specification](../experiments/four-level/f061/specification.md) ·
-  [report](../experiments/four-level/f061/report.md)
-- F9: [specification](../experiments/four-level/f09/specification.md) ·
-  [report](../experiments/four-level/f09/report.md)
+- F6.1: [specification](../../experiments/reports/four-level/f061/specification.md) ·
+  [report](../../experiments/reports/four-level/f061/report.md)
+- F9: [specification](../../experiments/reports/four-level/f09/specification.md) ·
+  [report](../../experiments/reports/four-level/f09/report.md)
 
 F6.1 passed its bounded safe-disagreement contract: it may propose an
 ordinary-English interpretation, but verifier disagreement yields clarification
@@ -953,13 +953,13 @@ general-purpose runtime.
 
 ## 24. LTM-I2.x — Root-conditioned compiler and conversational qualification
 
-- Specifications: [LTM-I2.1](../experiments/integration/i02/specification.md),
-  [LTM-I2.2](../experiments/integration/i022/specification.md), and
-  [LTM-I2.3](../experiments/integration/i023/specification.md)
-- Reports: [program](../experiments/integration/i02/report.md),
-  [I2.1](../experiments/integration/i021/report.md),
-  [I2.2](../experiments/integration/i022/report.md), and
-  [I2.3](../experiments/integration/i023/report.md)
+- Specifications: [LTM-I2.1](../../experiments/reports/integration/i02/specification.md),
+  [LTM-I2.2](../../experiments/reports/integration/i022/specification.md), and
+  [LTM-I2.3](../../experiments/reports/integration/i023/specification.md)
+- Reports: [program](../../experiments/reports/integration/i02/report.md),
+  [I2.1](../../experiments/reports/integration/i021/report.md),
+  [I2.2](../../experiments/reports/integration/i022/report.md), and
+  [I2.3](../../experiments/reports/integration/i023/report.md)
 
 LTM-I2.x is a separate integration-family implementation for the
 Root-conditioned compiler and Parasite v0.3. It preserves the historical
@@ -970,8 +970,8 @@ use.
 
 ## 25. LTM-R2 — Universal Mumbrane representation and configurable-topology audit
 
-- Specification: [LTM-R2](../experiments/representation/r02/specification.md)
-- Authoritative report: [LTM-R2 report](../experiments/representation/r02/report.md)
+- Specification: [LTM-R2](../../experiments/reports/representation/r02/specification.md)
+- Authoritative report: [LTM-R2 report](../../experiments/reports/representation/r02/report.md)
 - Authoritative workspace: `workspaces/ltm-r2-r3/` (ignored; `r1` is preliminary and `r2` is retained because the final report renderer changed before this fresh frozen run)
 
 ### Locked result
@@ -1010,8 +1010,8 @@ G2.5 evidence.
 
 ## 24. G2.11 — Atomic attention-to-Mumbrane compiler
 
-- Specification: [G2.11 specification](../experiments/gaps/g02-11/specification.md)
-- Authoritative report: [G2.11 report](../experiments/gaps/g02-11/report.md)
+- Specification: [G2.11 specification](../../experiments/reports/gaps/g02-11/specification.md)
+- Authoritative report: [G2.11 report](../../experiments/reports/gaps/g02-11/report.md)
 - Authoritative workspace: `workspaces/topology-g2-11-r3/` (ignored; `r1` and `r2` retained as failed attempts)
 
 ### Locked kernel result
@@ -1039,8 +1039,8 @@ unchanged.
 
 ## 25. G2.12 — Factorized atomic operator–role compiler
 
-- Specification: [G2.12 specification](../experiments/gaps/g02-12/specification.md)
-- Authoritative report: [G2.12 report](../experiments/gaps/g02-12/report.md)
+- Specification: [G2.12 specification](../../experiments/reports/gaps/g02-12/specification.md)
+- Authoritative report: [G2.12 report](../../experiments/reports/gaps/g02-12/report.md)
 - Authoritative workspace: `workspaces/topology-g2-12-r3/` (ignored; r1 and r2 are retained as prior attempts)
 
 ### Locked kernel result
@@ -1070,8 +1070,8 @@ this result does not alter historical G2.5, G2.11, or LTM-R2 classifications.
 
 ## 26. G2.13 — Conversational Mumbrane compiler
 
-- Specification: [G2.13 specification](../experiments/gaps/g02-13/specification.md)
-- Authoritative report: [G2.13 report](../experiments/gaps/g02-13/report.md)
+- Specification: [G2.13 specification](../../experiments/reports/gaps/g02-13/specification.md)
+- Authoritative report: [G2.13 report](../../experiments/reports/gaps/g02-13/report.md)
 - Authoritative workspace: `workspaces/topology-g2-13-r1/` (ignored)
 
 ### Gold-span kernel result
@@ -1101,8 +1101,8 @@ remains the provisional compiler.
 
 ## 27. G2.14 — Margin-gated conversational compiler
 
-- Specification: [G2.14 specification](../experiments/gaps/g02-14/specification.md)
-- Authoritative report: [G2.14 report](../experiments/gaps/g02-14/report.md)
+- Specification: [G2.14 specification](../../experiments/reports/gaps/g02-14/specification.md)
+- Authoritative report: [G2.14 report](../../experiments/reports/gaps/g02-14/report.md)
 - Authoritative workspace: `workspaces/topology-g2-14-r3/` (ignored)
 
 ### Locked result
@@ -1126,8 +1126,8 @@ reasoning remain outside the G2.14 claim.
 
 ## I1 — Relation-free Mumbrane latent inference
 
-- Specification: [I1 specification](../experiments/inference/i01/specification.md)
-- Authoritative report: [I1 report](../experiments/inference/i01/report.md)
+- Specification: [I1 specification](../../experiments/reports/inference/i01/specification.md)
+- Authoritative report: [I1 report](../../experiments/reports/inference/i01/report.md)
 - Authoritative workspace: `workspaces/ltm-inference-i1-r5/` (ignored)
 
 ### Locked result
@@ -1147,8 +1147,8 @@ commits. I1 does not authorize an I2 raw-data compiler; the field law must first
 
 ## I2 — Multiscale minimap latent dynamic inference
 
-- Specification: [I2 specification](../experiments/inference/i02/specification.md)
-- Measured report: [I2 report](../experiments/inference/i02/report.md)
+- Specification: [I2 specification](../../experiments/reports/inference/i02/specification.md)
+- Measured report: [I2 report](../../experiments/reports/inference/i02/report.md)
 - Authoritative workspace: `workspaces/ltm-inference-i2-r1/` (ignored)
 
 ### Result
@@ -1173,8 +1173,8 @@ historical G2 results remain unchanged.
 
 ## I2.1 — Aligned transition and minimap navigation
 
-- Specification: [I2.1 specification](../experiments/inference/i02-1/specification.md)
-- Measured report: [I2.1 report](../experiments/inference/i02-1/report.md)
+- Specification: [I2.1 specification](../../experiments/reports/inference/i02-1/specification.md)
+- Measured report: [I2.1 report](../../experiments/reports/inference/i02-1/report.md)
 - Authoritative workspace: `workspaces/ltm-inference-i21-r2/` (ignored)
 
 ### Locked result
@@ -1200,8 +1200,8 @@ replacement for G6/G9.
 
 ## I2.2 — Global content-addressed minimap navigation
 
-- Specification: [I2.2 specification](../experiments/inference/i02-2/specification.md)
-- Measured report: [I2.2 report](../experiments/inference/i02-2/report.md)
+- Specification: [I2.2 specification](../../experiments/reports/inference/i02-2/specification.md)
+- Measured report: [I2.2 report](../../experiments/reports/inference/i02-2/report.md)
 - Authoritative workspace: `workspaces/ltm-inference-i22-r1/` (ignored)
 
 ### Locked result
@@ -1240,8 +1240,8 @@ proved. See the [I2 mechanism audit](../audits/2026-08-06-i2-dynamic-field-mecha
 
 ## I2.3 — Hermetic summary-dependent field inference
 
-- Specification: [I2.3 specification](../experiments/inference/i02-3/specification.md)
-- Development report: [I2.3 report](../experiments/inference/i02-3/report.md)
+- Specification: [I2.3 specification](../../experiments/reports/inference/i02-3/specification.md)
+- Development report: [I2.3 report](../../experiments/reports/inference/i02-3/report.md)
 - Latest development workspace: `workspaces/ltm-inference-i23-r7/` (ignored)
 
 ### Development result — no locked classification
@@ -1262,8 +1262,8 @@ perfect certified retrieval, causal graph controls, and a fresh locked run.
 
 ## I3 — Latent-guided formal mathematical hopping
 
-- Specification: [I3 specification](../experiments/inference/i03/specification.md)
-- Development report: [I3 report](../experiments/inference/i03/report.md)
+- Specification: [I3 specification](../../experiments/reports/inference/i03/specification.md)
+- Development report: [I3 report](../../experiments/reports/inference/i03/report.md)
 - Latest development workspace: `workspaces/ltm-inference-i3-r1/` (ignored)
 
 ### Development result — stopped before freeze
@@ -1280,8 +1280,8 @@ rewrite selection, not goal-conditioned latent proof-state movement.
 
 ## I3.1 — Branching mathematical reality search
 
-- Specification: [I3.1 specification](../experiments/inference/i03-1/specification.md)
-- Development report: [I3.1 report](../experiments/inference/i03-1/report.md)
+- Specification: [I3.1 specification](../../experiments/reports/inference/i03-1/specification.md)
+- Development report: [I3.1 report](../../experiments/reports/inference/i03-1/report.md)
 - Latest development workspace: `workspaces/ltm-inference-i3-1-r13/` (ignored)
 
 ### Development result — no locked classification
@@ -1304,8 +1304,8 @@ causal global guidance, and a fresh locked run.
 
 ## L1 — Frozen multihop reasoning limit characterization
 
-- Specification: [L1 specification](../experiments/limits/l01/specification.md)
-- Measured report: [L1 report](../experiments/limits/l01/report.md)
+- Specification: [L1 specification](../../experiments/reports/limits/l01/specification.md)
+- Measured report: [L1 report](../../experiments/reports/limits/l01/report.md)
 - Authoritative workspace: `workspaces/ltm-limit-l1-r1/` (ignored)
 
 **`L1-A — CURRENT CAPACITY CHARACTERIZED`**
@@ -1326,7 +1326,7 @@ claim and mechanism limitations are recorded below.
 
 ## L3 — Compiled 45-hop mathematical reality
 
-The [L3 specification](../experiments/limits/l03/specification.md) defines an
+The [L3 specification](../../experiments/reports/limits/l03/specification.md) defines an
 exact controlled prose/notation compiler feeding the frozen I3.1 lane.
 
 **`L3-A — COMPILED 45-HOP MATHEMATICAL REALITY PASS`**
@@ -1352,7 +1352,7 @@ proving.
 
 ## L4 — Unseen branching mathematical proof discovery
 
-The [L4 specification](../experiments/limits/l04/specification.md) removed L3's
+The [L4 specification](../../experiments/reports/limits/l04/specification.md) removed L3's
 query-specific route structure. It used supplied formal ASTs, a signed reusable
 39-schema bank, exact proposal enumeration, a compact learned proposal/value
 kernel and independent proof replay.
@@ -1374,9 +1374,9 @@ remains open.
 
 ## L5 — Compiled multi-hypothesis latent field equilibrium
 
-The [L5 specification](../experiments/limits/l05/specification.md) defines a
+The [L5 specification](../../experiments/reports/limits/l05/specification.md) defines a
 compiled multi-hypothesis equilibrium experiment. Its implementation and
-[tracked report](../experiments/limits/l05/report.md) exist, but the report
+[tracked report](../../experiments/reports/limits/l05/report.md) exist, but the report
 remains pending and no authoritative execution has produced a measured
 classification. L5 is therefore **UNCLASSIFIED — pending authoritative
 execution**. It is neither a pass nor a failure, and none of its development or
@@ -1391,7 +1391,7 @@ their measured boundaries.
 
 ## LTM-ARCH-1.0 — Architecture lock
 
-The normative [architecture lock](../architecture/architecture-lock-v1.md)
+The normative [architecture lock](../../experiments/architecture-history/architecture-lock-v1.md)
 freezes the hybrid product direction at the `2026-08-07` evidence cutoff:
 Mumbrane IR v1 is the semantic target, G1 is exact authority, FieldIR v2 is the
 implemented execution bridge, G6/G7 separate hard and soft execution, and
@@ -1402,7 +1402,7 @@ remain planned.
 
 ## L6 — Causal mathematical reality equilibrium
 
-The [L6 specification](../experiments/limits/l06/specification.md) is the
+The [L6 specification](../../experiments/reports/limits/l06/specification.md) is the
 next decisive boundary. Its isolated implementation currently contains the
 reality/body/prompt contracts, minimap field, continuous factor activation,
 source-backed smoke verifier and causal-control hooks. It has six focused tests
@@ -1448,7 +1448,7 @@ storage-order invariance and objective non-increase were all `1.00`; zero
 parameters and zero network calls were used. This supports bounded
 compositional policy influence, not arbitrary language, cyclic equilibrium,
 scaled retrieval or unrestricted mathematics. The permanent report is
-[L9](../experiments/limits/l09/report.md).
+[L9](../../experiments/reports/limits/l09/report.md).
 
 ## A3P — Semantic policy-compiler compatibility
 
@@ -1460,13 +1460,13 @@ request-local, queries caused no persistent-field mutation, and embeddings
 served only as addresses: the frozen L9 compiler remained the authority for
 instruction meaning. The core used exact controlled policy-text queries; a
 locked paraphrase panel and four extension opcodes remain ungated. The
-permanent [A3P report](../experiments/prototype/a3p/report.md) records the claim
+permanent [A3P report](../../experiments/reports/prototype/a3p/report.md) records the claim
 boundary. No mother-architecture revision or architecture-lock adoption is
 authorized by this experiment.
 
 ## LTM-ARCH-1.3 — Compositional reasoning-policy architecture lock
 
-The normative [architecture lock](../architecture/architecture-lock-v1.md) now
+The normative [architecture lock](../../experiments/architecture-history/architecture-lock-v1.md) now
 uses the `2026-08-09` evidence cutoff. It positions LTM as an independent
 post-transformer energy-based latent architecture: persistent field and
 registered satisfaction/exact laws are the primary computation; transformer
@@ -1480,7 +1480,7 @@ scaling or general reasoning.
 
 ## LTM-ARCH-1.1 — Architecture lock
 
-The normative [architecture lock](../architecture/architecture-lock-v1.md)
+The normative [architecture lock](../../experiments/architecture-history/architecture-lock-v1.md)
 now incorporates the controlled L7 result at the `2026-08-08` evidence
 cutoff. It retains G6 verified exact execution and adds a separate fixed-law
 lane for bounded supplied-formal acyclic fields: immutable prompt clamps,
@@ -1510,7 +1510,7 @@ plus path verification. Cyclic, scaled and 64-hop equilibrium remain open.
 ### G2.18 — Source-faithful paragraph-to-Mumbrane compiler
 
 - **Status:** `DEVELOPMENT_ONLY`; classification `G2.18-S`.
-- **Workspace:** `Parasite-G2-18/var/g2-18-r7`.
+- **Workspace:** `experiments/packages/Parasite-G2-18/var/g2-18-r7`.
 - **Measured:** 64 short paragraphs; source fidelity, typed-record precision,
   explicit-record coverage, direct-relation precision, context accuracy and
   restart/readback were each `1.00`; incorrect accepted transactions were `0`.
@@ -1523,7 +1523,7 @@ plus path verification. Cyclic, scaled and 64-hop equilibrium remain open.
 ### G2.19 — Attention-causal robust paragraph compiler
 
 - **Status:** `FAILED`; classification `G2.19-F — ATTENTION NOT CAUSAL`.
-- **Workspace:** `Parasite-G2-19/var/g2-19-r1`.
+- **Workspace:** `experiments/packages/Parasite-G2-19/var/g2-19-r1`.
 - **Executed:** 800 template-derived short rows, one MiniLM forward per row,
   atomic field commits, separate evaluator subprocess and an eight-case
   hidden-state shuffle control.
@@ -1542,7 +1542,7 @@ plus path verification. Cyclic, scaled and 64-hop equilibrium remain open.
 ### G2.20 — Source-faithful proposition-index compiler
 
 - **Status:** `DEVELOPMENT_ONLY`; classification `G2.20-S`.
-- **Workspace:** `Parasite-G2-20/var/g2-20-r22`.
+- **Workspace:** `experiments/packages/Parasite-G2-20/var/g2-20-r22`.
 - **Executed:** the full `100,000` training, `5,000` development and `5,000`
   calibration lifecycle, followed by a 7,000-case six-track locked run.
   Track D reached `1.00` source/proposition/relation agreement, `1.00`
@@ -1582,7 +1582,7 @@ replay and process separation were not implemented.
 
 - **Status:** `FAILED`; classification `L11-B — fresh policy compiler false
   acceptance`.
-- **Workspace:** `Parasite-L11/var/l11-r1`; local source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-L11/var/l11-r1`; local source report SHA-256
   `0cb7fcd7f7fff2134f443a5995719d498b90079f15c64104a58d6cd7d9e95e0f`.
 - **Measured:** across 80 provisional self-authored fixture cases, the mapper
   made one wrong compilation of a valid policy and accepted six invalid
@@ -1594,7 +1594,7 @@ replay and process separation were not implemented.
 ### G2.21 — Transactional semantic compiler
 
 - **Status:** `DEVELOPMENT_ONLY`; classification `G2.21-S`.
-- **Workspace:** `Parasite-G2-21/var/g2-21-r3`; local source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-G2-21/var/g2-21-r3`; local source report SHA-256
   `d3e7d4ba3b2d16773e68a0b60e82995848709287140a55e02215037b27aec0d4`.
 - **Boundary:** the exact mathematical lane preserved source spans, hashes and
   Mumbrane round trips over its local locked panel. It does not establish
@@ -1603,7 +1603,7 @@ replay and process separation were not implemented.
 ### L12 — Compiled topology and fresh-policy audit
 
 - **Status:** `DEVELOPMENT_ONLY`; classification `L12-S`.
-- **Workspace:** `Parasite-L12/var/l12-r7`; local source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-L12/var/l12-r7`; local source report SHA-256
   `0ab17966af8eab903ddc7359222d270f463479ba136ceebea02aaf101cfdf8a4`.
 - **Boundary:** the local bridge reached fresh-policy/canonical-L9 state parity
   over compiled mathematical factor projections with proof replay. Its
@@ -1613,7 +1613,7 @@ replay and process separation were not implemented.
 ### G2.22 — Frozen 4B simple-element Mumbrane compiler
 
 - **Status:** `FAILED`; classification `G2.22-PILOT-INTEGRITY-FAIL`.
-- **Workspace:** `Parasite-G2-22/var/g2-22-pilot-r2`; source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-G2-22/var/g2-22-pilot-r2`; source report SHA-256
   `e5e00140e1451f2d87f4c7cca780d952d4364cd1041cb8f4789ed1be18b6a78d`.
 - **Measured:** source preservation succeeded, but one fresh paragraph
   produced one invented accepted semantic record and zero complete semantic
@@ -1623,7 +1623,7 @@ replay and process separation were not implemented.
 ### G2.23 — Batched-attention sentence Mumbrane compiler
 
 - **Status:** `FAILED`; classification `G2.23-C`.
-- **Workspace:** `Parasite-G2-23/var/g2-23-r1`; source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-G2-23/var/g2-23-r1`; source report SHA-256
   `75f145e703ac052da4822536457dfea483b8f247cabdd00eb089abec953247c5`.
 - **Measured:** source and sentence storage agreement were 1.00, with 114
   expected encoder forwards; dependency accuracy was 0.7592. Retrieval was
@@ -1635,7 +1635,7 @@ replay and process separation were not implemented.
 
 - **Status:** `DEVELOPMENT_ONLY`; classification `G2.24-STORE-A /
   G2.24-RETRIEVAL-S`.
-- **Workspace:** `Parasite-G2-24/var/g2-24-r2`; source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-G2-24/var/g2-24-r2`; source report SHA-256
   `d336e2d2862ac87699bc2db468dbf19e4009ffc4bf65feadb9d69af8007856a7`.
 - **Measured:** 500/500 distinct documents and 9,452 exact sentence
   Mumbranes passed storage checks. Retrieval remained below gate; its blind
@@ -1653,7 +1653,7 @@ statement in this historical ledger records the prior release boundary.
 ### L13 — Minimal-Mumbrane reasoning topology boundary
 
 - **Status:** `FAILED`; classification `L13-CORPUS`.
-- **Workspace:** `Parasite-L13/var/l13-r1`; source report SHA-256
+- **Workspace:** `experiments/unregistered/Parasite-L13/var/l13-r1`; source report SHA-256
   `235476f40803e832be48f54e16e1b09adca12cd260d8f0e372edfac504533e26`.
 - **Measured:** sentence-only Tracks A/B reached `0.0833`, request-local
   discovery reached `0.115` with 75 incorrect accepts, and explicit/evaluator
@@ -1664,7 +1664,7 @@ statement in this historical ledger records the prior release boundary.
 ### P5 — Controlled whole-pipeline vision probe
 
 - **Status:** `DEVELOPMENT_ONLY`; classification `P5-S`.
-- **Workspace:** `Parasite-P5/var/p5-r10`; source report SHA-256
+- **Workspace:** `experiments/unregistered/Parasite-P5/var/p5-r10`; source report SHA-256
   `73c76cf865043a97fa5f8e1d0e4f7282e60f23ca6f727557959b0ad5031054de`.
 - **Measured:** 2,000 controlled cases produced `0.772` accuracy, `0.715`
   strict coverage, `1.00` accepted precision, `1.00` depth-20 accuracy and
@@ -1675,7 +1675,7 @@ statement in this historical ledger records the prior release boundary.
 ### P9-R3 — Signed-energy optimizer recovery
 
 - **Status:** `DEVELOPMENT_ONLY`; classification `P9-R3-S`.
-- **Workspace:** `docs/experiments/gaps/p09-r3-recovery`; source report SHA-256
+- **Workspace:** `experiments/reports/gaps/p09-r3-recovery`; source report SHA-256
   `d1b16f5b196054f16a95744c887ed296a6d8a909f2625b4774ef522a2b7950a2`.
 - **Measured:** runtime/reference agreement was `1.00` over 324 reconstructed
   cases and the linear capacity panel reached 1,024 steps.
@@ -1685,7 +1685,7 @@ statement in this historical ledger records the prior release boundary.
 ### P12 — Frozen Python-field prompt diagnostic
 
 - **Status:** `FAILED`; classification `P12-F`.
-- **Workspace:** `Parasite-P12/var/p12-r1`; source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-P12/var/p12-r1`; source report SHA-256
   `ffd249ab6ffb72d2cd4267184308984e3d5ebb99e1b5a65a7ddebbbb5f8e7c94`.
 - **Measured:** the 8,192-unit field contained 41 clamps, zero factors and zero
   ports. Direct accuracy was `0.60`, multi-hop accuracy was `0.00`, and the
@@ -1696,7 +1696,7 @@ statement in this historical ledger records the prior release boundary.
 ### P13 — Request-local topology boundary
 
 - **Status:** `FAILED`; classification `P13-R3-S`.
-- **Workspace:** `Parasite-P13/var/p13-r3`; source report SHA-256
+- **Workspace:** `experiments/packages/Parasite-P13/var/p13-r3`; source report SHA-256
   `a7f9df79213cec6188fc17d5f69ca0c48ae7b6c72b00233f622449813d6dcaa6`.
 - **Measured:** the constructed 40-case panel had `0.85` evidence completeness,
   `0.9118` retrieval recall and `1.00` exact-topology accuracy. All 34 M3

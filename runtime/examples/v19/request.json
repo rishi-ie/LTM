@@ -1,0 +1,13 @@
+{
+  "schema": "parasite-request/1",
+  "target": {
+    "predicate": "action",
+    "arguments": ["reactor", "?answer"],
+    "sort": "Prop"
+  },
+  "clamps": [],
+  "scope_id": "global",
+  "valid_at": null,
+  "policy": [],
+  "maximum_sweeps": 256
+}

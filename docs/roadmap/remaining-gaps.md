@@ -4,8 +4,8 @@ The architecture foundation is now defined. The remaining work is product
 integration and reliability, not another unbounded sequence of G2 kernel
 experiments.
 
-The normative boundary is [LTM-ARCH-1.4](../architecture/architecture-lock-v2.md).
-The [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md) lock remains
+The normative boundary is [LTM-ARCH-1.4](../../architecture/architecture-lock-v2.md).
+The [LTM-ARCH-1.3](../../experiments/architecture-history/architecture-lock-v1.md) lock remains
 historical evidence.
 
 ## Current truth

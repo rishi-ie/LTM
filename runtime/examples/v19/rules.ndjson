@@ -1,0 +1,1 @@
+{"type":"factor","id":"hot.implies.stop","operator":"all_implies","inputs":[{"atom":"sensor.hot","polarity":1}],"outcome":{"atom":"reactor.stop","polarity":1},"confidence":1.0,"weight":1.0}

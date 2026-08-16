@@ -1,0 +1,34 @@
+{
+  "revision": "bea-python-document-gold/1",
+  "document_sha256": "7e359127441e8604789c38b0494c96b388a1179fab62094ba338fab653f48b4c",
+  "claims": [
+    {"id":"default-evaluation","start":112,"end":197,"answer_changing":true,"terms":["default","argument","definition","executes"],"operator":"asserts","polarity":1},
+    {"id":"mutable-list","start":199,"end":244,"answer_changing":true,"terms":["list","default","mutable"],"operator":"asserts","polarity":1},
+    {"id":"modifies-default","start":246,"end":292,"answer_changing":true,"terms":["sample","function","modifies","list","default"],"operator":"asserts","polarity":1},
+    {"id":"cross-call-effect","start":294,"end":424,"answer_changing":true,"terms":["default","mutable","function","modifies","later","calls","observe","earlier","modification"],"operator":"all_implies","polarity":1},
+    {"id":"none-sentinel","start":426,"end":532,"answer_changing":true,"terms":["none","sentinel","new","list","each","call","avoids","sharing"],"operator":"asserts","polarity":1},
+    {"id":"nonlocal-scope","start":689,"end":767,"answer_changing":true,"terms":["nonlocal","nearest","enclosing","function","scope"],"operator":"asserts","polarity":1},
+    {"id":"global-scope","start":769,"end":825,"answer_changing":true,"terms":["global","module","scope"],"operator":"asserts","polarity":1},
+    {"id":"generator-function","start":842,"end":905,"answer_changing":true,"terms":["yield","generator","function"],"operator":"asserts","polarity":1},
+    {"id":"generator-result","start":907,"end":991,"answer_changing":true,"terms":["generator","function","calling","returns","iterator"],"operator":"all_implies","polarity":1},
+    {"id":"generator-delayed","start":993,"end":1070,"answer_changing":true,"terms":["calling","generator","function","not","immediately","execute","body"],"operator":"asserts","polarity":-1},
+    {"id":"generator-advance","start":1072,"end":1144,"answer_changing":true,"terms":["advancing","generator","iterator","starts","execution","body"],"operator":"asserts","polarity":1},
+    {"id":"async-result","start":1173,"end":1244,"answer_changing":true,"terms":["calling","async","def","returns","coroutine","object"],"operator":"asserts","polarity":1},
+    {"id":"finalizer-rule","start":1266,"end":1360,"answer_changing":true,"terms":["function","registered","finalizer","closed","runs"],"operator":"all_implies","polarity":1},
+    {"id":"missing-finalizer","start":1362,"end":1443,"answer_changing":true,"terms":["sample","function","not","registered","finalizer"],"operator":"asserts","polarity":-1}
+  ],
+  "non_authoritative_spans": [{"start":534,"end":671,"kind":"code_block"}],
+  "questions": [
+    {"id":"default-time","text":"When is a default argument expression evaluated?","disposition":"answer","target_terms":["default","argument"],"claim_terms":["definition","executes"]},
+    {"id":"cross-call","text":"What can later calls observe after a function modifies a mutable default?","disposition":"answer","target_terms":["later","calls"],"claim_terms":["earlier","modification"]},
+    {"id":"none-sentinel","text":"What avoids sharing a list between calls?","disposition":"answer","target_terms":["sharing","list","calls"],"claim_terms":["none","sentinel"]},
+    {"id":"nonlocal","text":"Which scope does nonlocal bind a name to?","disposition":"answer","target_terms":["nonlocal","scope"],"claim_terms":["nearest","enclosing"]},
+    {"id":"global","text":"Which scope does global bind a name to?","disposition":"answer","target_terms":["global","scope"],"claim_terms":["module"]},
+    {"id":"generator-result","text":"What does calling a generator function return?","disposition":"answer","target_terms":["generator","function","calling"],"claim_terms":["iterator"]},
+    {"id":"generator-timing","text":"Does calling a generator function immediately execute its body?","disposition":"answer","target_terms":["generator","function","execute","body"],"claim_terms":["not","immediately"]},
+    {"id":"async-result","text":"What does calling an async def function return?","disposition":"answer","target_terms":["async","def","calling"],"claim_terms":["coroutine"]},
+    {"id":"missing-premise","text":"Does the sample function run a registered finalizer when closed?","disposition":"unknown","target_terms":["sample","function","finalizer"],"claim_terms":[]},
+    {"id":"unsupported","text":"Which bytecode instruction implements generator resumption?","disposition":"clarification_required","target_terms":[],"claim_terms":[]},
+    {"id":"ambiguous","text":"What does it return?","disposition":"clarification_required","target_terms":[],"claim_terms":[]}
+  ]
+}

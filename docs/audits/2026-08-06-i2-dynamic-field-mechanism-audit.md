@@ -24,14 +24,14 @@ It does **not** yet prove relation-free multihop inference, learned latent optim
 
 | Claim | Current evidence | Conservative status | Reason |
 | --- | --- | --- | --- |
-| A single Mumbrane representation can preserve the registered exact and vector contracts. | [LTM-R2](../experiments/representation/r02/report.md) | Supported for its controlled paired-oracle representation suite. | This concerns representation preservation, not latent inference. |
-| Canonical FieldIR can drive G3–G10.1 without semantic loss. | [LTM-I1](../experiments/integration/i01/report.md) | Supported for its controlled integration suite. | It does not validate a learned relation-free field law. |
-| A local relation-free energy model composes multi-hop bodies. | [I1](../experiments/inference/i01/report.md) | Rejected by its own locked result. | I1 reached zero locked accepted coverage/exactness. |
-| Original I2 learned useful local anonymous transitions. | [I2](../experiments/inference/i02/report.md) | Rejected by its development gate. | It had a learned-query/raw-body coordinate mismatch and did not reach locked execution. |
-| An aligned state can traverse observed bodies with direct identity addressing. | [I2.1](../experiments/inference/i02-1/report.md) | Demonstrated as a controlled traversal. | It uses stable identity-addressed retrieval, so it is not global content routing. |
-| A current vector can select a different global vector-tree leaf with no identity-to-leaf lookup in `frontier`. | [I2.2 historical report](../experiments/inference/i02-2/report.md) and source | Demonstrated as a code-path property. | `GlobalTreeField.frontier` deletes/ignores identity routing and descends by current vector. |
+| A single Mumbrane representation can preserve the registered exact and vector contracts. | [LTM-R2](../../experiments/reports/representation/r02/report.md) | Supported for its controlled paired-oracle representation suite. | This concerns representation preservation, not latent inference. |
+| Canonical FieldIR can drive G3–G10.1 without semantic loss. | [LTM-I1](../../experiments/reports/integration/i01/report.md) | Supported for its controlled integration suite. | It does not validate a learned relation-free field law. |
+| A local relation-free energy model composes multi-hop bodies. | [I1](../../experiments/reports/inference/i01/report.md) | Rejected by its own locked result. | I1 reached zero locked accepted coverage/exactness. |
+| Original I2 learned useful local anonymous transitions. | [I2](../../experiments/reports/inference/i02/report.md) | Rejected by its development gate. | It had a learned-query/raw-body coordinate mismatch and did not reach locked execution. |
+| An aligned state can traverse observed bodies with direct identity addressing. | [I2.1](../../experiments/reports/inference/i02-1/report.md) | Demonstrated as a controlled traversal. | It uses stable identity-addressed retrieval, so it is not global content routing. |
+| A current vector can select a different global vector-tree leaf with no identity-to-leaf lookup in `frontier`. | [I2.2 historical report](../../experiments/reports/inference/i02-2/report.md) and source | Demonstrated as a code-path property. | `GlobalTreeField.frontier` deletes/ignores identity routing and descends by current vector. |
 | I2.2 demonstrates the full I2 latent field law and integrity boundary. | I2.2 source audit | **Not established.** | No true gradient energy law, no learned minimap summaries, regular chain data, and no process-isolated evaluator. |
-| Controlled conversational Mumbrane writes can be safely gated from supplied spans. | [G2.14](../experiments/gaps/g02-14/report.md) | Supported for its own supplied-span conversation boundary. | It is not a reasoning or latent-inference result. |
+| Controlled conversational Mumbrane writes can be safely gated from supplied spans. | [G2.14](../../experiments/reports/gaps/g02-14/report.md) | Supported for its own supplied-span conversation boundary. | It is not a reasoning or latent-inference result. |
 
 ## Code-level findings
 
@@ -78,7 +78,7 @@ I3 goal conditioning is premature. First, I2.3 must retest the existing no-goal 
 5. **Causal controls:** remove/reverse/negate/expire decisive bodies; perturb relevant and irrelevant remote regions; verify that only relevant changes affect the candidate.
 6. **Mechanism gates:** require frontier recall, source-backed candidate provenance, energy descent, intervention accuracy, and full controls against nearest retrieval, fixed state, fixed frontier, static tree, and randomized summaries.
 
-Only after I2.3 passes should I3 add a goal Mumbrane and test several questions from the same evidence. The [I3 proposal](../experiments/inference/i03/specification.md) must therefore be treated as downstream of I2.3, not as implementation-ready work.
+Only after I2.3 passes should I3 add a goal Mumbrane and test several questions from the same evidence. The [I3 proposal](../../experiments/reports/inference/i03/specification.md) must therefore be treated as downstream of I2.3, not as implementation-ready work.
 
 ## Conservative conclusion
 

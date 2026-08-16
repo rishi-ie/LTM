@@ -1,0 +1,24 @@
+{
+  "revision": "bea-python-document-gold/1",
+  "document_sha256": "7d69ad4de9864a4c524e6762a7fa43e18308a0b8f0116523798ed9411f969de5",
+  "claims": [
+    {"id":"iter","start":153,"end":223,"answer_changing":true,"terms":["calling","iter","iterable","requests","iterator"],"operator":"asserts","polarity":1},
+    {"id":"next","start":225,"end":278,"answer_changing":true,"terms":["calling","next","iterator","requests","next","item"],"operator":"asserts","polarity":1},
+    {"id":"stop-iteration","start":280,"end":356,"answer_changing":true,"terms":["iterator","no","next","item","calling","next","raises","stopiteration"],"operator":"all_implies","polarity":1},
+    {"id":"for-loop","start":358,"end":434,"answer_changing":true,"terms":["for","statement","obtains","iterator","repeatedly","next","item"],"operator":"asserts","polarity":1},
+    {"id":"enter","start":457,"end":537,"answer_changing":true,"terms":["with","statement","context","manager","calls","enter"],"operator":"asserts","polarity":1},
+    {"id":"enter-value","start":539,"end":615,"answer_changing":true,"terms":["enter","value","bound","target","as","clause"],"operator":"asserts","polarity":1},
+    {"id":"exit","start":617,"end":699,"answer_changing":true,"terms":["with","statement","exits","calls","context","manager","exit"],"operator":"asserts","polarity":1},
+    {"id":"suppress","start":701,"end":801,"answer_changing":true,"terms":["exit","truthy","exception","active","suppressed"],"operator":"all_implies","polarity":1},
+    {"id":"not-suppress","start":803,"end":906,"answer_changing":true,"terms":["exit","false","exception","active","not","suppressed"],"operator":"all_implies","polarity":-1}
+  ],
+  "non_authoritative_spans": [],
+  "questions": [
+    {"id":"iter","text":"What does calling iter on an iterable request?","disposition":"answer","target_terms":["iter","iterable"],"claim_terms":["iterator"]},
+    {"id":"next","text":"What does calling next on an iterator request?","disposition":"answer","target_terms":["next","iterator"],"claim_terms":["item"]},
+    {"id":"stop","text":"What happens when next is called on an iterator with no next item?","disposition":"answer","target_terms":["next","iterator","no","item"],"claim_terms":["stopiteration"]},
+    {"id":"enter","text":"Which method does a with statement call when entering a context?","disposition":"answer","target_terms":["with","enter"],"claim_terms":["enter"]},
+    {"id":"suppress","text":"What happens when __exit__ returns a truthy value while an exception is active?","disposition":"answer","target_terms":["exit","truthy","exception"],"claim_terms":["suppressed"]},
+    {"id":"not-suppress","text":"Is an active exception suppressed when __exit__ returns false?","disposition":"answer","target_terms":["exit","false","exception"],"claim_terms":["not","suppressed"]}
+  ]
+}

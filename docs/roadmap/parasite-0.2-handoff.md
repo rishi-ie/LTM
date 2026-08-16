@@ -109,9 +109,9 @@ the immediate gap is product consolidation, not a missing conceptual layer.
 
 ## Evidence map
 
-- Normative architecture: `docs/architecture/architecture-lock-v2.md`
+- Normative architecture: `architecture/architecture-lock-v2.md`
 - Historical product usage: `archive/parasite-0.2/README.md`
-- Session evidence: `Parasite-v0.6/session.md`
-- F-series registry: `docs/experiments/registry.json`
-- F1–F9 specifications/reports: `docs/experiments/four-level/`
+- Session evidence: `experiments/packages/Parasite-v0.6/session.md`
+- F-series registry: `experiments/reports/registry.json`
+- F1–F9 specifications/reports: `experiments/reports/four-level/`
 - Archived chat entrypoint: `archive/parasite-0.2/src/parasite/v02/chat.py`

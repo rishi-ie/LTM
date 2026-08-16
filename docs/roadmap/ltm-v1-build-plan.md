@@ -1,6 +1,6 @@
 # LTM v1 Build Plan
 
-Normative architecture: [LTM-ARCH-1.3](../architecture/architecture-lock-v1.md).
+Normative architecture: [LTM-ARCH-1.3](../../experiments/architecture-history/architecture-lock-v1.md).
 
 ## Current starting point
 

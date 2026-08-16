@@ -1,0 +1,17 @@
+{
+  "revision": "parasite-root/vector-native-15",
+  "tenant_id": "local", "reality_id": "default", "model": "MiniMax-M2.7",
+  "endpoint": "https://api.minimax.io/anthropic/v1/messages",
+  "encoder_path": ".models/all-MiniLM-L6-v2",
+  "encoder_manifest_sha256": "94b7c8fa7f9690a69944a642d5b50dcd2985a3784421c1af212a18d424916043",
+  "dimensions": 384, "slot_limit": 8, "field_limit": 10000, "maximum_depth": 4,
+  "tier_priors": {"primary": 1.0, "weight": 1.0, "secondary": 0.9},
+  "semantic_confidence_threshold": 0.8, "persistence_confidence_threshold": 0.95,
+  "energy": {"prompt_weight": 4.0, "compatibility_weight": 1.0, "length_cost": 0.15, "compatibility_floor": 0.5, "relevance_floor": 0.5, "incompatibility_penalty": 4.0, "acceptance_margin": 0.05},
+  "optimizer": {"maximum_steps": 48, "learning_rate": 0.5, "backtracking_retries": 8, "convergence_tolerance": 1e-7, "accepted_energy_tolerance": 1e-10, "restarts": 4},
+  "limits": {"maximum_source_bytes": 1048576, "maximum_segments": 512, "maximum_prompt_bytes": 65536, "maximum_model_tokens": 1536, "timeout_seconds": 90, "repair_attempts": 1, "maximum_response_sentences": 16},
+  "compiler_policy": {"relation_families": ["attribute", "authorship", "causal", "conditional", "constraint", "dependency", "identity", "kinship", "location", "membership", "temporal"], "polarities": ["positive", "negative"], "modalities": ["asserted", "conditional", "may", "necessary", "prohibited", "quoted"], "ambiguity": ["none", "semantic", "multiple_groundings"], "batch_size": ["2"], "batch_bytes": ["4096"], "relation_limit": ["2"], "endpoint_chars": ["384"], "projection": ["directional-projection-v3", "grounded-alias-clusters-v1"]},
+  "frontier_policy": {"maximum_iterations": 1, "maximum_path_length": 4, "branching": "projected_flow", "beam_width": 8, "maximum_start_anchors": 4, "maximum_terminal_candidates": 8, "checkpoint_revision": "none"},
+  "behavior_policy": {"intents": ["grounded_question", "ambiguous_request", "missing_information_request", "restricted_request"], "phases": ["pre_verification", "post_verification"], "conditions": ["prompt", "verified_answer", "unverified", "tension"], "actions": ["answer", "clarification_required", "abstain", "decline"], "presentation": ["inherit", "brief", "detailed"]},
+  "minimap_policy": {"revision": "minimap-v1", "active_window_limit": 32, "posting_shards": 16, "work_counter_revision": "work-counters-v1"}
+}

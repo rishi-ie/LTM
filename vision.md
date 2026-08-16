@@ -1,326 +1,250 @@
-# Latent Topology Models — Vision
+# Latent Topology Models — Core Vision
 
-> **Architecture:** `LTM-ARCH-1.4` — [normative release lock](docs/architecture/architecture-lock-v2.md)
+> **Status:** normative mission and prototype contract; not a capability claim
 >
-> **Vision recorded:** 2026-08-10; release boundary updated 2026-08-13
+> **Recorded:** 2026-08-16
 >
-> **Status:** architectural direction, not a capability claim
+> **Current architecture:** [`LTM-ARCH-1.4`](architecture/architecture-lock-v2.md)
 
-## The vision
+## The idea
 
-An LTM is a persistent reasoning system whose world model is the information
-compiled into its latent dynamic field.
-
-Large bodies of source material—textbooks, manuals, research, records, rules,
-observations and conversations—are compiled into canonical Mumbranes. Together,
-those Mumbranes form a persistent representation of what the system has been
-given. The system reasons from that field rather than asking a pretrained model
-to regenerate an answer from its weights.
-
-The complete flow is:
+A Latent Topology Model turns a body of supplied information into a persistent,
+structured field. A question is represented inside that same field. The field
+then undergoes query-conditioned dynamics that select a new state. The answer is
+decoded only from the selected state and the factors that caused it to be
+selected.
 
 ```text
-Source information
-→ compiler
-→ source-faithful Mumbranes
-→ persistent latent dynamic field
-→ deterministic topology, indexes and minimaps
+documents or data
+→ compile into a predefined field structure
+→ persistent information field
 
-User prompt
-→ request Mumbranes
-→ compatible field region
-→ latent optimization
-→ independently verified latent state
-→ decoder
-→ natural-language response
+user question
+→ compile into the same field structure
+→ query-conditioned field
+→ optimize / settle / solve
+→ selected latent state
+→ verified active factors
+→ decoded answer
 ```
 
-An exploratory four-tier successor is documented in the
-[LTM-ARCH-1.4 Root-Mumbrane proposal](docs/architecture/root-mumbrane-proposal-v1.md).
-It is not a revision of this normative vision or a capability claim.
+The field is the system's supplied world model. Its structure determines what
+can interact, its factors determine which states are compatible, and its
+dynamics determine which compatible state is selected for a question.
 
-The core idea is simple:
+The core claim to demonstrate is:
 
-> The compiled data forms the world model. The optimizer reasons over that
-> world model. The decoder communicates only what the verified field state
-> authorizes.
+> A structured field compiled from supplied data can be conditioned by a
+> question, can settle into a reproducible state that best satisfies the
+> applicable field constraints, and can decode a coherent answer whose content
+> is determined by that state rather than by factual knowledge hidden in a
+> generative model's weights.
 
-## 1. The compiler builds the world model
+## 1. The field has a predefined structure
 
-The compiler is the system's language-perception and world-model construction
-boundary. Its job is to preserve supplied information faithfully and express
-its directly supported structure as Mumbranes.
+Before data is compiled, the field has a versioned schema defining the kinds of
+units, relations, variables, constraints and factors it can contain. Compilation
+places supplied information into this structure; it does not invent a new
+structure for every question.
 
-For text, the compiler should identify only the structure needed for reliable
-storage and later reasoning:
+At minimum, the structure must be able to represent:
 
-- directly stated claims, observations and events;
-- definitions, instructions, preferences, questions and corrections;
-- explicit relationships;
-- negation, uncertainty, quotation, attribution, conditions, scope and time;
-- exact source text, offsets, hashes and authority metadata.
+- exact source evidence and provenance;
+- content units such as claims, observations, definitions and events;
+- entities, values and explicit relationships;
+- polarity, uncertainty, conditions, attribution, scope and time;
+- agreement, opposition and unresolved ambiguity;
+- registered operators or factor laws used by the field dynamics.
 
-The compiler does not need to calculate every possible relation in a document.
-It does not pre-solve future questions, rank facts by presumed importance,
-derive hidden conclusions or invent a complete reasoning graph. Unsupported
-language can remain an opaque, source-backed Mumbrane until later evidence or a
-more capable compiler supplies a safe interpretation.
+The current architecture calls persistent field units **Mumbranes**. That name
+and its concrete schema may change without changing this vision.
 
-### Attention and deterministic writing
+## 2. Compilation constructs the field
 
-A language attention model may inspect the complete source and propose records,
-context and explicit relations. It supplies language perception, not factual
-authority.
+Compilation transforms documents or data into field units and factors while
+retaining an exact path back to the supplied source.
 
 ```text
-text
-→ attention-based proposals
-→ deterministic source and schema verification
-→ atomic Mumbrane transaction
+source
+→ candidate interpretation
+→ grounding and structural validation
+→ atomic field update
 ```
 
-The deterministic writer derives persistent IDs, provenance, reality and scope
-bindings, validates G1 roles and relation direction, and commits the transaction
-atomically. A neural proposal that cannot be supported by an exact source span
-is rejected or preserved opaquely. It cannot silently become a field fact.
+The compiler may use a pretrained model for language perception, but model
+output is only a proposal. Accepted persistent content must be grounded in the
+source or stored explicitly as unresolved opaque evidence. The compiler must
+not silently promote a plausible interpretation into a field fact.
 
-The desired compiler property is therefore not unrestricted interpretation. It
-is high-coverage, source-faithful construction with zero invented accepted
-semantics.
+Adding, correcting or retracting supplied information changes the field without
+retraining the field dynamics.
 
-## 2. Mumbranes are the persistent units of the field
+## 3. The question enters the same field
 
-A Mumbrane is a canonical persistent unit representing content or an explicit
-operator, together with its ports, context, provenance, region and optional
-non-authoritative geometry.
+A user question is compiled into request-scoped field units, variables and
+clamps. It uses the same identities, types, relations and factor vocabulary as
+the persistent field.
 
-Mumbranes retain the distinction between:
+The question may specify:
 
-- what the source explicitly states;
-- contextual qualifications on that statement;
-- explicit relationships between statements;
-- derived request-time states produced by reasoning.
+- the unknown state or value to resolve;
+- relevant scope, time, authority or reality;
+- explicit constraints in the request;
+- an allowlisted reasoning or response policy.
 
-Derived conclusions do not become source facts merely because the optimizer
-activated them. Persistent mutation requires a separate authorized transaction.
+The question conditions a request-time field state. It does not rewrite the
+persistent source field.
 
-The primary size of an LTM is the number of canonical Mumbrane units in the
-active persistent generation:
+## 4. Field dynamics select a state
 
-```text
-LTM size = canonical persistent Mumbrane count
-```
+Once the question is present, the runtime applies a registered field procedure.
+Depending on the field law, this may be described as energy minimization,
+constraint satisfaction, attractor dynamics, equilibrium search or exact
+solving.
 
-Ports, topology density, source bytes, packed bytes, compatible partitions and
-request-active factors remain important secondary measurements.
+The name is secondary. The required behavior is:
 
-## 3. The field is the system's world representation
+1. construct the query-conditioned variables and applicable factors;
+2. evaluate their joint compatibility;
+3. search for the best admissible state;
+4. retain the active units, relations and factor contributions;
+5. expose alternatives, contradictions or insufficient support;
+6. produce a reproducible state and objective value.
 
-When a textbook is compiled, its source-backed Mumbranes become part of the
-field. When several compatible sources are compiled, their Mumbranes coexist,
-including agreement, opposition, different authorities, different time ranges
-and unresolved contradictions.
+The selected state must be a result of the compiled field, the question and the
+registered dynamics. A language model may not secretly choose the result.
 
-The field is not assumed to contain objective truth. It contains a faithful,
-auditable representation of supplied information. Provenance, source authority,
-scope, reality and time determine which statements are applicable to a request.
+### What “the entire field” means
 
-The field remains the factual authority. Transformer hidden states, attention
-weights, embeddings, optimizer activations and decoder text are never factual
-authority by themselves.
+The entire persistent field is authoritative, but every field unit does not
+need to be materialized in every numerical step. Exact partitioning, indexes or
+associative retrieval may construct a smaller active problem only when the
+runtime can account for excluded information and demonstrate that decisive
+applicable factors were not silently removed.
 
-## 4. Topology, indexes and minimaps are derived from Mumbranes
+Therefore whole-field participation means:
 
-The compiler's committed structure provides the basis for the field topology.
-From canonical Mumbranes, the runtime can deterministically construct:
+- every applicable field unit is eligible to affect the result;
+- excluded units have a reproducible exclusion reason or coverage certificate;
+- adding irrelevant information does not change the result;
+- adding, removing or changing decisive information can change the result;
+- the persistent field remains unchanged by a query.
 
-- type and predicate indexes;
-- document and provenance indexes;
-- scope, time, tenant and reality partitions;
-- explicit relation neighborhoods;
-- topology summaries;
-- vector proposal indexes;
-- hierarchical minimaps.
+## 5. Satisfaction is conditional, not forced agreement
 
-A minimap is a routing structure over the field. It helps locate a compatible
-complete region without replacing the underlying Mumbranes or becoming a new
-source of truth.
+“Satisfy all the data” does not mean that contradictory sources are forced into
+one harmonious answer. It means that the selected state is evaluated against
+all applicable factors defined by the field structure.
 
-```text
-request
-→ minimap routing
-→ compatible persistent Mumbranes
-→ latent optimization
-```
+If the applicable data is mutually compatible, the state should satisfy it. If
+it is incomplete, ambiguous or contradictory, the state must preserve that
+condition through uncertainty, alternatives, tension or abstention.
 
-Minimaps must be reproducible from the committed generation. Their correctness
-must be checked through coverage certificates so that efficient routing cannot
-silently remove decisive evidence.
+Low energy or a high score is not by itself proof. Hard structural constraints,
+source boundaries and verification remain authoritative.
 
-The full field can therefore contribute structurally while only the relevant,
-compatible partition participates directly in a request's optimization.
+## 6. The selected state explains the answer
 
-## 5. A prompt enters the field once
+The output of the dynamics is not merely an answer string. It is an inspectable
+state containing:
 
-A user prompt is compiled into immutable request-scoped Mumbranes and clamps.
-It enters the request state once. The prompt does not continuously steer the
-optimizer through repeated language-model calls.
+- the selected conclusion or unresolved alternatives;
+- the field units activated for the question;
+- the factors that favored or opposed the selected state;
+- exact supporting and conflicting evidence;
+- objective values, margins and residuals where applicable;
+- a derivation or replay object sufficient for independent verification.
 
-Request Mumbranes specify the question, constraints, scope, reality and any
-allowlisted reasoning policy. They do not rewrite the persistent world model.
+This state is the semantic authorization boundary for decoding.
 
-```text
-persistent field generation
-+ immutable request Mumbranes
-+ request-scoped policy overlay
-→ one bounded reasoning problem
-```
+## 7. Decoding communicates the state
 
-The same persistent field may answer many questions without recompiling its
-source corpus. Query execution must leave the persistent field hash unchanged.
+The decoder converts the verified selected state into a useful response. It may
+use deterministic templates, a small local model or a constrained language
+model, but it receives only the authorized state and evidence required to
+express it.
 
-## 6. Latent optimization performs the reasoning
+The decoder may improve presentation. It may not:
 
-The optimizer reasons only from applicable Mumbranes, registered factor laws
-and the request state. It searches for a globally compatible latent state that
-best satisfies the supplied facts, relations, constraints and reasoning policy.
+- add a factual claim absent from the selected state;
+- omit a required contradiction, uncertainty or qualification;
+- use unrelated field data or hidden parametric knowledge as evidence;
+- change the result selected by the field dynamics.
 
-The optimizer may:
+Decoder failure must preserve the canonical state and fall back to a direct,
+less fluent rendering.
 
-- propagate explicit relations;
-- compose compatible factors;
-- preserve positive and negative evidence;
-- expose alternatives and contradictions;
-- apply source weighting and quorum rules;
-- discover candidate conclusions from activated outcomes.
+## 8. Verification is independent of selection and prose
 
-It may not add missing facts, cross tenant or reality boundaries, treat low
-energy alone as proof, or bypass exact constraints.
+An independent verifier must reproduce or check:
 
-Exact execution and equilibrium optimization remain separate lanes. When an
-exact proof is available, exact replay remains authoritative. Equilibrium is
-used for registered compositional problems whose final state can be
-independently reproduced.
+- the field generation and question;
+- the applicable factors and exclusions;
+- the selected state and objective;
+- hard constraints and factor contributions;
+- supporting, opposing and missing evidence;
+- the derivation from field state to authorized claims;
+- the absence of persistent mutation during the request.
 
-## 7. Verification authorizes the result
+The verifier authorizes the semantic result before natural-language fluency is
+considered. If it cannot verify the state, the runtime must not answer as though
+the result were established.
 
-The optimizer proposes a final latent state. It does not authorize its own
-answer.
+## 9. Role of trained models
 
-An independent verifier checks:
+This vision does not require every component to be free of pretrained weights.
+It requires a strict authority boundary:
 
-- the field and request hashes;
-- the applicable region and minimap coverage;
-- complete factor and atom states;
-- exact constraints and proof paths;
-- objective and residual agreement;
-- reality, tenant, scope and time isolation;
-- the candidate conclusion and its opposition;
-- the absence of unauthorized factual mutation.
+- supplied data in the field is factual authority;
+- field structure and registered dynamics are reasoning authority;
+- pretrained models may propose language interpretations or render authorized
+  states;
+- pretrained hidden states, embeddings and generated prose are never factual
+  authority on their own.
 
-If verification cannot reproduce the result, the system abstains, reports
-alternatives or quarantines the output. Safe incompleteness is preferable to an
-unsupported conclusion.
+The prototype succeeds when changing the compiled data predictably changes the
+answer without training new reasoning weights, while changing or disabling the
+decoder cannot change the canonical semantic result.
 
-## 8. The decoder communicates authorized state
+## 10. Minimum complete prototype
 
-The decoder receives a constrained, verified bundle rather than unrestricted
-access to the whole field.
+The core vision is implemented in prototype form when one runnable system can:
 
-It converts the authorized latent result into natural language while preserving:
+1. compile a frozen multi-document corpus into a persistent structured field;
+2. preserve exact evidence, provenance, qualifiers and explicit relations;
+3. place unseen questions into the same field structure;
+4. run genuine query-conditioned field dynamics;
+5. produce direct, compositional, contradictory and unsupported outcomes;
+6. expose every decisive active factor and relevant exclusion;
+7. independently replay and verify the selected state;
+8. decode no claim beyond the verified state;
+9. answer repeatedly without changing the persistent field;
+10. pass causal tests in which decisive evidence changes results while
+    irrelevant evidence does not.
 
-- the conclusion or alternatives;
-- required qualifications and opposition;
-- uncertainty or inconsistency;
-- provenance and supporting evidence;
-- the boundary of what was not established.
+The minimum prototype is bounded. It does not need unrestricted language,
+textbook scale, arbitrary reasoning depth or general intelligence. Its claim is
+complete only for the frozen field structure, factor laws and evaluation domain
+that it passes.
 
-The decoder may improve clarity and fluency. It may not add claims, omit
-authorization-relevant qualifications or reinterpret the verified state.
+## Success criteria
 
-## 9. The intended intelligence model
+A prototype evaluation must include at least:
 
-The intended intelligence of LTM does not come from a single opaque pretrained
-state. It comes from the interaction of:
-
-```text
-compiled world knowledge
-× explicit topology
-× registered reasoning laws
-× request-scoped policies
-× latent optimization
-× independent verification
-```
-
-Adding well-compiled knowledge expands the world model. Improving topology and
-minimaps expands efficient access. Improving registered factor laws expands the
-reasoning operations the system can perform. None of these alone guarantees
-intelligence; the complete verified pipeline is the architecture.
-
-## 10. What current evidence supports
-
-The existing experiments provide controlled evidence for important parts of
-this vision:
-
-- persistent Mumbrane representation, provenance and replay;
-- exact structured execution over registered relations;
-- bounded fixed-law equilibrium on supplied-formal acyclic fields;
-- controlled request-scoped reasoning-policy overlays;
-- strict decoder authorization and independent verification;
-- safe failure and abstention in several raw-text compiler experiments;
-- local source-faithful text and exact-mathematics compilation mechanisms.
-
-Since that earlier evidence, F1–F5 established the Root-driven structured
-runtime and controlled conversational bootstrap; F6 remains failed for broad
-natural conversation; F6.1 establishes its safe-disagreement successor; F7
-establishes confirmed local tools; F8 establishes bounded planning; and F9
-establishes bounded whole-stack composition. These are preserved experimental
-evidence, not a claim that every package is canonically consolidated.
-
-The experiments do not yet establish:
-
-- robust unrestricted text compilation;
-- a complete textbook-scale world model;
-- authoritative minimap retrieval scaling;
-- reasoning over arbitrarily large or cyclic fields;
-- complete cross-domain abstraction discovery;
-- general intelligence.
-
-`LTM-ARCH-1.4` is therefore the sole current normative architecture for
-Parasite 0.2. The terminal prototype demonstrates a usable local bootstrap,
-while the full textbook/world-model demonstration remains future work. This
-vision does not promote unrestricted language, large-scale retrieval, cyclic
-optimization, broad knowledge, autonomous agency, consciousness, or AGI.
-
-## 11. The next decisive demonstration
-
-The clearest end-to-end test of this vision is:
-
-```text
-one substantial textbook
-→ frozen attention-assisted source-faithful compiler
-→ persistent Mumbrane field
-→ deterministic minimaps
-→ unseen factual and multistep questions
-→ request compilation
-→ latent optimization
-→ independent evidence-completeness and state verification
-→ constrained natural-language decoder
-```
-
-The experiment must report compiler fidelity, Mumbrane count, minimap coverage,
-retrieval completeness, reasoning accuracy, accepted precision, abstention,
-verification agreement, latency and memory. It must distinguish compiler,
-routing, optimization and decoder failures.
-
-Passing that test would demonstrate the central vision on one bounded knowledge
-domain. It would not by itself prove unrestricted language understanding or
-general intelligence, but it would show that compiled data can function as a
-persistent world model for verified latent reasoning.
+- direct retrieval from one source;
+- synthesis requiring two or more source units;
+- an explicit contradiction or competing-source case;
+- a scope or time distinction;
+- an unsupported question that selects uncertainty or abstention;
+- removal of decisive evidence causing the answer to change or disappear;
+- addition and permutation of irrelevant evidence leaving the result stable;
+- optimizer/verifier agreement and provider-free replay;
+- zero decoder-added accepted claims;
+- an unchanged persistent field hash across every question.
 
 ## Final principle
 
-> Compile information faithfully. Preserve it as persistent Mumbranes. Derive
-> topology and minimaps from the field. Compile each request once. Reason through
-> latent optimization. Verify the complete result independently. Decode only
-> what the verified state authorizes.
+> Compile supplied information into a predefined persistent field. Put the
+> question into that same field. Let registered dynamics select the state that
+> best satisfies every applicable factor. Verify the complete state and its
+> causal evidence. Decode only what that state authorizes.

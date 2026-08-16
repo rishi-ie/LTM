@@ -1,0 +1,27 @@
+{
+  "revision": "parasite-root/bea-19",
+  "tenant_id": "local",
+  "reality_id": "standard",
+  "tier_priors": {
+    "primary": 1.0,
+    "weight": 1.0,
+    "secondary": 0.9
+  },
+  "maximum_atoms": 2048,
+  "maximum_factors": 4096,
+  "maximum_premises": 8,
+  "maximum_depth": 20,
+  "maximum_sweeps": 256,
+  "residual_tolerance": 1e-8,
+  "objective_tolerance": 1e-10,
+  "activation_threshold": 0.5,
+  "tension_threshold": 0.5,
+  "alternative_margin": 0.05,
+  "language_compiler": {
+    "profile": "minimax-anthropic-v1",
+    "model": "MiniMax-M2.7",
+    "endpoint": "https://api.minimax.io/anthropic/v1/messages",
+    "prompt_revision": "bea-semantic-sentence/1",
+    "schema_revision": "bea-semantic-records/1"
+  }
+}
