@@ -1,0 +1,49 @@
+{
+  "classification": "JTRQ-2-B",
+  "excluded_artifacts": [
+    "experiments/packages/Parasite-SVF-BEA-0.1/var/**",
+    "*.f32",
+    "*.bin",
+    "*.onnx",
+    "*.safetensors",
+    "models",
+    "caches"
+  ],
+  "experiment_id": "JTRQ-2",
+  "notes": "Compact pushable evidence; complete local run remains in source_run and is intentionally ignored.",
+  "retained_files": [
+    {
+      "path": "experiments/reports/prototype/jtrq-2/evidence/counterexamples.json",
+      "role": "canonical-output",
+      "sha256": "a54d84c123574c3a4753c08ae9f1e253c64391384d44b782d48f5cf2c67cd31e"
+    },
+    {
+      "path": "experiments/reports/prototype/jtrq-2/evidence/manifests.json",
+      "role": "canonical-output",
+      "sha256": "439b4ebddebaf09b92e3589fa9c82ffe2dca701c9e664d6c531c8e787447db35"
+    },
+    {
+      "path": "experiments/reports/prototype/jtrq-2/evidence/result.json",
+      "role": "canonical-output",
+      "sha256": "6fce10936101cd2ace72e28b0758fe10e22162a1316f26e194f23ff7723debfc"
+    },
+    {
+      "path": "experiments/reports/prototype/jtrq-2/evidence/traces.json",
+      "role": "canonical-output",
+      "sha256": "5ab9e58e89f8a9cee5a6c0ba2d9ddc34fd57f65b4a2299efcae3a7fde2210e12"
+    },
+    {
+      "path": "experiments/reports/prototype/jtrq-2/evidence/verification.json",
+      "role": "canonical-output",
+      "sha256": "135a72fc7b2b63368f95dc49db72019bcdd7995a9ebab7c22a68b8cab92534c3"
+    }
+  ],
+  "runtime_revision": "3d6c849cafefd714866e5e84ce08d0d99607f8a4",
+  "schema_revision": "semantic-ltm-evidence/1",
+  "source_inputs": [
+    "experiments/datasets/jtrq-2-optimization.json",
+    "experiments/datasets/jtrq-2-calibration.json",
+    "experiments/datasets/jtrq-2-qualification.json"
+  ],
+  "source_run": "experiments/packages/Parasite-SVF-BEA-0.1/var/jtrq-2-r1"
+}

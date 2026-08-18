@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parasite-svf-bea"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "numpy==2.4.6",
+  "onnx==1.22.0",
+  "onnxruntime==1.27.0",
+  "onnxscript==0.7.1",
+  "sentence-transformers==5.6.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../../../runtime/src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

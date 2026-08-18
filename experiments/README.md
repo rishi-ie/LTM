@@ -4,12 +4,16 @@ This directory contains all non-active implementations and research evidence.
 Relocation changes paths only; it does not change measurements,
 classifications, conclusions, or release authority.
 
+The current Semantic-LTM family has its own [research index](semantic-ltm.md).
+It is an isolated experiment package over the unchanged Parasite v19 runtime;
+its architecture locks and results do not promote or modify the product.
+
 ## Layout
 
 - `packages/` — tracked standalone Parasite experiment packages;
 - `ltm-series/` — the former root research `src/`, `tests/`, `configs/`, and
   package metadata, kept together and runnable;
-- `reports/` — the 107-row registry and durable experiment reports;
+- `reports/` — the registry, durable experiment reports, and compact evidence;
 - `architecture-history/` — older locks and non-current architecture designs;
 - `archive/` — preserved external historical implementations;
 - `unregistered/` — ignored local experiment trees, preserved but not evidence.

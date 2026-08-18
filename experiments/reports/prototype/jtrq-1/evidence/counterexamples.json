@@ -1,0 +1,1 @@
+[{"counterexamples":[],"dimension":"entity","family":"role","splits":[{"accuracy":1.0,"minimum_confidence":0.8587452299320567,"minimum_margin":0.0928079542805651,"name":"optimization"},{"accuracy":1.0,"minimum_confidence":0.46761931045504257,"minimum_margin":0.003557196441404731,"name":"calibration"}]}]

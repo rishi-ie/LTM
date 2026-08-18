@@ -1,0 +1,52 @@
+{
+  "classification": "RDFQ-1-B",
+  "excluded_artifacts": [
+    "experiments/packages/Parasite-SVF-BEA-0.1/var/**",
+    "*.f32",
+    "*.bin",
+    "*.onnx",
+    "*.safetensors",
+    "models",
+    "caches"
+  ],
+  "experiment_id": "RDFQ-1",
+  "notes": "Compact pushable evidence; complete local run remains in source_run and is intentionally ignored.",
+  "retained_files": [
+    {
+      "path": "experiments/reports/prototype/rdfq-1/evidence/anchor-separation.json",
+      "role": "canonical-output",
+      "sha256": "e30b017200ad17aee1aff2331dbb03316afc30e7dbf9563d5987fcbb633b9955"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-1/evidence/counterexamples.json",
+      "role": "canonical-output",
+      "sha256": "a5af9e2fabe15a9baae2940dc8587a60977931838e5d6b1b3583be76397be9fb"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-1/evidence/focus-dimensions.json",
+      "role": "canonical-output",
+      "sha256": "70a0ff4834a69e4072154b2809b2ecfec6b9bd2651bccdeae639b9c47e089475"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-1/evidence/model-hashes.json",
+      "role": "canonical-output",
+      "sha256": "39519e7d3ab1378a7700005f25897ae34250eb2877d8fe8419712a3ecd95dfee"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-1/evidence/result.json",
+      "role": "canonical-output",
+      "sha256": "9dcf6d9500f87e017d01d3a8a5f342766ce5556df0c609bd2e6b21ba8406a419"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-1/evidence/verification.json",
+      "role": "canonical-output",
+      "sha256": "7b4615f80304769fe9b3a3799038daefec5826ded5d67cba48d753f24f8742ae"
+    }
+  ],
+  "runtime_revision": "3d6c849cafefd714866e5e84ce08d0d99607f8a4",
+  "schema_revision": "semantic-ltm-evidence/1",
+  "source_inputs": [
+    "experiments/datasets/rdfq-1-anchors.json"
+  ],
+  "source_run": "experiments/packages/Parasite-SVF-BEA-0.1/var/rdfq-1-profile"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "sbq-blind-manifest/1",
+  "panel_sha256": "15d96131ef38ddfbd9c4022b58b8b95c50b2a58ede5a096e65ae32fe81c0a8ca",
+  "case_count": 400,
+  "category_counts": {
+    "conflict_distractor": 60,
+    "direct_contradiction": 80,
+    "direct_entailment": 80,
+    "direction_reversal": 60,
+    "missing_premise": 60,
+    "transitive_entailment": 60
+  },
+  "control_counts": {
+    "negation": 40,
+    "paraphrase": 60,
+    "remove_decisive": 30,
+    "remove_direct": 30,
+    "remove_middle": 60,
+    "replace_contradiction": 40,
+    "reverse": 140
+  },
+  "author_boundary": "The blind evaluator independently authored and sealed this panel without inspecting any implementation, training fixtures, calibration fixtures, or existing Semantic-LTM experiment package.",
+  "freeze_code_sha256": "553163dd621baf92c2e1d26c2063d210f0574f7adf8b91fb1b74e0f2f556bbf5"
+}

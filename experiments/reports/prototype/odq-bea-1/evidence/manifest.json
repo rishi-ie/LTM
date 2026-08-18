@@ -1,0 +1,32 @@
+{
+  "classification": "ODQ-BEA-1-A",
+  "excluded_artifacts": [
+    "experiments/packages/Parasite-SVF-BEA-0.1/var/**",
+    "*.f32",
+    "*.bin",
+    "*.onnx",
+    "*.safetensors",
+    "models",
+    "caches"
+  ],
+  "experiment_id": "ODQ-BEA-1",
+  "notes": "Compact pushable evidence; complete local run remains in source_run and is intentionally ignored.",
+  "retained_files": [
+    {
+      "path": "experiments/reports/prototype/odq-bea-1/evidence/case-results.json",
+      "role": "canonical-output",
+      "sha256": "91b86f78e6d56a58c281823d3a0704636aab8f7286cc8abf1879fd2bdc3689ee"
+    },
+    {
+      "path": "experiments/reports/prototype/odq-bea-1/evidence/result.json",
+      "role": "canonical-output",
+      "sha256": "5452d937fa6ab1eddabb463ea4e212b83718a45f48e14e9f6de80e85fe8ad60c"
+    }
+  ],
+  "runtime_revision": "3d6c849cafefd714866e5e84ce08d0d99607f8a4",
+  "schema_revision": "semantic-ltm-evidence/1",
+  "source_inputs": [
+    "experiments/qualification-panels/odq-bea-1-blind.json"
+  ],
+  "source_run": "experiments/packages/Parasite-SVF-BEA-0.1/var/odq-bea-1-r1"
+}

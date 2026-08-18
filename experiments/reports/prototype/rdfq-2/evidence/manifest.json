@@ -1,0 +1,54 @@
+{
+  "classification": "RDFQ-2-B",
+  "excluded_artifacts": [
+    "experiments/packages/Parasite-SVF-BEA-0.1/var/**",
+    "*.f32",
+    "*.bin",
+    "*.onnx",
+    "*.safetensors",
+    "models",
+    "caches"
+  ],
+  "experiment_id": "RDFQ-2",
+  "notes": "Compact pushable evidence; complete local run remains in source_run and is intentionally ignored.",
+  "retained_files": [
+    {
+      "path": "experiments/reports/prototype/rdfq-2/evidence/failure-diagnostics.json",
+      "role": "canonical-output",
+      "sha256": "50a70ba3d671b30e63893aa6a0e490073409edf58754eefea706d521388af0f7"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-2/evidence/model-manifest.json",
+      "role": "canonical-output",
+      "sha256": "a6512d049d8e73683747c027bb1769b5312bd205af2de045ac2c945205b85115"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-2/evidence/rank-audits.json",
+      "role": "canonical-output",
+      "sha256": "8dbf2de6a5f26d68a6bc010b55c2b5d99d3f7a31d634ecdd65d63b28ff58b620"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-2/evidence/result.json",
+      "role": "canonical-output",
+      "sha256": "c296867b22771ef4efca02c9252ffcc593c001b8202ac034503d2d68051db8d6"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-2/evidence/spectral-verification-final.json",
+      "role": "canonical-output",
+      "sha256": "3cf7127d700fb5b9d9d6b869287916d2798868960c2c6606def196a4ff2cc19b"
+    },
+    {
+      "path": "experiments/reports/prototype/rdfq-2/evidence/spectral-verification.json",
+      "role": "canonical-output",
+      "sha256": "795b50cef50a2b4acbe84b62a9be3fb638c12e60c9ca42b58e13412a97c20520"
+    }
+  ],
+  "runtime_revision": "3d6c849cafefd714866e5e84ce08d0d99607f8a4",
+  "schema_revision": "semantic-ltm-evidence/1",
+  "source_inputs": [
+    "experiments/datasets/rdfq-2-optimization.json",
+    "experiments/datasets/rdfq-2-calibration.json",
+    "experiments/datasets/rdfq-2-preflight.json"
+  ],
+  "source_run": "experiments/packages/Parasite-SVF-BEA-0.1/var/rdfq-2-profile"
+}

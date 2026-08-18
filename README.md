@@ -11,8 +11,9 @@ deliberately separated from experimental implementations and evidence.
 3. [Architecture index](architecture/README.md)
 4. [Normative LTM-ARCH-1.4 lock](architecture/architecture-lock-v2.md)
 5. [Proposed LTM-ARCH-1.5 Mother Architecture](architecture/mother-architecture.md)
-6. [Experiment index](experiments/README.md)
-7. [Documentation index](docs/README.md)
+6. [Semantic-LTM research index](experiments/semantic-ltm.md)
+7. [Experiment index](experiments/README.md)
+8. [Documentation index](docs/README.md)
 
 LTM-ARCH-1.4 remains normative. Proposed LTM-ARCH-1.5 describes the current
 prototype direction and does not supersede that lock.

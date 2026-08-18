@@ -1,0 +1,45 @@
+{
+  "classification": "ISLQ-3-A",
+  "excluded_artifacts": [
+    "experiments/packages/Parasite-SVF-BEA-0.1/var/**",
+    "*.f32",
+    "*.bin",
+    "*.onnx",
+    "*.safetensors",
+    "models",
+    "caches"
+  ],
+  "experiment_id": "ISLQ-3",
+  "notes": "Compact pushable evidence; complete local run remains in source_run and is intentionally ignored.",
+  "retained_files": [
+    {
+      "path": "experiments/reports/prototype/islq-3/evidence/counterexamples.json",
+      "role": "canonical-output",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "experiments/reports/prototype/islq-3/evidence/executions.json",
+      "role": "canonical-output",
+      "sha256": "d3e2a2b1c0106da7cbc1d3f045fe9bfdfa596fd1200be972251936c12805b138"
+    },
+    {
+      "path": "experiments/reports/prototype/islq-3/evidence/manifests.json",
+      "role": "canonical-output",
+      "sha256": "1c49996cfe856887c8b9f50a004bec4ec97e2059a97f6c3f050da7d73f176caf"
+    },
+    {
+      "path": "experiments/reports/prototype/islq-3/evidence/panel.json",
+      "role": "canonical-output",
+      "sha256": "0a7c305dc5bb471c05ae5ec5f68c55e8ac317545310603043ae4a086e7ec3a4d"
+    },
+    {
+      "path": "experiments/reports/prototype/islq-3/evidence/result.json",
+      "role": "canonical-output",
+      "sha256": "de416c0f219dcc8bed2c71aafa734e05e14c7fc64fd2cbc7ed6be48394873d51"
+    }
+  ],
+  "runtime_revision": "3d6c849cafefd714866e5e84ce08d0d99607f8a4",
+  "schema_revision": "semantic-ltm-evidence/1",
+  "source_inputs": [],
+  "source_run": "experiments/packages/Parasite-SVF-BEA-0.1/var/islq-3-r1"
+}

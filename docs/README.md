@@ -22,11 +22,13 @@ authority.
 - [LTM-R1 compatibility contract](../architecture/fieldir-v1.md)
 - [Parasite v1 active runtime](../runtime/README.md)
 - [Archived Parasite 0.2 runtime](../experiments/archive/parasite-0.2/README.md)
+- [Semantic-LTM research index](../experiments/semantic-ltm.md) — isolated research package and evidence boundary
 
 ## Audits
 
 - [LTM v1 foundation audit](audits/2026-08-05-ltm-v1-foundation-audit.md)
 - [Fresh architecture viability audit](audits/2026-08-06-ltm-architecture-viability-audit.md)
+- [Repository link audit](audits/repository-link-audit-2026-08-18.md)
 - LTM-R1 vector-native representation audit: [specification](../experiments/reports/representation/r01/specification.md) · [report](../experiments/reports/representation/r01/report.md) — PASS
 - LTM-R2 universal Mumbrane representation audit: [specification](../experiments/reports/representation/r02/specification.md) · [report](../experiments/reports/representation/r02/report.md) — PASS on evaluator-owned semantic bodies
 - LTM-I1 canonical FieldIR v2 integration: [specification](../experiments/reports/integration/i01/specification.md) · [report](../experiments/reports/integration/i01/report.md) — PASS on confirmed/evaluator-generated topology

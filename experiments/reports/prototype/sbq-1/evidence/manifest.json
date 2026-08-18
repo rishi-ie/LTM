@@ -1,0 +1,47 @@
+{
+  "classification": "SBQ-1-B",
+  "excluded_artifacts": [
+    "experiments/packages/Parasite-SVF-BEA-0.1/var/**",
+    "*.f32",
+    "*.bin",
+    "*.onnx",
+    "*.safetensors",
+    "models",
+    "caches"
+  ],
+  "experiment_id": "SBQ-1",
+  "notes": "Compact pushable evidence; complete local run remains in source_run and is intentionally ignored.",
+  "retained_files": [
+    {
+      "path": "experiments/reports/prototype/sbq-1/evidence/case-results.json",
+      "role": "canonical-output",
+      "sha256": "8498cc53f0b429d824076b29e1f2ea6221593309503078f39c611607d0cb5a45"
+    },
+    {
+      "path": "experiments/reports/prototype/sbq-1/evidence/head-manifest.json",
+      "role": "canonical-output",
+      "sha256": "ccce21b249857ef5f372381abea35c8f0a7f5bc85ba5575a55759617c983b717"
+    },
+    {
+      "path": "experiments/reports/prototype/sbq-1/evidence/implementation-freeze.json",
+      "role": "canonical-output",
+      "sha256": "76bde2539b1248bd1a6833e458976d61d76422553931336b77350a1d6c65b0cc"
+    },
+    {
+      "path": "experiments/reports/prototype/sbq-1/evidence/result.json",
+      "role": "canonical-output",
+      "sha256": "38d6a5faefe9860ed0f730e4e6f5922e1887b9913ac273d0583619f9bcfd7ee1"
+    },
+    {
+      "path": "experiments/reports/prototype/sbq-1/evidence/scorecard.json",
+      "role": "canonical-output",
+      "sha256": "afc31a0fc03dac1053e776038020ee12c74e4274150f1a72976f9a30216d7f5a"
+    }
+  ],
+  "runtime_revision": "3d6c849cafefd714866e5e84ce08d0d99607f8a4",
+  "schema_revision": "semantic-ltm-evidence/1",
+  "source_inputs": [
+    "experiments/qualification-panels/sbq-1-blind.json"
+  ],
+  "source_run": "experiments/packages/Parasite-SVF-BEA-0.1/var/sbq-1-r1"
+}

@@ -1815,3 +1815,310 @@ statement in this historical ledger records the prior release boundary.
   selectors. The initial token delegates declared read/compute steps only; a
   fully resolved final write requires a second exact token. Natural plan
   proposals remain development-only at 0.1667 coverage and 1.00 precision.
+
+### SBQ-1 — Bounded Semantic Bridge Qualification
+
+- **Status:** `FAILED`; classification `SBQ-1-B — SEMANTIC BRIDGE FAILURE`.
+- **Specification:** [SBQ-1 specification](../../experiments/reports/prototype/sbq-1/specification.md).
+- **Authoritative report:** [SBQ-1 report](../../experiments/reports/prototype/sbq-1/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/sbq-1/evidence/manifest.json).
+- **Frozen boundary:** exact rules plus a frozen 1,548→256→4 request-time head
+  over immutable MiniLM `H/G/A/v`, exhaustive projection, v19 lowering,
+  independent projection and equilibrium verification, deterministic decoding,
+  and encoder-free replay. The panel was 400 independently authored cases plus
+  400 semantic controls.
+- **Measured:** accepted precision `0.4395`, answer-changing recall and authorized
+  answer accuracy `0.2925`, causal-control agreement `0.2325`, unknown accuracy
+  `0.1583`, and 125 incorrect accepted answers. Projection-verifier agreement,
+  BEA state/objective agreement, pair coverage, replay, corruption rejection,
+  artifact reconstruction, immutability, and runtime isolation were `1.00`.
+- **Conclusion:** the complete bounded path executed, but the frozen semantic
+  relation projector did not generalize and introduced invalid directional
+  topology, including 140 unsupported-cycle dispositions. The downstream BEA
+  and authorization core worked on the lowered program; the compiler-to-topology
+  bridge remains the decisive unqualified component. No bounded architecture
+  pass or 100%-grounded Semantic-LTM claim is authorized.
+
+### ODQ-1 — Optimization-Defined Dimensions Qualification
+
+- **Status:** `PASS`; classification `ODQ-1-A — OPTIMIZATION-DEFINED
+  DIMENSIONS PASS`.
+- **Specification:** [ODQ-1 specification](../../experiments/reports/prototype/odq-1/specification.md).
+- **Authoritative report:** [ODQ-1 report](../../experiments/reports/prototype/odq-1/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/odq-1/evidence/manifest.json).
+- **Frozen boundary:** an optimization-trained twelve-coordinate predicate
+  compiler over a controlled fact/rule grammar, followed only by deterministic
+  entity binding, signed polarity, set containment and depth-eight forward
+  chaining. No request-time relation head or token cross-attention was used.
+- **Measured:** 400/400 source-disjoint qualification cases and 400/400 causal
+  controls passed; calibration precision and coverage, coordinate reconstruction,
+  direction/polarity, direct/transitive/unknown accuracy, order invariance and
+  provider-free replay were `1.00`; incorrect accepted answers, network calls
+  and runtime-v19 changes were zero. Result SHA-256
+  `7982616d3b05d68ad2a4a2196880f608997911f34f4c4fd7ad69a629b8fd86a0`.
+- **Conclusion:** optimization-defined coordinates close the semantic-topology
+  bridge inside the registered controlled grammar. Together with SBQ-1's
+  passing downstream mechanical evidence, the bounded pipeline is complete.
+  This is not evidence for unrestricted English or unseen predicates; an
+  independently authored language-expansion panel is required for that claim.
+
+### ODQ-BEA-1 — Unified Optimization-Defined Semantic-LTM Qualification
+
+- **Status:** `PASS`; classification `ODQ-BEA-1-A — BOUNDED ARCHITECTURE
+  COMPLETE`.
+- **Specification:** [ODQ-BEA-1 specification](../../experiments/reports/prototype/odq-bea-1/specification.md).
+- **Authoritative report:** [ODQ-BEA-1 report](../../experiments/reports/prototype/odq-bea-1/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/odq-bea-1/evidence/manifest.json).
+- **Frozen boundary:** the unchanged ODQ-1 twelve-coordinate compiler feeds an
+  immutable dimensional field, exhaustive typed topology, signed v19 factors,
+  unchanged v19 equilibrium and verification, independent coordinate/topology
+  reconstruction, authorized decoding and compiler-free replay. No training,
+  relation head, request-time attention or semantic model participated.
+- **Measured:** 400/400 independently authored blind cases, 400/400 semantic
+  controls and 8/8 integrity corruptions passed. Every positive gate was
+  `1.00`; incorrect accepted answers, decoder-added claims, runtime semantic
+  calls, mutations, v19 changes and network calls were zero. Result SHA-256
+  `5452d937fa6ab1eddabb463ea4e212b83718a45f48e14e9f6de80e85fe8ad60c`.
+- **Conclusion:** all four Semantic-LTM components now have direct integrated
+  evidence in one frozen run. The architecture is 100% complete within the
+  registered controlled domain only; unrestricted language and production
+  promotion remain outside the qualified claim.
+
+### SEMANTIC-LTM-ARCH-1.1 — Runtime-dimensional architecture lock
+
+- **Status:** `LOCKED` on 2026-08-18.
+- **Normative document:** [Semantic-LTM architecture](../../architecture/semantic-ltm.md).
+- **Document SHA-256:**
+  `9b79c332fbbccf481f177650d949091485e47a096001a28b6aa8789ebf646348`.
+- **Superseded document hash:** `SEMANTIC-LTM-ARCH-1.0`
+  `e21fd798eb754e968cfd782c31998cb3c325f02f93582f1bf389e9889a8ced7f`.
+- **Correction:** compilation is now explicitly topology-neutral: it stores
+  contextual token vectors and provenance only. Requested dimensions, signed
+  relation energy, topology and reasoning are instantiated by the runtime
+  optimizer. No relation, polarity, rule or ontology coordinate is extracted
+  by the compiler.
+- **Evidence boundary:** ODQ-1 and ODQ-BEA-1 qualify optimization-defined
+  dimensions and the downstream signed-equilibrium path in the controlled
+  coordinate domain. Natural-language contextual fields feeding runtime
+  dimension energy remain the final unqualified bridge. This research lock
+  does not supersede product architecture `LTM-ARCH-1.4`.
+
+### RDFQ-1 — Runtime-dimensional natural-language field qualification
+
+- **Status:** `FAILED`; classification `RDFQ-1-B — DIMENSIONAL ENERGY
+  FAILURE`.
+- **Authoritative report:** [RDFQ-1 report](../../experiments/reports/prototype/rdfq-1/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/rdfq-1/evidence/manifest.json).
+- **First failed gate:** anchor and profile reconstruction. The untouched
+  `all-MiniLM-L6-v2` signed centroid axes strictly separated only 2/12
+  dimensions (`inspected` and `reviewed`); ten dimensions overlapped neutral
+  anchors. Independent reconstruction agreed within `1e-10`.
+- **Integrity:** model hashes matched, SVF A01–A12 passed, 17/17 package tests
+  and lint passed, request-time model calls and network calls were zero, and
+  the blind panel remained unopened. Result identity
+  `da703bcfe8eea7b1b9f52fb8cb3c9ebc7673fcfad6db3d7b93e21d297de35fcf`.
+- **Conclusion:** the simple frozen-embedder anchor construction does not
+  provide sufficiently separated runtime dimensions. Runtime topology, BEA
+  lowering and replay were correctly not reached. Architecture 1.1 remains
+  open; no Architecture 1.2 or bounded natural-language completion claim is
+  authorized.
+
+### RDFQ-2 — Optimized subspace natural-language closure qualification
+
+- **Status:** `FAILED`; terminal classification `RDFQ-2-B — OPTIMIZED
+  DIMENSIONAL PIPELINE FAILURE`.
+- **Authoritative report:** [RDFQ-2 report](../../experiments/reports/prototype/rdfq-2/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/rdfq-2/evidence/manifest.json).
+- **First failed gate:** optimized dimension accuracy and coverage. Frozen
+  BGE-large plus closed-form optimized subspaces produced one stable global
+  rank: rank 2. It passed 10/18 dimensions; eight failed perfect accuracy or
+  margin, especially conjunction and antecedent/consequent role geometry.
+- **Integrity:** exact model revision and data manifests were sealed;
+  independent bases, eigenvalues and stability gaps agreed with zero measured
+  difference; 19/19 tests and lint passed; v19 remained unchanged; no
+  request-time model or post-acquisition network call occurred; the blind
+  panel remained unopened. Result identity
+  `e727567c10dab2ba5759615ccdc3417f362cc785a56c64239772b37ed73f3493`.
+- **Terminal conclusion:** the controlled-coordinate architecture remains
+  qualified by ODQ/ODQ-BEA, but the natural-language runtime-dimension thesis
+  is not validated. Architecture 1.2 is not published. Per registration, this
+  research line is closed without a parser, relation head, nonlinear kernel
+  or another encoder.
+
+### JTRQ-1 — Joint uncompressed token-role closure qualification
+
+- **Status:** `FAILED`; terminal classification `JTRQ-1-B — JOINT LATENT
+  OPTIMIZATION FAILURE`.
+- **Authoritative report:** [JTRQ-1 report](../../experiments/reports/prototype/jtrq-1/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/jtrq-1/evidence/manifest.json).
+- **First failed gate:** semantic/role token-prototype accuracy and coverage.
+  Full contextual token sequences and deterministic DTW prototype banks passed
+  17/18 dimensions, including all twelve concepts and the negation,
+  conjunction, universal, antecedent and consequent roles. The entity role was
+  categorically correct but missed the frozen confidence and energy-margin
+  floors on calibration, so accepted coverage was zero.
+- **Integrity:** independent reconstruction agreed exactly; 22/22 package
+  tests and lint passed; v19 remained unchanged; request-time model calls and
+  post-acquisition network calls were zero; freeze refused the failed profile;
+  public preflight and the blind panel remained unopened. Result identity
+  `9cb4212b7e7fda302f901edbf8185942affb29161eb0f8b1e5fea0d919a140f8`.
+- **Terminal conclusion:** removing sentence/subspace compression materially
+  improved natural-language semantic and role separation, but it did not
+  qualify the entity-continuity input required for safe relation topology.
+  Architecture 1.1 remains unqualified for natural language; Architecture 1.2
+  is not published, and the registered JTRQ-1 branch closes negatively.
+
+### JTRQ-2 — Pairwise explicit-entity binding qualification
+
+- **Status:** `FAILED`; classification `JTRQ-2-B — PAIRWISE ENTITY BINDING
+  FAILURE`.
+- **Authoritative report:** [JTRQ-2 report](../../experiments/reports/prototype/jtrq-2/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/jtrq-2/evidence/manifest.json).
+- **Tested repair:** jointly enumerate matching token spans across sentence
+  pairs and combine frozen entity-role evidence, contextual DTW alignment and
+  exact WordPiece identity instead of classifying each entity independently.
+- **First failed gate:** pairwise entity-binding accuracy and coverage. No
+  frozen threshold/margin separated all same-entity cases from repeated
+  scaffolding, shared entity-like distractors and shared subword fragments.
+  Optimization, calibration and qualification accuracy were each `0.50` under
+  the only safe all-abstain disposition; accepted coverage was zero.
+- **Integrity:** independent decisions agreed exactly, 23/23 tests and lint
+  passed, v19 was unchanged, and request-time model/network calls were zero.
+  Result identity
+  `64382f7386c4f7d211e8bb22836f340dddde090c05b82a0066be2f05c77282ce`.
+- **Conclusion:** pairwise token identity plus embedding geometry is not enough
+  to bind the semantic subject reliably. The repair does not unlock joint
+  topology or BEA qualification; Architecture 1.2 remains unauthorized.
+
+### ISLQ-1 — Identity-serial latent qualification
+
+- **Status:** `FAILED`; permanent classification `ISLQ-1-B — IDENTITY-SERIAL
+  PIPELINE FAILURE`.
+- **Authoritative report:** [ISLQ-1 report](../../experiments/reports/prototype/islq-1/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/islq-1/evidence/manifest.json).
+- **Scope:** compact full-pipeline execution from natural-language sources and
+  frozen BGE token rows through exhaustive identity serials, joint latent-state
+  enumeration, all ordered relation candidates, unchanged v19 equilibrium,
+  authorization and encoder-free replay.
+- **First failed gate:** authorized-answer accuracy. Runner relation accuracy
+  was `0.375` for cases and controls; the stricter disposition audit was
+  `0.250` because `unsupported_cycle` is not equivalent to expected unknown.
+- **What passed:** identity distractor rejection, exhaustive enumeration,
+  independent projection agreement, BEA verifier agreement and replay were
+  deterministic. Incorrect accepted answers, request-time model calls,
+  network calls and v19 changes were all zero.
+- **Failure boundary:** true identity serials were ordered above distractors,
+  but relation masses were under-calibrated against the unknown baseline; the
+  lowering also emitted unconditional composition factors for every triple,
+  producing cycles in three- and four-sentence v19 programs.
+- **Integrity:** 24/24 package tests and lint passed. Result identity
+  `89523041894bac3a8ff0c179ff27ccad4e3a2910d3b188c196e9d810b0c18edb`.
+- **Conclusion:** the full intended path was exercised, but it did not qualify.
+  Architecture 1.1 remains open for natural language and Architecture 1.2 is
+  not published.
+
+### ISLQ-2 — Evidence-derived unknown and witness-scoped lowering
+
+- **Status:** `FAILED`; classification `ISLQ-2-B — WITNESS-SCOPED PIPELINE
+  FAILURE`.
+- **Authoritative report:** [ISLQ-2 report](../../experiments/reports/prototype/islq-2/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/islq-2/evidence/manifest.json).
+- **Implemented repair:** compare every relation with the cheapest real
+  no-relation latent state and lower only relation-specific witnessed proof
+  traces, removing ISLQ-1's fixed unknown penalty and unconditional
+  composition graph.
+- **What passed:** correct relation projections generally reached probability
+  `1.0`; genuine unknown cases reached unknown probability `1.0`; artificial
+  cycles were eliminated; projection, BEA and replay agreement were `1.00`.
+- **First failed gate:** authorized-answer accuracy. Case accuracy was `0.250`
+  and control accuracy was `0.375`, with zero incorrect accepted answers.
+- **Remaining boundary:** mutually exclusive probability mass was incorrectly
+  represented as explicit negative relation claims, so v19 exposed losing
+  negative labels as answer alternatives. Shared non-subject serials also
+  remained able to support false identity on the distractor cases.
+- **Integrity:** first complete result identity
+  `7be4bf7b20b680be848a1b952396a5edefe80108efe617b1bfeb569bd7ba8965`;
+  25/25 package tests and lint passed; v19, network and request-time model-call
+  counts remained unchanged/zero.
+- **Conclusion:** the proposed unknown and topology repair worked, but the
+  signed-label lowering contract and subject applicability remain unresolved.
+  Architecture 1.2 remains unauthorized.
+
+### ISLQ-3 — Joint identity-role and categorical relation qualification
+
+- **Status:** `PASSED`; classification `ISLQ-3-A — JOINT CATEGORICAL PIPELINE
+  PASS`.
+- **Authoritative report:** [ISLQ-3 report](../../experiments/reports/prototype/islq-3/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/islq-3/evidence/manifest.json).
+- **Implemented repair:** every factual hypothesis binds exactly one latent
+  identity-role serial before relation evaluation, and mutually exclusive
+  relations enter BEA as positive categorical candidates rather than
+  synthetic negative claims for losing labels.
+- **Results:** 32/32 registered cases and 32/32 paired controls passed across
+  same meaning, conjunction entailment, contradiction, direction reversal,
+  one-/two-hop reasoning, missing premises and identity distractors.
+  Projection, BEA and replay agreement were `1.00`; incorrect accepted answers,
+  counterexamples, request-time model calls, network calls and v19 changes
+  were zero.
+- **Integrity:** 26/26 package tests and lint passed. Result identity
+  `a9c61112c0a19136ff667d69d0e91aea952485ba75b39bdb5f4cd7b3d1ceff87`.
+- **Boundary:** this is a successful repair regression on the panel already
+  observed through ISLQ-1/2, not a new blind qualification. The repaired
+  mechanism is grounded. The subsequently published Architecture 1.2 locks
+  this exact regression-qualified mechanism without claiming fresh blind
+  generalization.
+
+### SEMANTIC-LTM-ARCH-1.2 — Joint token-role runtime architecture lock
+
+- **Status:** `LOCKED` on 2026-08-18.
+- **Normative document:** [Semantic-LTM architecture](../../architecture/semantic-ltm.md).
+- **Document SHA-256:**
+  `aa48f246338e53aec4cb8dc407251facc5d5cdab99a4c05777813a50997bf16d`.
+- **Supersedes:** `SEMANTIC-LTM-ARCH-1.1`, document SHA-256
+  `9b79c332fbbccf481f177650d949091485e47a096001a28b6aa8789ebf646348`.
+- **Locked mechanism:** immutable uncompressed contextual token authority;
+  exhaustive registered sentence hypotheses; one latent identity-role serial
+  per factual hypothesis; exhaustive joint states; relation-specific and real
+  unknown witnesses; categorical relation probabilities; positive
+  witness-scoped BEA lowering; unchanged v19 verification, authorization,
+  deterministic decoding and encoder-free replay.
+- **Removed from authority:** pooled/centroid semantic compression, trained
+  relation heads, arbitrary fixed unknown penalties, arbitrary shared-span
+  identity, synthetic negative factors for losing categorical labels, and
+  unconditional all-triples composition graphs.
+- **Evidence boundary:** ISLQ-3 passed its complete 32-case/32-control
+  registered repair panel, but the panel was already observed through
+  ISLQ-1/2. Architecture 1.2 is therefore regression-qualified. Fully
+  independent semantic reconstruction, direct signed-source tension in the
+  ISLQ path, and a fresh independently authored blind natural-language panel
+  remain open.
+
+### PRLQ-1 — Parameterized reasoning-lineage qualification
+
+- **Status:** `FAILED`; permanent classification `PRLQ-1-B — PARAMETERIZED
+  REASONING PIPELINE FAILURE`.
+- **Authoritative report:** [PRLQ-1 report](../../experiments/reports/prototype/prlq-1/report.md).
+- **Compact evidence:** [manifest](../../experiments/reports/prototype/prlq-1/evidence/manifest.json).
+- **Scope:** natural-language software-change conversations were bound to
+  identity serials and grounded through the supplied
+  `consistency_satisfaction(A,B)` and safety-first parameterized review
+  programs before unchanged v19 equilibrium.
+- **Results:** 150/160 blind cases (`0.9375`) and 160/160 paired controls
+  passed. Projection verification, BEA verification, encoder-free replay and
+  corruption quarantine were `1.00`; request-time model calls, network calls
+  and v19 changes were zero.
+- **First failed gate:** authorized-output accuracy. Ten conflicting-evidence
+  cases expected `unknown` but accepted `request_changes`.
+- **Failure boundary:** the program generated `unresolved_conflict` for
+  `passes ∧ fails` but not for the equally registered incompatible pair
+  `satisfies ∧ unsatisfied`. v19 correctly optimized the incomplete grounded
+  program; this is a program-grounding failure, not an equilibrium failure.
+- **Integrity:** authoritative freeze
+  `53e5f2fbc3b3fda4b3b87caf4965653cce0c158664d7899bd869b55d645ae1b4`;
+  blind panel
+  `497252502c358e65706b4922b0cb847e00c5eb43bc6d3a1b3e16e7ecbb1a85c9`;
+  result identity
+  `16a02db26224b35d4ccf097805ae8fc0355c99c068d065b402896830c0baa1df`.
+- **Conclusion:** parameterized bounded reasoning is not qualified.
+  Architecture 1.2 remains the last locked architecture; Architecture 1.3 is
+  not published.
