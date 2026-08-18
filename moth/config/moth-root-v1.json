@@ -1,0 +1,39 @@
+{
+  "revision": "moth-root/1",
+  "tenant_id": "local",
+  "reality_id": "standard",
+  "default_dimensions": ["consistency-v1"],
+  "source_authority": {
+    "primary": 1.0,
+    "weight": 1.0,
+    "secondary": 0.9,
+    "session": 0.8
+  },
+  "limits": {
+    "scoped_sources": 8,
+    "executable_sentences": 64,
+    "executable_wordpieces": 32,
+    "active_dimensions": 3,
+    "object_mentions": 64,
+    "atoms": 512,
+    "factors": 1024,
+    "premises": 8,
+    "program_depth": 8,
+    "bea_sweeps": 64
+  },
+  "renderer": {
+    "provider": "minimax",
+    "model": "MiniMax-M2.7",
+    "endpoint": "https://api.minimax.io/anthropic/v1/messages",
+    "prompt_revision": "moth-latent-renderer/1",
+    "schema_revision": "moth-renderer-proposal/1",
+    "timeout_seconds": 20,
+    "attempts": 1,
+    "streaming": false,
+    "maximum_output_characters": 1200
+  },
+  "network_policy": {
+    "default": "deny",
+    "renderer_endpoint_only": true
+  }
+}

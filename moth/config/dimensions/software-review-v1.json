@@ -1,0 +1,135 @@
+{
+  "schema": "moth-dimension/1",
+  "revision": "software-review/1",
+  "dimension_id": "software-review-v1",
+  "description": "Safety-first bounded software change review.",
+  "types": ["change", "requirement", "test", "risk", "invariant", "dependency"],
+  "parameters": {
+    "Change": "change",
+    "Requirement": "requirement",
+    "Test": "test",
+    "Risk": "risk",
+    "Invariant": "invariant",
+    "Dependency": "dependency"
+  },
+  "predicates": [
+    {
+      "predicate": "proposes",
+      "parameters": ["change"],
+      "slots": {"Change": "change"},
+      "argument_slots": {"change": "Change"},
+      "constructions": ["{Change} is proposed.", "The team proposes {Change}."]
+    },
+    {
+      "predicate": "requires",
+      "parameters": ["requirement", "change"],
+      "slots": {"Requirement": "requirement", "Change": "change"},
+      "argument_slots": {"requirement": "Requirement", "change": "Change"},
+      "constructions": ["{Change} requires {Requirement}.", "{Requirement} is mandatory for {Change}."]
+    },
+    {
+      "predicate": "satisfies",
+      "parameters": ["change", "requirement"],
+      "slots": {"Change": "change", "Requirement": "requirement"},
+      "argument_slots": {"change": "Change", "requirement": "Requirement"},
+      "constructions": ["{Change} satisfies {Requirement}.", "{Requirement} is satisfied by {Change}."]
+    },
+    {
+      "predicate": "unsatisfied",
+      "parameters": ["change", "requirement"],
+      "slots": {"Change": "change", "Requirement": "requirement"},
+      "argument_slots": {"change": "Change", "requirement": "Requirement"},
+      "constructions": ["{Change} does not satisfy {Requirement}.", "{Requirement} is not satisfied by {Change}."]
+    },
+    {
+      "predicate": "tests",
+      "parameters": ["test", "change"],
+      "slots": {"Test": "test", "Change": "change"},
+      "argument_slots": {"test": "Test", "change": "Change"},
+      "constructions": ["{Test} tests {Change}.", "{Test} is required for {Change}."]
+    },
+    {
+      "predicate": "passes",
+      "parameters": ["test"],
+      "slots": {"Test": "test"},
+      "argument_slots": {"test": "Test"},
+      "constructions": ["{Test} passes.", "{Test} is passing."]
+    },
+    {
+      "predicate": "fails",
+      "parameters": ["test"],
+      "slots": {"Test": "test"},
+      "argument_slots": {"test": "Test"},
+      "constructions": ["{Test} fails.", "{Test} is failing."]
+    },
+    {
+      "predicate": "missing",
+      "parameters": ["test"],
+      "slots": {"Test": "test"},
+      "argument_slots": {"test": "Test"},
+      "constructions": ["{Test} is missing.", "{Test} has no result."]
+    },
+    {
+      "predicate": "depends_on",
+      "parameters": ["change", "dependency"],
+      "slots": {"Change": "change", "Dependency": "dependency"},
+      "argument_slots": {"change": "Change", "dependency": "Dependency"},
+      "constructions": ["{Change} depends on {Dependency}.", "{Dependency} is required by {Change}."]
+    },
+    {
+      "predicate": "available",
+      "parameters": ["dependency"],
+      "slots": {"Dependency": "dependency"},
+      "argument_slots": {"dependency": "Dependency"},
+      "constructions": ["{Dependency} is available."]
+    },
+    {
+      "predicate": "unavailable",
+      "parameters": ["dependency"],
+      "slots": {"Dependency": "dependency"},
+      "argument_slots": {"dependency": "Dependency"},
+      "constructions": ["{Dependency} is unavailable."]
+    },
+    {
+      "predicate": "violates",
+      "parameters": ["change", "invariant"],
+      "slots": {"Change": "change", "Invariant": "invariant"},
+      "argument_slots": {"change": "Change", "invariant": "Invariant"},
+      "constructions": ["{Change} violates {Invariant}.", "{Invariant} is violated by {Change}."]
+    }
+  ],
+  "incompatibilities": [
+    ["passes", "fails"],
+    ["satisfies", "unsatisfied"],
+    ["available", "unavailable"]
+  ],
+  "questions": [
+    {
+      "intent": "review_change",
+      "slots": {"Change": "change"},
+      "target_parameter": "Change",
+      "constructions": [
+        "Should we approve {Change}?",
+        "Can {Change} be approved?",
+        "What is the review decision for {Change}?"
+      ]
+    }
+  ],
+  "priority_order": [
+    "correctness",
+    "security_and_safety",
+    "mandatory_requirements",
+    "verified_tests",
+    "compatibility",
+    "maintainability",
+    "performance",
+    "convenience"
+  ],
+  "decision_weights": {
+    "approve": 0.60,
+    "request_changes": 0.75,
+    "reject": 0.90,
+    "unknown": 0.90
+  },
+  "limits": {"maximum_premises": 8, "maximum_depth": 8}
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "moth-dimension/1",
+  "revision": "consistency/1",
+  "dimension_id": "consistency-v1",
+  "description": "Generic consistency and contradiction closure for registered software evidence.",
+  "types": ["change", "requirement", "test", "dependency"],
+  "parameters": {"Change": "change", "Requirement": "requirement", "Test": "test", "Dependency": "dependency"},
+  "predicates": [
+    {
+      "predicate": "satisfies", "parameters": ["change", "requirement"],
+      "slots": {"Change": "change", "Requirement": "requirement"},
+      "argument_slots": {"change": "Change", "requirement": "Requirement"},
+      "constructions": ["{Change} satisfies {Requirement}."]
+    },
+    {
+      "predicate": "unsatisfied", "parameters": ["change", "requirement"],
+      "slots": {"Change": "change", "Requirement": "requirement"},
+      "argument_slots": {"change": "Change", "requirement": "Requirement"},
+      "constructions": ["{Change} does not satisfy {Requirement}."]
+    },
+    {
+      "predicate": "passes", "parameters": ["test"],
+      "slots": {"Test": "test"}, "argument_slots": {"test": "Test"},
+      "constructions": ["{Test} passes."]
+    },
+    {
+      "predicate": "fails", "parameters": ["test"],
+      "slots": {"Test": "test"}, "argument_slots": {"test": "Test"},
+      "constructions": ["{Test} fails."]
+    },
+    {
+      "predicate": "available", "parameters": ["dependency"],
+      "slots": {"Dependency": "dependency"}, "argument_slots": {"dependency": "Dependency"},
+      "constructions": ["{Dependency} is available."]
+    },
+    {
+      "predicate": "unavailable", "parameters": ["dependency"],
+      "slots": {"Dependency": "dependency"}, "argument_slots": {"dependency": "Dependency"},
+      "constructions": ["{Dependency} is unavailable."]
+    }
+  ],
+  "incompatibilities": [["passes", "fails"], ["satisfies", "unsatisfied"], ["available", "unavailable"]],
+  "questions": [],
+  "decision_weights": {"approve": 0.60, "request_changes": 0.75, "reject": 0.90, "unknown": 1.00},
+  "limits": {"maximum_premises": 8, "maximum_depth": 8}
+}
