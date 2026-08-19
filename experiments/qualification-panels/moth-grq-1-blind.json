@@ -1,0 +1,6913 @@
+{
+  "revision": "moth-grq-panel/1",
+  "lane": "blind",
+  "freeze_sha256": "e28049d2b46589c696c6a615d416c02f7f499ce21533d393f752445cbd7626a1",
+  "evaluator_identity": "independent-moth-grq-evaluator-1",
+  "cases": [
+    {
+      "case_id": "blind-direct-01",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Auburn Arc is ashen aligned.",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-01-q1",
+          "after_turn": 0,
+          "question": "Is Auburn Arc ashen aligned?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Auburn Arc",
+          "state": "ashen aligned",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-direct-02",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Beryl Harbor is flecked layered.",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-02-q1",
+          "after_turn": 0,
+          "question": "Is Beryl Harbor flecked layered?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Beryl Harbor",
+          "state": "flecked layered",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-direct-03",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Cinder Orchard is knotted zoned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Cinder Orchard is knotted zoned.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-03-q1",
+          "after_turn": 1,
+          "question": "Is Cinder Orchard knotted zoned?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Cinder Orchard",
+          "state": "knotted zoned",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-direct-04",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Indigo Isle is woven zoned.",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-04-q1",
+          "after_turn": 0,
+          "question": "Is Dapple Vale pebbled jointed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Dapple Vale",
+          "state": "pebbled jointed",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-direct-05",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ecru Ember is umber welded.",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-05-q1",
+          "after_turn": 0,
+          "question": "Is Ecru Ember umber welded?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Ecru Ember",
+          "state": "umber welded",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-direct-06",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Fallow Lagoon is brisk hushed.",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-06-q1",
+          "after_turn": 0,
+          "question": "Is Fallow Lagoon brisk hushed?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Fallow Lagoon",
+          "state": "brisk hushed",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-direct-07",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Garnet Spire is granite threaded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Garnet Spire is granite threaded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-07-q1",
+          "after_turn": 1,
+          "question": "Is Garnet Spire granite threaded?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Garnet Spire",
+          "state": "granite threaded",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-direct-08",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Mauve Mesa is silken threaded.",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-direct-08-q1",
+          "after_turn": 0,
+          "question": "Is Hazel Basin lunar faceted?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "target": {
+          "object": "Hazel Basin",
+          "state": "lunar faceted",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-one-hop-01",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Indigo Isle is quartz ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Indigo Isle is quartz ridged, then Nacre Thicket is xanthic faceted.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-01-q1",
+          "after_turn": 1,
+          "question": "Is Nacre Thicket xanthic faceted?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Indigo Isle",
+            "state": "quartz ridged",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "xanthic faceted",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-one-hop-02",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Jasper Prairie is violet dormant.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Jasper Prairie is not violet dormant, then Ochre Cairn is not earthen ridged.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-02-q1",
+          "after_turn": 1,
+          "question": "Is Ochre Cairn earthen ridged?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Jasper Prairie",
+            "state": "violet dormant",
+            "sign": false
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "earthen ridged",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-one-hop-03",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Kestrel Wold is cobalt orbited.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Kestrel Wold being cobalt orbited implies that Pewter Junction is jagged dormant.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-03-q1",
+          "after_turn": 1,
+          "question": "Is Pewter Junction jagged dormant?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Kestrel Wold",
+            "state": "cobalt orbited",
+            "sign": true
+          },
+          {
+            "object": "Pewter Junction",
+            "state": "jagged dormant",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-one-hop-04",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Lilac Fjord is hollow braided.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Lilac Fjord is hollow braided, then Quartz Quarry is not ochre orbited.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-04-q1",
+          "after_turn": 1,
+          "question": "Is Quartz Quarry ochre orbited?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Lilac Fjord",
+            "state": "hollow braided",
+            "sign": true
+          },
+          {
+            "object": "Quartz Quarry",
+            "state": "ochre orbited",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-one-hop-05",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa is not mottled milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is not mottled milled, then Russet Yard is tawny braided.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-05-q1",
+          "after_turn": 1,
+          "question": "Is Russet Yard tawny braided?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Mauve Mesa",
+            "state": "mottled milled",
+            "sign": false
+          },
+          {
+            "object": "Russet Yard",
+            "state": "tawny braided",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-one-hop-06",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket remains russet burnished.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Nacre Thicket is russet burnished, then Sable Grove is not ashen milled.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-06-q1",
+          "after_turn": 1,
+          "question": "Is Sable Grove ashen milled?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Nacre Thicket",
+            "state": "russet burnished",
+            "sign": true
+          },
+          {
+            "object": "Sable Grove",
+            "state": "ashen milled",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-one-hop-07",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Ochre Cairn is woven keened.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is woven keened, then Topaz Nook is flecked burnished.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-07-q1",
+          "after_turn": 1,
+          "question": "Is Topaz Nook flecked burnished?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Ochre Cairn",
+            "state": "woven keened",
+            "sign": true
+          },
+          {
+            "object": "Topaz Nook",
+            "state": "flecked burnished",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-one-hop-08",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Pewter Junction is dappled yielding.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Pewter Junction is not dappled yielding, then Umber Upland is not knotted keened.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-one-hop-08-q1",
+          "after_turn": 1,
+          "question": "Is Umber Upland knotted keened?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Pewter Junction",
+            "state": "dappled yielding",
+            "sign": false
+          },
+          {
+            "object": "Umber Upland",
+            "state": "knotted keened",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-01",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Quartz Quarry is indigo inlaid.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Quartz Quarry is indigo inlaid, then Violet Delta is pebbled yielding.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Violet Delta is pebbled yielding, Cinder Orchard is woven keened.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-01-q1",
+          "after_turn": 2,
+          "question": "Is Cinder Orchard woven keened?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Quartz Quarry",
+            "state": "indigo inlaid",
+            "sign": true
+          },
+          {
+            "object": "Violet Delta",
+            "state": "pebbled yielding",
+            "sign": true
+          },
+          {
+            "object": "Cinder Orchard",
+            "state": "woven keened",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-02",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Russet Yard remains nacreous veiled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Russet Yard is nacreous veiled, Willow Knoll is umber inlaid.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Willow Knoll being umber inlaid implies that Dapple Vale is dappled yielding.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Dapple Vale is dappled yielding, then Indigo Isle is not knotted keened.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-02-q1",
+          "after_turn": 3,
+          "question": "Is Indigo Isle knotted keened?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Russet Yard",
+            "state": "nacreous veiled",
+            "sign": true
+          },
+          {
+            "object": "Willow Knoll",
+            "state": "umber inlaid",
+            "sign": true
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "dappled yielding",
+            "sign": true
+          },
+          {
+            "object": "Indigo Isle",
+            "state": "knotted keened",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-03",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Sable Grove is silken glazed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Sable Grove being silken glazed implies that Xanthic Ridge is brisk veiled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanthic Ridge is brisk veiled, then Ecru Ember is indigo inlaid.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Ecru Ember is indigo inlaid, Jasper Prairie is pebbled yielding.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie being pebbled yielding implies that Ochre Cairn is woven keened.",
+          "turn_index": 4
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-03-q1",
+          "after_turn": 4,
+          "question": "Is Ochre Cairn woven keened?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Sable Grove",
+            "state": "silken glazed",
+            "sign": true
+          },
+          {
+            "object": "Xanthic Ridge",
+            "state": "brisk veiled",
+            "sign": true
+          },
+          {
+            "object": "Ecru Ember",
+            "state": "indigo inlaid",
+            "sign": true
+          },
+          {
+            "object": "Jasper Prairie",
+            "state": "pebbled yielding",
+            "sign": true
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "woven keened",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-04",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Topaz Nook is xanthic scored.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Topaz Nook is xanthic scored, then Auburn Arc is granite glazed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is granite glazed, then Fallow Lagoon is not nacreous veiled.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-04-q1",
+          "after_turn": 2,
+          "question": "Is Fallow Lagoon nacreous veiled?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Topaz Nook",
+            "state": "xanthic scored",
+            "sign": true
+          },
+          {
+            "object": "Auburn Arc",
+            "state": "granite glazed",
+            "sign": true
+          },
+          {
+            "object": "Fallow Lagoon",
+            "state": "nacreous veiled",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-05",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Umber Upland is earthen etched.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Umber Upland is earthen etched, Beryl Harbor is lunar scored.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Beryl Harbor being lunar scored implies that Garnet Spire is silken glazed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Garnet Spire is silken glazed, then Lilac Fjord is brisk veiled.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-05-q1",
+          "after_turn": 3,
+          "question": "Is Lilac Fjord brisk veiled?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Umber Upland",
+            "state": "earthen etched",
+            "sign": true
+          },
+          {
+            "object": "Beryl Harbor",
+            "state": "lunar scored",
+            "sign": true
+          },
+          {
+            "object": "Garnet Spire",
+            "state": "silken glazed",
+            "sign": true
+          },
+          {
+            "object": "Lilac Fjord",
+            "state": "brisk veiled",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-06",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Violet Delta remains jagged pleated.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Violet Delta being jagged pleated implies that Cinder Orchard is quartz etched.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Cinder Orchard is quartz etched, then Hazel Basin is xanthic scored.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Hazel Basin is xanthic scored, Mauve Mesa is granite glazed.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is granite glazed, then Russet Yard is not nacreous veiled.",
+          "turn_index": 4
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-06-q1",
+          "after_turn": 4,
+          "question": "Is Russet Yard nacreous veiled?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Violet Delta",
+            "state": "jagged pleated",
+            "sign": true
+          },
+          {
+            "object": "Cinder Orchard",
+            "state": "quartz etched",
+            "sign": true
+          },
+          {
+            "object": "Hazel Basin",
+            "state": "xanthic scored",
+            "sign": true
+          },
+          {
+            "object": "Mauve Mesa",
+            "state": "granite glazed",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "nacreous veiled",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-07",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Willow Knoll is ochre curved.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Willow Knoll is ochre curved, then Dapple Vale is violet pleated.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Dapple Vale is violet pleated, Indigo Isle is earthen etched.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-07-q1",
+          "after_turn": 2,
+          "question": "Is Indigo Isle earthen etched?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Willow Knoll",
+            "state": "ochre curved",
+            "sign": true
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "violet pleated",
+            "sign": true
+          },
+          {
+            "object": "Indigo Isle",
+            "state": "earthen etched",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-two-to-four-hop-08",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Xanthic Ridge is tawny nested.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xanthic Ridge is tawny nested, Ecru Ember is cobalt curved.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Ecru Ember being cobalt curved implies that Jasper Prairie is jagged pleated.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Jasper Prairie is jagged pleated, then Ochre Cairn is not quartz etched.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-two-to-four-hop-08-q1",
+          "after_turn": 3,
+          "question": "Is Ochre Cairn quartz etched?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Xanthic Ridge",
+            "state": "tawny nested",
+            "sign": true
+          },
+          {
+            "object": "Ecru Ember",
+            "state": "cobalt curved",
+            "sign": true
+          },
+          {
+            "object": "Jasper Prairie",
+            "state": "jagged pleated",
+            "sign": true
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "quartz etched",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-01",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Auburn Arc is ashen aligned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is ashen aligned, then Fallow Lagoon is hollow nested.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Fallow Lagoon is hollow nested, Kestrel Wold is ochre curved.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Kestrel Wold being ochre curved implies that Pewter Junction is violet pleated.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "If Pewter Junction is violet pleated, then Umber Upland is earthen etched.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Umber Upland is earthen etched, Beryl Harbor is lunar scored.",
+          "turn_index": 5
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-01-q1",
+          "after_turn": 5,
+          "question": "Is Beryl Harbor lunar scored?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Auburn Arc",
+            "state": "ashen aligned",
+            "sign": true
+          },
+          {
+            "object": "Fallow Lagoon",
+            "state": "hollow nested",
+            "sign": true
+          },
+          {
+            "object": "Kestrel Wold",
+            "state": "ochre curved",
+            "sign": true
+          },
+          {
+            "object": "Pewter Junction",
+            "state": "violet pleated",
+            "sign": true
+          },
+          {
+            "object": "Umber Upland",
+            "state": "earthen etched",
+            "sign": true
+          },
+          {
+            "object": "Beryl Harbor",
+            "state": "lunar scored",
+            "sign": true
+          }
+        ],
+        "depth": 5
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-02",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Beryl Harbor remains flecked layered.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Beryl Harbor is flecked layered, Garnet Spire is mottled aligned.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Garnet Spire being mottled aligned implies that Lilac Fjord is tawny nested.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Lilac Fjord is tawny nested, then Quartz Quarry is cobalt curved.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Quartz Quarry is cobalt curved, Violet Delta is jagged pleated.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "Violet Delta being jagged pleated implies that Cinder Orchard is quartz etched.",
+          "turn_index": 5
+        },
+        {
+          "speaker": "user",
+          "text": "If Cinder Orchard is quartz etched, then Hazel Basin is not xanthic scored.",
+          "turn_index": 6
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-02-q1",
+          "after_turn": 6,
+          "question": "Is Hazel Basin xanthic scored?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Beryl Harbor",
+            "state": "flecked layered",
+            "sign": true
+          },
+          {
+            "object": "Garnet Spire",
+            "state": "mottled aligned",
+            "sign": true
+          },
+          {
+            "object": "Lilac Fjord",
+            "state": "tawny nested",
+            "sign": true
+          },
+          {
+            "object": "Quartz Quarry",
+            "state": "cobalt curved",
+            "sign": true
+          },
+          {
+            "object": "Violet Delta",
+            "state": "jagged pleated",
+            "sign": true
+          },
+          {
+            "object": "Cinder Orchard",
+            "state": "quartz etched",
+            "sign": true
+          },
+          {
+            "object": "Hazel Basin",
+            "state": "xanthic scored",
+            "sign": false
+          }
+        ],
+        "depth": 6
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-03",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Cinder Orchard is knotted zoned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Cinder Orchard being knotted zoned implies that Hazel Basin is russet layered.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Hazel Basin is russet layered, then Mauve Mesa is ashen aligned.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Mauve Mesa is ashen aligned, Russet Yard is hollow nested.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "Russet Yard being hollow nested implies that Willow Knoll is ochre curved.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "If Willow Knoll is ochre curved, then Dapple Vale is violet pleated.",
+          "turn_index": 5
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Dapple Vale is violet pleated, Indigo Isle is earthen etched.",
+          "turn_index": 6
+        },
+        {
+          "speaker": "user",
+          "text": "Indigo Isle being earthen etched implies that Nacre Thicket is lunar scored.",
+          "turn_index": 7
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-03-q1",
+          "after_turn": 7,
+          "question": "Is Nacre Thicket lunar scored?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Cinder Orchard",
+            "state": "knotted zoned",
+            "sign": true
+          },
+          {
+            "object": "Hazel Basin",
+            "state": "russet layered",
+            "sign": true
+          },
+          {
+            "object": "Mauve Mesa",
+            "state": "ashen aligned",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "hollow nested",
+            "sign": true
+          },
+          {
+            "object": "Willow Knoll",
+            "state": "ochre curved",
+            "sign": true
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "violet pleated",
+            "sign": true
+          },
+          {
+            "object": "Indigo Isle",
+            "state": "earthen etched",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "lunar scored",
+            "sign": true
+          }
+        ],
+        "depth": 7
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-04",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Dapple Vale is pebbled jointed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Dapple Vale is pebbled jointed, then Indigo Isle is woven zoned.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Indigo Isle is woven zoned, Nacre Thicket is flecked layered.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket being flecked layered implies that Sable Grove is mottled aligned.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "If Sable Grove is mottled aligned, then Xanthic Ridge is tawny nested.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xanthic Ridge is tawny nested, Ecru Ember is cobalt curved.",
+          "turn_index": 5
+        },
+        {
+          "speaker": "user",
+          "text": "Ecru Ember being cobalt curved implies that Jasper Prairie is jagged pleated.",
+          "turn_index": 6
+        },
+        {
+          "speaker": "user",
+          "text": "If Jasper Prairie is jagged pleated, then Ochre Cairn is quartz etched.",
+          "turn_index": 7
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Ochre Cairn is quartz etched, Topaz Nook is xanthic scored.",
+          "turn_index": 8
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-04-q1",
+          "after_turn": 8,
+          "question": "Is Topaz Nook xanthic scored?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Dapple Vale",
+            "state": "pebbled jointed",
+            "sign": true
+          },
+          {
+            "object": "Indigo Isle",
+            "state": "woven zoned",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "flecked layered",
+            "sign": true
+          },
+          {
+            "object": "Sable Grove",
+            "state": "mottled aligned",
+            "sign": true
+          },
+          {
+            "object": "Xanthic Ridge",
+            "state": "tawny nested",
+            "sign": true
+          },
+          {
+            "object": "Ecru Ember",
+            "state": "cobalt curved",
+            "sign": true
+          },
+          {
+            "object": "Jasper Prairie",
+            "state": "jagged pleated",
+            "sign": true
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "quartz etched",
+            "sign": true
+          },
+          {
+            "object": "Topaz Nook",
+            "state": "xanthic scored",
+            "sign": true
+          }
+        ],
+        "depth": 8
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-05",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ecru Ember is umber welded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Ecru Ember is umber welded, Jasper Prairie is dappled jointed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie being dappled jointed implies that Ochre Cairn is knotted zoned.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is knotted zoned, then Topaz Nook is russet layered.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Topaz Nook is russet layered, Auburn Arc is ashen aligned.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is ashen aligned, then Fallow Lagoon is not hollow nested.",
+          "turn_index": 5
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-05-q1",
+          "after_turn": 5,
+          "question": "Is Fallow Lagoon hollow nested?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Ecru Ember",
+            "state": "umber welded",
+            "sign": true
+          },
+          {
+            "object": "Jasper Prairie",
+            "state": "dappled jointed",
+            "sign": true
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "knotted zoned",
+            "sign": true
+          },
+          {
+            "object": "Topaz Nook",
+            "state": "russet layered",
+            "sign": true
+          },
+          {
+            "object": "Auburn Arc",
+            "state": "ashen aligned",
+            "sign": true
+          },
+          {
+            "object": "Fallow Lagoon",
+            "state": "hollow nested",
+            "sign": false
+          }
+        ],
+        "depth": 5
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-06",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon remains brisk hushed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon being brisk hushed implies that Kestrel Wold is indigo welded.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Kestrel Wold is indigo welded, then Pewter Junction is pebbled jointed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Pewter Junction is pebbled jointed, Umber Upland is woven zoned.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "Umber Upland being woven zoned implies that Beryl Harbor is flecked layered.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "If Beryl Harbor is flecked layered, then Garnet Spire is mottled aligned.",
+          "turn_index": 5
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Garnet Spire is mottled aligned, Lilac Fjord is tawny nested.",
+          "turn_index": 6
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-06-q1",
+          "after_turn": 6,
+          "question": "Is Lilac Fjord tawny nested?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Fallow Lagoon",
+            "state": "brisk hushed",
+            "sign": true
+          },
+          {
+            "object": "Kestrel Wold",
+            "state": "indigo welded",
+            "sign": true
+          },
+          {
+            "object": "Pewter Junction",
+            "state": "pebbled jointed",
+            "sign": true
+          },
+          {
+            "object": "Umber Upland",
+            "state": "woven zoned",
+            "sign": true
+          },
+          {
+            "object": "Beryl Harbor",
+            "state": "flecked layered",
+            "sign": true
+          },
+          {
+            "object": "Garnet Spire",
+            "state": "mottled aligned",
+            "sign": true
+          },
+          {
+            "object": "Lilac Fjord",
+            "state": "tawny nested",
+            "sign": true
+          }
+        ],
+        "depth": 6
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-07",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Garnet Spire is granite threaded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Garnet Spire is granite threaded, then Lilac Fjord is nacreous hushed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Lilac Fjord is nacreous hushed, Quartz Quarry is umber welded.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Quartz Quarry being umber welded implies that Violet Delta is dappled jointed.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "If Violet Delta is dappled jointed, then Cinder Orchard is knotted zoned.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Cinder Orchard is knotted zoned, Hazel Basin is russet layered.",
+          "turn_index": 5
+        },
+        {
+          "speaker": "user",
+          "text": "Hazel Basin being russet layered implies that Mauve Mesa is ashen aligned.",
+          "turn_index": 6
+        },
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is ashen aligned, then Russet Yard is hollow nested.",
+          "turn_index": 7
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-07-q1",
+          "after_turn": 7,
+          "question": "Is Russet Yard hollow nested?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Garnet Spire",
+            "state": "granite threaded",
+            "sign": true
+          },
+          {
+            "object": "Lilac Fjord",
+            "state": "nacreous hushed",
+            "sign": true
+          },
+          {
+            "object": "Quartz Quarry",
+            "state": "umber welded",
+            "sign": true
+          },
+          {
+            "object": "Violet Delta",
+            "state": "dappled jointed",
+            "sign": true
+          },
+          {
+            "object": "Cinder Orchard",
+            "state": "knotted zoned",
+            "sign": true
+          },
+          {
+            "object": "Hazel Basin",
+            "state": "russet layered",
+            "sign": true
+          },
+          {
+            "object": "Mauve Mesa",
+            "state": "ashen aligned",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "hollow nested",
+            "sign": true
+          }
+        ],
+        "depth": 7
+      }
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-08",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Hazel Basin is lunar faceted.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Hazel Basin is lunar faceted, Mauve Mesa is silken threaded.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa being silken threaded implies that Russet Yard is brisk hushed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Russet Yard is brisk hushed, then Willow Knoll is indigo welded.",
+          "turn_index": 3
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Willow Knoll is indigo welded, Dapple Vale is pebbled jointed.",
+          "turn_index": 4
+        },
+        {
+          "speaker": "user",
+          "text": "Dapple Vale being pebbled jointed implies that Indigo Isle is woven zoned.",
+          "turn_index": 5
+        },
+        {
+          "speaker": "user",
+          "text": "If Indigo Isle is woven zoned, then Nacre Thicket is flecked layered.",
+          "turn_index": 6
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Nacre Thicket is flecked layered, Sable Grove is mottled aligned.",
+          "turn_index": 7
+        },
+        {
+          "speaker": "user",
+          "text": "If Sable Grove is mottled aligned, then Xanthic Ridge is not tawny nested.",
+          "turn_index": 8
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-five-to-eight-hop-08-q1",
+          "after_turn": 8,
+          "question": "Is Xanthic Ridge tawny nested?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Hazel Basin",
+            "state": "lunar faceted",
+            "sign": true
+          },
+          {
+            "object": "Mauve Mesa",
+            "state": "silken threaded",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "brisk hushed",
+            "sign": true
+          },
+          {
+            "object": "Willow Knoll",
+            "state": "indigo welded",
+            "sign": true
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "pebbled jointed",
+            "sign": true
+          },
+          {
+            "object": "Indigo Isle",
+            "state": "woven zoned",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "flecked layered",
+            "sign": true
+          },
+          {
+            "object": "Sable Grove",
+            "state": "mottled aligned",
+            "sign": true
+          },
+          {
+            "object": "Xanthic Ridge",
+            "state": "tawny nested",
+            "sign": false
+          }
+        ],
+        "depth": 8
+      }
+    },
+    {
+      "case_id": "blind-conjunction-01",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Indigo Isle is not quartz ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket remains xanthic faceted.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Indigo Isle is not quartz ridged and Nacre Thicket is xanthic faceted, then Sable Grove is granite threaded.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-01-q1",
+          "after_turn": 2,
+          "question": "Is Sable Grove granite threaded?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Indigo Isle",
+            "state": "quartz ridged",
+            "sign": false
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "xanthic faceted",
+            "sign": true
+          }
+        ],
+        "conclusion": {
+          "object": "Sable Grove",
+          "state": "granite threaded",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-conjunction-02",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie remains violet dormant.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Ochre Cairn is not earthen ridged.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Jasper Prairie is violet dormant and Ochre Cairn is not earthen ridged, then Topaz Nook is not lunar faceted.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-02-q1",
+          "after_turn": 2,
+          "question": "Is Topaz Nook lunar faceted?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Jasper Prairie",
+            "state": "violet dormant",
+            "sign": true
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "earthen ridged",
+            "sign": false
+          }
+        ],
+        "conclusion": {
+          "object": "Topaz Nook",
+          "state": "lunar faceted",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "blind-conjunction-03",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Kestrel Wold is cobalt orbited.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Pewter Junction is jagged dormant.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Kestrel Wold is cobalt orbited and Pewter Junction is jagged dormant, then Umber Upland is quartz ridged.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-03-q1",
+          "after_turn": 2,
+          "question": "Is Umber Upland quartz ridged?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Kestrel Wold",
+            "state": "cobalt orbited",
+            "sign": true
+          },
+          {
+            "object": "Pewter Junction",
+            "state": "jagged dormant",
+            "sign": true
+          }
+        ],
+        "conclusion": {
+          "object": "Umber Upland",
+          "state": "quartz ridged",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-conjunction-04",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Lilac Fjord is hollow braided.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Quartz Quarry is ochre orbited.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Lilac Fjord is not hollow braided and Quartz Quarry is ochre orbited, then Violet Delta is not violet dormant.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-04-q1",
+          "after_turn": 2,
+          "question": "Is Violet Delta violet dormant?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Lilac Fjord",
+            "state": "hollow braided",
+            "sign": false
+          },
+          {
+            "object": "Quartz Quarry",
+            "state": "ochre orbited",
+            "sign": true
+          }
+        ],
+        "conclusion": {
+          "object": "Violet Delta",
+          "state": "violet dormant",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "blind-conjunction-05",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa is mottled milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Russet Yard is tawny braided.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is mottled milled and Russet Yard is not tawny braided, then Willow Knoll is cobalt orbited.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-05-q1",
+          "after_turn": 2,
+          "question": "Is Willow Knoll cobalt orbited?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Mauve Mesa",
+            "state": "mottled milled",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "tawny braided",
+            "sign": false
+          }
+        ],
+        "conclusion": {
+          "object": "Willow Knoll",
+          "state": "cobalt orbited",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-conjunction-06",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket remains russet burnished.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Sable Grove is ashen milled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Nacre Thicket is russet burnished and Sable Grove is ashen milled, then Xanthic Ridge is not hollow braided.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-06-q1",
+          "after_turn": 2,
+          "question": "Is Xanthic Ridge hollow braided?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Nacre Thicket",
+            "state": "russet burnished",
+            "sign": true
+          },
+          {
+            "object": "Sable Grove",
+            "state": "ashen milled",
+            "sign": true
+          }
+        ],
+        "conclusion": {
+          "object": "Xanthic Ridge",
+          "state": "hollow braided",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "blind-conjunction-07",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ochre Cairn is not woven keened.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Topaz Nook is flecked burnished.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is not woven keened and Topaz Nook is flecked burnished, then Auburn Arc is mottled milled.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-07-q1",
+          "after_turn": 2,
+          "question": "Is Auburn Arc mottled milled?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Ochre Cairn",
+            "state": "woven keened",
+            "sign": false
+          },
+          {
+            "object": "Topaz Nook",
+            "state": "flecked burnished",
+            "sign": true
+          }
+        ],
+        "conclusion": {
+          "object": "Auburn Arc",
+          "state": "mottled milled",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-conjunction-08",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Pewter Junction is dappled yielding.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Umber Upland is not knotted keened.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Pewter Junction is dappled yielding and Umber Upland is not knotted keened, then Beryl Harbor is not russet burnished.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-conjunction-08-q1",
+          "after_turn": 2,
+          "question": "Is Beryl Harbor russet burnished?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "premises": [
+          {
+            "object": "Pewter Junction",
+            "state": "dappled yielding",
+            "sign": true
+          },
+          {
+            "object": "Umber Upland",
+            "state": "knotted keened",
+            "sign": false
+          }
+        ],
+        "conclusion": {
+          "object": "Beryl Harbor",
+          "state": "russet burnished",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "blind-signed-01",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Quartz Quarry is not indigo inlaid.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Quartz Quarry is not indigo inlaid, then Violet Delta is pebbled yielding.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Violet Delta is pebbled yielding, then Cinder Orchard is woven keened.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-01-q1",
+          "after_turn": 2,
+          "question": "Is Cinder Orchard woven keened?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Quartz Quarry",
+            "state": "indigo inlaid",
+            "sign": false
+          },
+          {
+            "object": "Violet Delta",
+            "state": "pebbled yielding",
+            "sign": true
+          },
+          {
+            "object": "Cinder Orchard",
+            "state": "woven keened",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-signed-02",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Russet Yard is nacreous veiled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Russet Yard is not nacreous veiled, then Willow Knoll is not umber inlaid.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Willow Knoll is not umber inlaid, then Dapple Vale is not dappled yielding.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-02-q1",
+          "after_turn": 2,
+          "question": "Is Dapple Vale dappled yielding?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Russet Yard",
+            "state": "nacreous veiled",
+            "sign": false
+          },
+          {
+            "object": "Willow Knoll",
+            "state": "umber inlaid",
+            "sign": false
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "dappled yielding",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-signed-03",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Sable Grove is not silken glazed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Sable Grove is not silken glazed, then Xanthic Ridge is brisk veiled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanthic Ridge is brisk veiled, then Ecru Ember is not indigo inlaid.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-03-q1",
+          "after_turn": 2,
+          "question": "Is Ecru Ember indigo inlaid?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Sable Grove",
+            "state": "silken glazed",
+            "sign": false
+          },
+          {
+            "object": "Xanthic Ridge",
+            "state": "brisk veiled",
+            "sign": true
+          },
+          {
+            "object": "Ecru Ember",
+            "state": "indigo inlaid",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-signed-04",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Topaz Nook is xanthic scored.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Topaz Nook is not xanthic scored, then Auburn Arc is not granite glazed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is not granite glazed, then Fallow Lagoon is nacreous veiled.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-04-q1",
+          "after_turn": 2,
+          "question": "Is Fallow Lagoon nacreous veiled?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Topaz Nook",
+            "state": "xanthic scored",
+            "sign": false
+          },
+          {
+            "object": "Auburn Arc",
+            "state": "granite glazed",
+            "sign": false
+          },
+          {
+            "object": "Fallow Lagoon",
+            "state": "nacreous veiled",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-signed-05",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Umber Upland is not earthen etched.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Umber Upland is not earthen etched, then Beryl Harbor is lunar scored.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Beryl Harbor is lunar scored, then Garnet Spire is not silken glazed.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-05-q1",
+          "after_turn": 2,
+          "question": "Is Garnet Spire silken glazed?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Umber Upland",
+            "state": "earthen etched",
+            "sign": false
+          },
+          {
+            "object": "Beryl Harbor",
+            "state": "lunar scored",
+            "sign": true
+          },
+          {
+            "object": "Garnet Spire",
+            "state": "silken glazed",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-signed-06",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Violet Delta is jagged pleated.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Violet Delta is not jagged pleated, then Cinder Orchard is not quartz etched.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Cinder Orchard is not quartz etched, then Hazel Basin is not xanthic scored.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-06-q1",
+          "after_turn": 2,
+          "question": "Is Hazel Basin xanthic scored?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Violet Delta",
+            "state": "jagged pleated",
+            "sign": false
+          },
+          {
+            "object": "Cinder Orchard",
+            "state": "quartz etched",
+            "sign": false
+          },
+          {
+            "object": "Hazel Basin",
+            "state": "xanthic scored",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-signed-07",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Willow Knoll is not ochre curved.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Willow Knoll is not ochre curved, then Dapple Vale is violet pleated.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Dapple Vale is violet pleated, then Indigo Isle is earthen etched.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-07-q1",
+          "after_turn": 2,
+          "question": "Is Indigo Isle earthen etched?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Willow Knoll",
+            "state": "ochre curved",
+            "sign": false
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "violet pleated",
+            "sign": true
+          },
+          {
+            "object": "Indigo Isle",
+            "state": "earthen etched",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-signed-08",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Xanthic Ridge is tawny nested.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanthic Ridge is not tawny nested, then Ecru Ember is not cobalt curved.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Ecru Ember is not cobalt curved, then Jasper Prairie is not jagged pleated.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-signed-08-q1",
+          "after_turn": 2,
+          "question": "Is Jasper Prairie jagged pleated?",
+          "expected": "false"
+        }
+      ],
+      "hidden_gold": {
+        "path": [
+          {
+            "object": "Xanthic Ridge",
+            "state": "tawny nested",
+            "sign": false
+          },
+          {
+            "object": "Ecru Ember",
+            "state": "cobalt curved",
+            "sign": false
+          },
+          {
+            "object": "Jasper Prairie",
+            "state": "jagged pleated",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-01",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Auburn Arc is ashen aligned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon remains hollow nested.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is ashen aligned, then Kestrel Wold is ochre curved.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Fallow Lagoon is hollow nested, then Kestrel Wold is not ochre curved.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-01-q1",
+          "after_turn": 3,
+          "question": "Is Kestrel Wold ochre curved?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Auburn Arc",
+            "state": "ashen aligned",
+            "sign": true
+          },
+          {
+            "object": "Kestrel Wold",
+            "state": "ochre curved",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Fallow Lagoon",
+            "state": "hollow nested",
+            "sign": true
+          },
+          {
+            "object": "Kestrel Wold",
+            "state": "ochre curved",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-02",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Beryl Harbor remains flecked layered.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Garnet Spire is mottled aligned.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Beryl Harbor is flecked layered, Lilac Fjord is tawny nested.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Garnet Spire is mottled aligned, then Lilac Fjord is not tawny nested.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-02-q1",
+          "after_turn": 3,
+          "question": "Is Lilac Fjord tawny nested?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Beryl Harbor",
+            "state": "flecked layered",
+            "sign": true
+          },
+          {
+            "object": "Lilac Fjord",
+            "state": "tawny nested",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Garnet Spire",
+            "state": "mottled aligned",
+            "sign": true
+          },
+          {
+            "object": "Lilac Fjord",
+            "state": "tawny nested",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-03",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Cinder Orchard is knotted zoned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Hazel Basin is russet layered.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Cinder Orchard being knotted zoned implies that Mauve Mesa is ashen aligned.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Hazel Basin is russet layered, then Mauve Mesa is not ashen aligned.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-03-q1",
+          "after_turn": 3,
+          "question": "Is Mauve Mesa ashen aligned?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Cinder Orchard",
+            "state": "knotted zoned",
+            "sign": true
+          },
+          {
+            "object": "Mauve Mesa",
+            "state": "ashen aligned",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Hazel Basin",
+            "state": "russet layered",
+            "sign": true
+          },
+          {
+            "object": "Mauve Mesa",
+            "state": "ashen aligned",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-04",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Dapple Vale is pebbled jointed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Indigo Isle is woven zoned.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Dapple Vale is pebbled jointed, then Nacre Thicket is flecked layered.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Indigo Isle is woven zoned, then Nacre Thicket is not flecked layered.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-04-q1",
+          "after_turn": 3,
+          "question": "Is Nacre Thicket flecked layered?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Dapple Vale",
+            "state": "pebbled jointed",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "flecked layered",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Indigo Isle",
+            "state": "woven zoned",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "flecked layered",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-05",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ecru Ember is umber welded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie remains dappled jointed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Ecru Ember is umber welded, Ochre Cairn is knotted zoned.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Jasper Prairie is dappled jointed, then Ochre Cairn is not knotted zoned.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-05-q1",
+          "after_turn": 3,
+          "question": "Is Ochre Cairn knotted zoned?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Ecru Ember",
+            "state": "umber welded",
+            "sign": true
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "knotted zoned",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Jasper Prairie",
+            "state": "dappled jointed",
+            "sign": true
+          },
+          {
+            "object": "Ochre Cairn",
+            "state": "knotted zoned",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-06",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon remains brisk hushed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Kestrel Wold is indigo welded.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon being brisk hushed implies that Pewter Junction is pebbled jointed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Kestrel Wold is indigo welded, then Pewter Junction is not pebbled jointed.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-06-q1",
+          "after_turn": 3,
+          "question": "Is Pewter Junction pebbled jointed?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Fallow Lagoon",
+            "state": "brisk hushed",
+            "sign": true
+          },
+          {
+            "object": "Pewter Junction",
+            "state": "pebbled jointed",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Kestrel Wold",
+            "state": "indigo welded",
+            "sign": true
+          },
+          {
+            "object": "Pewter Junction",
+            "state": "pebbled jointed",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-07",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Garnet Spire is granite threaded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Lilac Fjord is nacreous hushed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Garnet Spire is granite threaded, then Quartz Quarry is umber welded.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Lilac Fjord is nacreous hushed, then Quartz Quarry is not umber welded.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-07-q1",
+          "after_turn": 3,
+          "question": "Is Quartz Quarry umber welded?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Garnet Spire",
+            "state": "granite threaded",
+            "sign": true
+          },
+          {
+            "object": "Quartz Quarry",
+            "state": "umber welded",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Lilac Fjord",
+            "state": "nacreous hushed",
+            "sign": true
+          },
+          {
+            "object": "Quartz Quarry",
+            "state": "umber welded",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-tension-08",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Hazel Basin is lunar faceted.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa is silken threaded.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Hazel Basin is lunar faceted, Russet Yard is brisk hushed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is silken threaded, then Russet Yard is not brisk hushed.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-tension-08-q1",
+          "after_turn": 3,
+          "question": "Is Russet Yard brisk hushed?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "positive_path": [
+          {
+            "object": "Hazel Basin",
+            "state": "lunar faceted",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "brisk hushed",
+            "sign": true
+          }
+        ],
+        "negative_path": [
+          {
+            "object": "Mauve Mesa",
+            "state": "silken threaded",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "brisk hushed",
+            "sign": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-01",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Indigo Isle is quartz ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Indigo Isle is quartz ridged and Nacre Thicket is xanthic faceted, then Sable Grove is granite threaded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-01-q1",
+          "after_turn": 1,
+          "question": "Is Sable Grove granite threaded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Nacre Thicket",
+          "state": "xanthic faceted",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-02",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Whenever Jasper Prairie is violet dormant, Ochre Cairn is earthen ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Ochre Cairn being earthen ridged implies that Topaz Nook is lunar faceted.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-02-q1",
+          "after_turn": 1,
+          "question": "Is Topaz Nook lunar faceted?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Jasper Prairie",
+          "state": "violet dormant",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-03",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Kestrel Wold is cobalt orbited.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Kestrel Wold is cobalt orbited and Pewter Junction is jagged dormant, then Umber Upland is quartz ridged.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-03-q1",
+          "after_turn": 1,
+          "question": "Is Umber Upland quartz ridged?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Pewter Junction",
+          "state": "jagged dormant",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-04",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Lilac Fjord is hollow braided, then Quartz Quarry is ochre orbited.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Quartz Quarry is ochre orbited, Violet Delta is violet dormant.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-04-q1",
+          "after_turn": 1,
+          "question": "Is Violet Delta violet dormant?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Lilac Fjord",
+          "state": "hollow braided",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-05",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa is mottled milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is mottled milled and Russet Yard is tawny braided, then Willow Knoll is cobalt orbited.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-05-q1",
+          "after_turn": 1,
+          "question": "Is Willow Knoll cobalt orbited?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Russet Yard",
+          "state": "tawny braided",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-06",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket being russet burnished implies that Sable Grove is ashen milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Sable Grove is ashen milled, then Xanthic Ridge is hollow braided.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-06-q1",
+          "after_turn": 1,
+          "question": "Is Xanthic Ridge hollow braided?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Nacre Thicket",
+          "state": "russet burnished",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-07",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Ochre Cairn is woven keened.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is woven keened and Topaz Nook is flecked burnished, then Auburn Arc is mottled milled.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-07-q1",
+          "after_turn": 1,
+          "question": "Is Auburn Arc mottled milled?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Topaz Nook",
+          "state": "flecked burnished",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-missing-premise-08",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Whenever Pewter Junction is dappled yielding, Umber Upland is knotted keened.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Umber Upland being knotted keened implies that Beryl Harbor is russet burnished.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-missing-premise-08-q1",
+          "after_turn": 1,
+          "question": "Is Beryl Harbor russet burnished?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "missing": {
+          "object": "Pewter Junction",
+          "state": "dappled yielding",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-01",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Quartz Quarry is indigo inlaid.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Quartz Quarry is indigo inlaid, then Violet Delta is pebbled yielding.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Violet Delta is pebbled yielding.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-01-q1",
+          "after_turn": 0,
+          "question": "Is Violet Delta pebbled yielding?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-01-q2",
+          "after_turn": 1,
+          "question": "Is it established that Violet Delta is pebbled yielding?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-01-q3",
+          "after_turn": 2,
+          "question": "What is the status of Violet Delta being pebbled yielding?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-02",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Russet Yard remains nacreous veiled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Russet Yard is nacreous veiled, Willow Knoll is umber inlaid.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Willow Knoll is not umber inlaid.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-02-q1",
+          "after_turn": 0,
+          "question": "Is Willow Knoll umber inlaid?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-02-q2",
+          "after_turn": 1,
+          "question": "Is it established that Willow Knoll is umber inlaid?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-02-q3",
+          "after_turn": 2,
+          "question": "What is the status of Willow Knoll being umber inlaid?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-03",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Sable Grove is silken glazed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Sable Grove being silken glazed implies that Xanthic Ridge is brisk veiled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xanthic Ridge is brisk veiled.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-03-q1",
+          "after_turn": 0,
+          "question": "Is Xanthic Ridge brisk veiled?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-03-q2",
+          "after_turn": 1,
+          "question": "Is it established that Xanthic Ridge is brisk veiled?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-03-q3",
+          "after_turn": 2,
+          "question": "What is the status of Xanthic Ridge being brisk veiled?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-04",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Topaz Nook is xanthic scored.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Topaz Nook is xanthic scored, then Auburn Arc is granite glazed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Auburn Arc is not granite glazed.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-04-q1",
+          "after_turn": 0,
+          "question": "Is Auburn Arc granite glazed?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-04-q2",
+          "after_turn": 1,
+          "question": "Is it established that Auburn Arc is granite glazed?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-04-q3",
+          "after_turn": 2,
+          "question": "What is the status of Auburn Arc being granite glazed?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-05",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Umber Upland is earthen etched.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Umber Upland is earthen etched, Beryl Harbor is lunar scored.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Beryl Harbor is lunar scored.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-05-q1",
+          "after_turn": 0,
+          "question": "Is Beryl Harbor lunar scored?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-05-q2",
+          "after_turn": 1,
+          "question": "Is it established that Beryl Harbor is lunar scored?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-05-q3",
+          "after_turn": 2,
+          "question": "What is the status of Beryl Harbor being lunar scored?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-06",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Violet Delta remains jagged pleated.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Violet Delta being jagged pleated implies that Cinder Orchard is quartz etched.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Cinder Orchard is not quartz etched.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-06-q1",
+          "after_turn": 0,
+          "question": "Is Cinder Orchard quartz etched?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-06-q2",
+          "after_turn": 1,
+          "question": "Is it established that Cinder Orchard is quartz etched?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-06-q3",
+          "after_turn": 2,
+          "question": "What is the status of Cinder Orchard being quartz etched?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-07",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Willow Knoll is ochre curved.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Willow Knoll is ochre curved, then Dapple Vale is violet pleated.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Dapple Vale is violet pleated.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-07-q1",
+          "after_turn": 0,
+          "question": "Is Dapple Vale violet pleated?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-07-q2",
+          "after_turn": 1,
+          "question": "Is it established that Dapple Vale is violet pleated?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-07-q3",
+          "after_turn": 2,
+          "question": "What is the status of Dapple Vale being violet pleated?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-checkpoint-08",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Xanthic Ridge is tawny nested.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xanthic Ridge is tawny nested, Ecru Ember is cobalt curved.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Ecru Ember is not cobalt curved.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-08-q1",
+          "after_turn": 0,
+          "question": "Is Ecru Ember cobalt curved?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-08-q2",
+          "after_turn": 1,
+          "question": "Is it established that Ecru Ember is cobalt curved?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-08-q3",
+          "after_turn": 2,
+          "question": "What is the status of Ecru Ember being cobalt curved?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "timeline": [
+          "unknown",
+          "true",
+          "tension"
+        ]
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-01",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Auburn Arc is ashen aligned.",
+          "session_id": "side",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is ashen aligned, then Fallow Lagoon is hollow nested.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Kestrel Wold remains ochre curved.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-01-q1",
+          "after_turn": 2,
+          "question": "Is Fallow Lagoon hollow nested?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "session isolation"
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-02",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Beryl Harbor remains flecked layered.",
+          "session_id": "side",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Beryl Harbor is flecked layered, Garnet Spire is mottled aligned.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Lilac Fjord is tawny nested.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-02-q1",
+          "after_turn": 2,
+          "question": "Is Garnet Spire mottled aligned?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "session isolation"
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-03",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Cinder Orchard is knotted zoned.",
+          "session_id": "side",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Cinder Orchard being knotted zoned implies that Hazel Basin is russet layered.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Mauve Mesa is ashen aligned.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-03-q1",
+          "after_turn": 2,
+          "question": "Is Hazel Basin russet layered?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "session isolation"
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-04",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Dapple Vale is pebbled jointed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Dapple Vale is pebbled jointed, then Indigo Isle is woven zoned.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket is flecked layered.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-04-q1",
+          "after_turn": 3,
+          "question": "Is Indigo Isle woven zoned?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "forget"
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-05",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ecru Ember is umber welded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Ecru Ember is umber welded, Jasper Prairie is dappled jointed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Ochre Cairn remains knotted zoned.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-05-q1",
+          "after_turn": 3,
+          "question": "Is Jasper Prairie dappled jointed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "forget"
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-06",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon remains brisk hushed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon being brisk hushed implies that Kestrel Wold is indigo welded.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Pewter Junction is pebbled jointed.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-06-q1",
+          "after_turn": 3,
+          "question": "Is Kestrel Wold indigo welded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "forget"
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-07",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "It is established that Garnet Spire is granite threaded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Garnet Spire is granite threaded, then Lilac Fjord is nacreous hushed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Quartz Quarry is umber welded.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-07-q1",
+          "after_turn": 2,
+          "question": "Is Lilac Fjord nacreous hushed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "assistant distractor"
+      }
+    },
+    {
+      "case_id": "blind-session-forget-distractor-08",
+      "category": "session/forget/distractor",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "According to the current evidence, Hazel Basin is lunar faceted.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Hazel Basin is lunar faceted, Mauve Mesa is silken threaded.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Russet Yard is brisk hushed.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-session-forget-distractor-08-q1",
+          "after_turn": 2,
+          "question": "Is Mauve Mesa silken threaded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "mode": "assistant distractor"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "case_id": "control-remove-initial-premise-01",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Indigo Isle is quartz ridged, then Nacre Thicket is xanthic faceted.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Nacre Thicket is xanthic faceted, Sable Grove is granite threaded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-01-q1",
+          "after_turn": 1,
+          "question": "Is Sable Grove granite threaded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Indigo Isle",
+          "state": "quartz ridged",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-01",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie is not violet dormant.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Jasper Prairie is violet dormant, then Ochre Cairn is earthen ridged.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-01-q1",
+          "after_turn": 1,
+          "question": "Is Ochre Cairn earthen ridged?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Jasper Prairie",
+          "state": "violet dormant",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-01",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Kestrel Wold is cobalt orbited.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Pewter Junction is jagged dormant, then Kestrel Wold is cobalt orbited.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-01-q1",
+          "after_turn": 1,
+          "question": "Is Pewter Junction jagged dormant?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Kestrel Wold",
+            "state": "cobalt orbited",
+            "sign": true
+          },
+          {
+            "object": "Pewter Junction",
+            "state": "jagged dormant",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-01",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Lilac Fjord is hollow braided.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Lilac Fjord is hollow braided, then Quartz Quarry is ochre orbited.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Violet Delta is violet dormant, Cinder Orchard is earthen ridged.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-01-q1",
+          "after_turn": 2,
+          "question": "Is Cinder Orchard earthen ridged?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Quartz Quarry",
+            "state": "ochre orbited",
+            "sign": true
+          },
+          {
+            "object": "Violet Delta",
+            "state": "violet dormant",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-01",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa is mottled milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is mottled milled and Russet Yard is tawny braided, then Willow Knoll is cobalt orbited.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Russet Yard remains tawny braided.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-01-q1",
+          "after_turn": 2,
+          "question": "Is Willow Knoll cobalt orbited?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Russet Yard",
+          "state": "tawny braided",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-01",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket is russet burnished.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Nacre Thicket is russet burnished, then Xanthic Ridge is hollow braided.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Sable Grove remains ashen milled.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Sable Grove is ashen milled, then Xanthic Ridge is not hollow braided.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-01-q1",
+          "after_turn": 3,
+          "question": "Is Xanthic Ridge hollow braided?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Xanthic Ridge",
+          "state": "hollow braided",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-01",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is woven keened and Topaz Nook is flecked burnished, then Auburn Arc is mottled milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon remains tawny braided.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Topaz Nook is flecked burnished.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Ochre Cairn is woven keened.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-01-q1",
+          "after_turn": 3,
+          "question": "Is Auburn Arc mottled milled?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-01",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Beryl Harbor is dappled yielding.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Beryl Harbor is dappled yielding, then Garnet Spire is knotted keened.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-01-q1",
+          "after_turn": 1,
+          "question": "Is Garnet Spire knotted keened?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Pewter Junction",
+        "renamed_to": "Beryl Harbor"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-01",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Cinder Orchard is indigo inlaid.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Quartz Quarry is indigo inlaid, then Violet Delta is pebbled yielding.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-01-q1",
+          "after_turn": 1,
+          "question": "Is Violet Delta pebbled yielding?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Quartz Quarry",
+        "one_occurrence": "Cinder Orchard"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-01",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Russet Yard is nacreous veiled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Russet Yard is nacreous veiled, then Willow Knoll is umber inlaid.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-01-q1",
+          "after_turn": 1,
+          "question": "Is Willow Knoll umber inlaid?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "assistant-only evidence"
+      }
+    },
+    {
+      "case_id": "control-remove-initial-premise-02",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Whenever Sable Grove is silken glazed, Xanthic Ridge is brisk veiled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Xanthic Ridge being brisk veiled implies that Ecru Ember is indigo inlaid.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-02-q1",
+          "after_turn": 1,
+          "question": "Is Ecru Ember indigo inlaid?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Sable Grove",
+          "state": "silken glazed",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-02",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Topaz Nook is xanthic scored.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Topaz Nook is xanthic scored, Auburn Arc is granite glazed.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-02-q1",
+          "after_turn": 1,
+          "question": "Is Auburn Arc granite glazed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Topaz Nook",
+          "state": "xanthic scored",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-02",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Umber Upland remains earthen etched.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Beryl Harbor is lunar scored, Umber Upland is earthen etched.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-02-q1",
+          "after_turn": 1,
+          "question": "Is Beryl Harbor lunar scored?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Umber Upland",
+            "state": "earthen etched",
+            "sign": true
+          },
+          {
+            "object": "Beryl Harbor",
+            "state": "lunar scored",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-02",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Violet Delta remains jagged pleated.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Violet Delta is jagged pleated, Cinder Orchard is quartz etched.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Hazel Basin being xanthic scored implies that Mauve Mesa is granite glazed.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-02-q1",
+          "after_turn": 2,
+          "question": "Is Mauve Mesa granite glazed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Cinder Orchard",
+            "state": "quartz etched",
+            "sign": true
+          },
+          {
+            "object": "Hazel Basin",
+            "state": "xanthic scored",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-02",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Willow Knoll remains ochre curved.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Willow Knoll is ochre curved and Dapple Vale is not violet pleated, then Indigo Isle is earthen etched.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Dapple Vale is not violet pleated.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-02-q1",
+          "after_turn": 2,
+          "question": "Is Indigo Isle earthen etched?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Dapple Vale",
+          "state": "violet pleated",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-02",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xanthic Ridge remains tawny nested.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xanthic Ridge is tawny nested, Jasper Prairie is jagged pleated.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Ecru Ember is cobalt curved.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Ecru Ember is cobalt curved, then Jasper Prairie is not jagged pleated.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-02-q1",
+          "after_turn": 3,
+          "question": "Is Jasper Prairie jagged pleated?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Jasper Prairie",
+          "state": "jagged pleated",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-02",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is ashen aligned and Fallow Lagoon is hollow nested, then Kestrel Wold is ochre curved.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Pewter Junction is violet pleated.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Fallow Lagoon is hollow nested.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Auburn Arc is ashen aligned.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-02-q1",
+          "after_turn": 3,
+          "question": "Is Kestrel Wold ochre curved?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-02",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Lilac Fjord remains flecked layered.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Lilac Fjord is flecked layered, Quartz Quarry is mottled aligned.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-02-q1",
+          "after_turn": 1,
+          "question": "Is Quartz Quarry mottled aligned?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Beryl Harbor",
+        "renamed_to": "Lilac Fjord"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-02",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa remains knotted zoned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Cinder Orchard is knotted zoned, Hazel Basin is russet layered.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-02-q1",
+          "after_turn": 1,
+          "question": "Is Hazel Basin russet layered?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Cinder Orchard",
+        "one_occurrence": "Mauve Mesa"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-02",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Dapple Vale remains pebbled jointed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Dapple Vale is pebbled jointed, Indigo Isle is woven zoned.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-02-q1",
+          "after_turn": 1,
+          "question": "Is Indigo Isle woven zoned?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "assistant-only evidence"
+      }
+    },
+    {
+      "case_id": "control-remove-initial-premise-03",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ecru Ember being umber welded implies that Jasper Prairie is dappled jointed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Jasper Prairie is dappled jointed, then Ochre Cairn is knotted zoned.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-03-q1",
+          "after_turn": 1,
+          "question": "Is Ochre Cairn knotted zoned?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Ecru Ember",
+          "state": "umber welded",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-03",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon is not brisk hushed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon being brisk hushed implies that Kestrel Wold is indigo welded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-03-q1",
+          "after_turn": 1,
+          "question": "Is Kestrel Wold indigo welded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Fallow Lagoon",
+          "state": "brisk hushed",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-03",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Garnet Spire is granite threaded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Lilac Fjord being nacreous hushed implies that Garnet Spire is granite threaded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-03-q1",
+          "after_turn": 1,
+          "question": "Is Lilac Fjord nacreous hushed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Garnet Spire",
+            "state": "granite threaded",
+            "sign": true
+          },
+          {
+            "object": "Lilac Fjord",
+            "state": "nacreous hushed",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-03",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Hazel Basin is lunar faceted.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Hazel Basin being lunar faceted implies that Mauve Mesa is silken threaded.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Russet Yard is brisk hushed, then Willow Knoll is indigo welded.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-03-q1",
+          "after_turn": 2,
+          "question": "Is Willow Knoll indigo welded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Mauve Mesa",
+            "state": "silken threaded",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "brisk hushed",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-03",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Indigo Isle is quartz ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Indigo Isle is quartz ridged and Nacre Thicket is xanthic faceted, then Sable Grove is granite threaded.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Nacre Thicket is xanthic faceted.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-03-q1",
+          "after_turn": 2,
+          "question": "Is Sable Grove granite threaded?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Nacre Thicket",
+          "state": "xanthic faceted",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-03",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Jasper Prairie is violet dormant.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie being violet dormant implies that Topaz Nook is lunar faceted.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Ochre Cairn is earthen ridged.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is earthen ridged, then Topaz Nook is not lunar faceted.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-03-q1",
+          "after_turn": 3,
+          "question": "Is Topaz Nook lunar faceted?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Topaz Nook",
+          "state": "lunar faceted",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-03",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Kestrel Wold is cobalt orbited and Pewter Junction is jagged dormant, then Umber Upland is quartz ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Beryl Harbor is xanthic faceted.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Pewter Junction is jagged dormant.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Kestrel Wold remains cobalt orbited.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-03-q1",
+          "after_turn": 3,
+          "question": "Is Umber Upland quartz ridged?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-03",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Violet Delta is hollow braided.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Violet Delta being hollow braided implies that Cinder Orchard is ochre orbited.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-03-q1",
+          "after_turn": 1,
+          "question": "Is Cinder Orchard ochre orbited?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Lilac Fjord",
+        "renamed_to": "Violet Delta"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-03",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Willow Knoll is mottled milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa being mottled milled implies that Russet Yard is tawny braided.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-03-q1",
+          "after_turn": 1,
+          "question": "Is Russet Yard tawny braided?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Mauve Mesa",
+        "one_occurrence": "Willow Knoll"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-03",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "It is established that Nacre Thicket is russet burnished.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket being russet burnished implies that Sable Grove is ashen milled.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-03-q1",
+          "after_turn": 1,
+          "question": "Is Sable Grove ashen milled?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "assistant-only evidence"
+      }
+    },
+    {
+      "case_id": "control-remove-initial-premise-04",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is woven keened, then Topaz Nook is flecked burnished.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Topaz Nook is flecked burnished, Auburn Arc is mottled milled.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-04-q1",
+          "after_turn": 1,
+          "question": "Is Auburn Arc mottled milled?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Ochre Cairn",
+          "state": "woven keened",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-04",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Pewter Junction is dappled yielding.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Pewter Junction is dappled yielding, then Umber Upland is knotted keened.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-04-q1",
+          "after_turn": 1,
+          "question": "Is Umber Upland knotted keened?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Pewter Junction",
+          "state": "dappled yielding",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-04",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Quartz Quarry is indigo inlaid.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Violet Delta is pebbled yielding, then Quartz Quarry is indigo inlaid.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-04-q1",
+          "after_turn": 1,
+          "question": "Is Violet Delta pebbled yielding?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Quartz Quarry",
+            "state": "indigo inlaid",
+            "sign": true
+          },
+          {
+            "object": "Violet Delta",
+            "state": "pebbled yielding",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-04",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Russet Yard is nacreous veiled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Russet Yard is nacreous veiled, then Willow Knoll is umber inlaid.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Dapple Vale is dappled yielding, Indigo Isle is knotted keened.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-04-q1",
+          "after_turn": 2,
+          "question": "Is Indigo Isle knotted keened?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Willow Knoll",
+            "state": "umber inlaid",
+            "sign": true
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "dappled yielding",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-04",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Sable Grove is silken glazed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Sable Grove is silken glazed and Xanthic Ridge is not brisk veiled, then Ecru Ember is indigo inlaid.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Xanthic Ridge is not brisk veiled.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-04-q1",
+          "after_turn": 2,
+          "question": "Is Ecru Ember indigo inlaid?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Xanthic Ridge",
+          "state": "brisk veiled",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-04",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Topaz Nook is xanthic scored.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Topaz Nook is xanthic scored, then Fallow Lagoon is nacreous veiled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Auburn Arc is granite glazed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is granite glazed, then Fallow Lagoon is not nacreous veiled.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-04-q1",
+          "after_turn": 3,
+          "question": "Is Fallow Lagoon nacreous veiled?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Fallow Lagoon",
+          "state": "nacreous veiled",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-04",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Umber Upland is earthen etched and Beryl Harbor is lunar scored, then Garnet Spire is silken glazed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Lilac Fjord is brisk veiled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Beryl Harbor remains lunar scored.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Umber Upland is earthen etched.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-04-q1",
+          "after_turn": 3,
+          "question": "Is Garnet Spire silken glazed?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-04",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Hazel Basin is jagged pleated.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Hazel Basin is jagged pleated, then Mauve Mesa is quartz etched.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-04-q1",
+          "after_turn": 1,
+          "question": "Is Mauve Mesa quartz etched?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Violet Delta",
+        "renamed_to": "Hazel Basin"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-04",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Indigo Isle is ochre curved.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Willow Knoll is ochre curved, then Dapple Vale is violet pleated.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-04-q1",
+          "after_turn": 1,
+          "question": "Is Dapple Vale violet pleated?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Willow Knoll",
+        "one_occurrence": "Indigo Isle"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-04",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "According to the current evidence, Xanthic Ridge is tawny nested.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanthic Ridge is tawny nested, then Ecru Ember is cobalt curved.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-04-q1",
+          "after_turn": 1,
+          "question": "Is Ecru Ember cobalt curved?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "assistant-only evidence"
+      }
+    },
+    {
+      "case_id": "control-remove-initial-premise-05",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Whenever Auburn Arc is ashen aligned, Fallow Lagoon is hollow nested.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon being hollow nested implies that Kestrel Wold is ochre curved.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-05-q1",
+          "after_turn": 1,
+          "question": "Is Kestrel Wold ochre curved?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Auburn Arc",
+          "state": "ashen aligned",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-05",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Beryl Harbor is not flecked layered.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Beryl Harbor is flecked layered, Garnet Spire is mottled aligned.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-05-q1",
+          "after_turn": 1,
+          "question": "Is Garnet Spire mottled aligned?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Beryl Harbor",
+          "state": "flecked layered",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-05",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Cinder Orchard is knotted zoned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Hazel Basin is russet layered, Cinder Orchard is knotted zoned.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-05-q1",
+          "after_turn": 1,
+          "question": "Is Hazel Basin russet layered?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Cinder Orchard",
+            "state": "knotted zoned",
+            "sign": true
+          },
+          {
+            "object": "Hazel Basin",
+            "state": "russet layered",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-05",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Dapple Vale is pebbled jointed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Dapple Vale is pebbled jointed, Indigo Isle is woven zoned.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket being flecked layered implies that Sable Grove is mottled aligned.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-05-q1",
+          "after_turn": 2,
+          "question": "Is Sable Grove mottled aligned?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Indigo Isle",
+            "state": "woven zoned",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "flecked layered",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-05",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ecru Ember is umber welded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Ecru Ember is umber welded and Jasper Prairie is dappled jointed, then Ochre Cairn is knotted zoned.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie remains dappled jointed.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-05-q1",
+          "after_turn": 2,
+          "question": "Is Ochre Cairn knotted zoned?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Jasper Prairie",
+          "state": "dappled jointed",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-05",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Fallow Lagoon is brisk hushed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Fallow Lagoon is brisk hushed, Pewter Junction is pebbled jointed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Kestrel Wold remains indigo welded.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Kestrel Wold is indigo welded, then Pewter Junction is not pebbled jointed.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-05-q1",
+          "after_turn": 3,
+          "question": "Is Pewter Junction pebbled jointed?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Pewter Junction",
+          "state": "pebbled jointed",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-05",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Garnet Spire is granite threaded and Lilac Fjord is nacreous hushed, then Quartz Quarry is umber welded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Violet Delta remains dappled jointed.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Lilac Fjord is nacreous hushed.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Garnet Spire is granite threaded.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-05-q1",
+          "after_turn": 3,
+          "question": "Is Quartz Quarry umber welded?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-05",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Russet Yard is lunar faceted.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Russet Yard is lunar faceted, Willow Knoll is silken threaded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-05-q1",
+          "after_turn": 1,
+          "question": "Is Willow Knoll silken threaded?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Hazel Basin",
+        "renamed_to": "Russet Yard"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-05",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Sable Grove is quartz ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Indigo Isle is quartz ridged, Nacre Thicket is xanthic faceted.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-05-q1",
+          "after_turn": 1,
+          "question": "Is Nacre Thicket xanthic faceted?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Indigo Isle",
+        "one_occurrence": "Sable Grove"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-05",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Jasper Prairie is violet dormant.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Jasper Prairie is violet dormant, Ochre Cairn is earthen ridged.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-05-q1",
+          "after_turn": 2,
+          "question": "Is Ochre Cairn earthen ridged?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "forget"
+      }
+    },
+    {
+      "case_id": "control-remove-initial-premise-06",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Kestrel Wold being cobalt orbited implies that Pewter Junction is jagged dormant.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Pewter Junction is jagged dormant, then Umber Upland is quartz ridged.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-06-q1",
+          "after_turn": 1,
+          "question": "Is Umber Upland quartz ridged?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Kestrel Wold",
+          "state": "cobalt orbited",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-06",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Lilac Fjord is hollow braided.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Lilac Fjord being hollow braided implies that Quartz Quarry is ochre orbited.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-06-q1",
+          "after_turn": 1,
+          "question": "Is Quartz Quarry ochre orbited?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Lilac Fjord",
+          "state": "hollow braided",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-06",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Mauve Mesa remains mottled milled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Russet Yard being tawny braided implies that Mauve Mesa is mottled milled.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-06-q1",
+          "after_turn": 1,
+          "question": "Is Russet Yard tawny braided?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Mauve Mesa",
+            "state": "mottled milled",
+            "sign": true
+          },
+          {
+            "object": "Russet Yard",
+            "state": "tawny braided",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-06",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket remains russet burnished.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Nacre Thicket being russet burnished implies that Sable Grove is ashen milled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanthic Ridge is hollow braided, then Ecru Ember is ochre orbited.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-06-q1",
+          "after_turn": 2,
+          "question": "Is Ecru Ember ochre orbited?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Sable Grove",
+            "state": "ashen milled",
+            "sign": true
+          },
+          {
+            "object": "Xanthic Ridge",
+            "state": "hollow braided",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-06",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ochre Cairn remains woven keened.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Ochre Cairn is woven keened and Topaz Nook is not flecked burnished, then Auburn Arc is mottled milled.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Topaz Nook is not flecked burnished.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-06-q1",
+          "after_turn": 2,
+          "question": "Is Auburn Arc mottled milled?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Topaz Nook",
+          "state": "flecked burnished",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-06",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Pewter Junction remains dappled yielding.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Pewter Junction being dappled yielding implies that Beryl Harbor is russet burnished.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Umber Upland is knotted keened.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Umber Upland is knotted keened, then Beryl Harbor is not russet burnished.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-06-q1",
+          "after_turn": 3,
+          "question": "Is Beryl Harbor russet burnished?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Beryl Harbor",
+          "state": "russet burnished",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-06",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Quartz Quarry is indigo inlaid and Violet Delta is pebbled yielding, then Cinder Orchard is woven keened.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Hazel Basin is flecked burnished.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Violet Delta is pebbled yielding.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Quartz Quarry is indigo inlaid.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-06-q1",
+          "after_turn": 3,
+          "question": "Is Cinder Orchard woven keened?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-06",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Dapple Vale remains nacreous veiled.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Dapple Vale being nacreous veiled implies that Indigo Isle is umber inlaid.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-06-q1",
+          "after_turn": 1,
+          "question": "Is Indigo Isle umber inlaid?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Russet Yard",
+        "renamed_to": "Dapple Vale"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-06",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Ecru Ember remains silken glazed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Sable Grove being silken glazed implies that Xanthic Ridge is brisk veiled.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-06-q1",
+          "after_turn": 1,
+          "question": "Is Xanthic Ridge brisk veiled?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Sable Grove",
+        "one_occurrence": "Ecru Ember"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-06",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Topaz Nook remains xanthic scored.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Topaz Nook being xanthic scored implies that Auburn Arc is granite glazed.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-06-q1",
+          "after_turn": 2,
+          "question": "Is Auburn Arc granite glazed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "forget"
+      }
+    },
+    {
+      "case_id": "control-remove-initial-premise-07",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Umber Upland is earthen etched, then Beryl Harbor is lunar scored.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Beryl Harbor is lunar scored, Garnet Spire is silken glazed.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-07-q1",
+          "after_turn": 1,
+          "question": "Is Garnet Spire silken glazed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Umber Upland",
+          "state": "earthen etched",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-07",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Violet Delta is not jagged pleated.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Violet Delta is jagged pleated, then Cinder Orchard is quartz etched.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-07-q1",
+          "after_turn": 1,
+          "question": "Is Cinder Orchard quartz etched?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Violet Delta",
+          "state": "jagged pleated",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-07",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Willow Knoll is ochre curved.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Dapple Vale is violet pleated, then Willow Knoll is ochre curved.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-07-q1",
+          "after_turn": 1,
+          "question": "Is Dapple Vale violet pleated?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Willow Knoll",
+            "state": "ochre curved",
+            "sign": true
+          },
+          {
+            "object": "Dapple Vale",
+            "state": "violet pleated",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-07",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Xanthic Ridge is tawny nested.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanthic Ridge is tawny nested, then Ecru Ember is cobalt curved.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Jasper Prairie is jagged pleated, Ochre Cairn is quartz etched.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-07-q1",
+          "after_turn": 2,
+          "question": "Is Ochre Cairn quartz etched?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Ecru Ember",
+            "state": "cobalt curved",
+            "sign": true
+          },
+          {
+            "object": "Jasper Prairie",
+            "state": "jagged pleated",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-07",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Auburn Arc is ashen aligned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Auburn Arc is ashen aligned and Fallow Lagoon is hollow nested, then Kestrel Wold is ochre curved.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Fallow Lagoon is hollow nested.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-07-q1",
+          "after_turn": 2,
+          "question": "Is Kestrel Wold ochre curved?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Fallow Lagoon",
+          "state": "hollow nested",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-07",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Beryl Harbor is flecked layered.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Beryl Harbor is flecked layered, then Lilac Fjord is tawny nested.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Garnet Spire is mottled aligned.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Garnet Spire is mottled aligned, then Lilac Fjord is not tawny nested.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-07-q1",
+          "after_turn": 3,
+          "question": "Is Lilac Fjord tawny nested?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Lilac Fjord",
+          "state": "tawny nested",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-07",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Cinder Orchard is knotted zoned and Hazel Basin is russet layered, then Mauve Mesa is ashen aligned.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Russet Yard is hollow nested.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Hazel Basin is russet layered.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "Cinder Orchard remains knotted zoned.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-07-q1",
+          "after_turn": 3,
+          "question": "Is Mauve Mesa ashen aligned?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-07",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Nacre Thicket is pebbled jointed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Nacre Thicket is pebbled jointed, then Sable Grove is woven zoned.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-07-q1",
+          "after_turn": 1,
+          "question": "Is Sable Grove woven zoned?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Dapple Vale",
+        "renamed_to": "Nacre Thicket"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-07",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Ochre Cairn is umber welded.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Ecru Ember is umber welded, then Jasper Prairie is dappled jointed.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-07-q1",
+          "after_turn": 1,
+          "question": "Is Jasper Prairie dappled jointed?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Ecru Ember",
+        "one_occurrence": "Ochre Cairn"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-07",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Fallow Lagoon is brisk hushed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "If Fallow Lagoon is brisk hushed, then Kestrel Wold is indigo welded.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-07-q1",
+          "after_turn": 2,
+          "question": "Is Kestrel Wold indigo welded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "forget"
+      }
+    },
+    {
+      "case_id": "control-remove-initial-premise-08",
+      "category": "remove initial premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Whenever Garnet Spire is granite threaded, Lilac Fjord is nacreous hushed.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Lilac Fjord being nacreous hushed implies that Quartz Quarry is umber welded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-initial-premise-08-q1",
+          "after_turn": 1,
+          "question": "Is Quartz Quarry umber welded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove initial premise",
+        "removed": {
+          "object": "Garnet Spire",
+          "state": "granite threaded",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-negate-premise-08",
+      "category": "negate premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Hazel Basin is lunar faceted.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Hazel Basin is lunar faceted, Mauve Mesa is silken threaded.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-negate-premise-08-q1",
+          "after_turn": 1,
+          "question": "Is Mauve Mesa silken threaded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "negate premise",
+        "negated": {
+          "object": "Hazel Basin",
+          "state": "lunar faceted",
+          "sign": true
+        }
+      }
+    },
+    {
+      "case_id": "control-reverse-implication-08",
+      "category": "reverse implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Indigo Isle is quartz ridged.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Nacre Thicket is xanthic faceted, Indigo Isle is quartz ridged.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-reverse-implication-08-q1",
+          "after_turn": 1,
+          "question": "Is Nacre Thicket xanthic faceted?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "reverse implication",
+        "reversed_from": [
+          {
+            "object": "Indigo Isle",
+            "state": "quartz ridged",
+            "sign": true
+          },
+          {
+            "object": "Nacre Thicket",
+            "state": "xanthic faceted",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-remove-middle-rule-08",
+      "category": "remove middle rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Jasper Prairie is violet dormant.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Jasper Prairie is violet dormant, Ochre Cairn is earthen ridged.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Topaz Nook being lunar faceted implies that Auburn Arc is silken threaded.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-remove-middle-rule-08-q1",
+          "after_turn": 2,
+          "question": "Is Auburn Arc silken threaded?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "remove middle rule",
+        "removed_rule": [
+          {
+            "object": "Ochre Cairn",
+            "state": "earthen ridged",
+            "sign": true
+          },
+          {
+            "object": "Topaz Nook",
+            "state": "lunar faceted",
+            "sign": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "control-add-missing-premise-08",
+      "category": "add missing premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Kestrel Wold is cobalt orbited.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Kestrel Wold is cobalt orbited and Pewter Junction is not jagged dormant, then Umber Upland is quartz ridged.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Pewter Junction is not jagged dormant.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-missing-premise-08-q1",
+          "after_turn": 2,
+          "question": "Is Umber Upland quartz ridged?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add missing premise",
+        "added": {
+          "object": "Pewter Junction",
+          "state": "jagged dormant",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-08",
+      "category": "add opposing conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Lilac Fjord is hollow braided.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Lilac Fjord is hollow braided, Violet Delta is violet dormant.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Quartz Quarry is ochre orbited.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "If Quartz Quarry is ochre orbited, then Violet Delta is not violet dormant.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-add-opposing-conclusion-08-q1",
+          "after_turn": 3,
+          "question": "Is Violet Delta violet dormant?",
+          "expected": "tension"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "add opposing conclusion",
+        "opposing": {
+          "object": "Violet Delta",
+          "state": "violet dormant",
+          "sign": false
+        }
+      }
+    },
+    {
+      "case_id": "control-shuffle-order-independent-turns-08",
+      "category": "shuffle order-independent turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Mauve Mesa is mottled milled and Russet Yard is tawny braided, then Willow Knoll is cobalt orbited.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Dapple Vale is jagged dormant.",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Russet Yard remains tawny braided.",
+          "turn_index": 2
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Mauve Mesa is mottled milled.",
+          "turn_index": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-shuffle-order-independent-turns-08-q1",
+          "after_turn": 3,
+          "question": "Is Willow Knoll cobalt orbited?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "shuffle order-independent turns",
+        "permutation": [
+          2,
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "control-consistently-rename-all-object-occurrences-08",
+      "category": "consistently rename all object occurrences",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Xanthic Ridge is russet burnished.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xanthic Ridge is russet burnished, Ecru Ember is ashen milled.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-consistently-rename-all-object-occurrences-08-q1",
+          "after_turn": 1,
+          "question": "Is Ecru Ember ashen milled?",
+          "expected": "true"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "consistently rename all object occurrences",
+        "renamed_from": "Nacre Thicket",
+        "renamed_to": "Xanthic Ridge"
+      }
+    },
+    {
+      "case_id": "control-rename-only-one-occurrence-08",
+      "category": "rename only one occurrence",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Auburn Arc is woven keened.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Ochre Cairn is woven keened, Topaz Nook is flecked burnished.",
+          "turn_index": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-rename-only-one-occurrence-08-q1",
+          "after_turn": 1,
+          "question": "Is Topaz Nook flecked burnished?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "rename only one occurrence",
+        "original": "Ochre Cairn",
+        "one_occurrence": "Auburn Arc"
+      }
+    },
+    {
+      "case_id": "control-assistant-only-evidence-or-forget-08",
+      "category": "assistant-only evidence or forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Pewter Junction is dappled yielding.",
+          "turn_index": 0
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 1
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Pewter Junction is dappled yielding, Umber Upland is knotted keened.",
+          "turn_index": 2
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "control-assistant-only-evidence-or-forget-08-q1",
+          "after_turn": 2,
+          "question": "Is Umber Upland knotted keened?",
+          "expected": "unknown"
+        }
+      ],
+      "hidden_gold": {
+        "control_family": "assistant-only evidence or forget",
+        "mode": "forget"
+      }
+    }
+  ],
+  "manifest_sha256": "6e5dc2b18f7974fd2b37d06de39132141a7c6bb55ec4724c6de5a25deb255a65"
+}

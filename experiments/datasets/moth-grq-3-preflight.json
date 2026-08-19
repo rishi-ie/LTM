@@ -1,0 +1,1625 @@
+{
+  "cases": [
+    {
+      "case_id": "direct-0",
+      "category": "direct",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Project Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "one-hop-0",
+      "category": "one-hop",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved, then Release Public0 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-hop-0",
+      "category": "two-to-four-hop",
+      "checkpoints": [
+        {
+          "after_turn": 3,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public0 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved, then Release Public0 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "If Release Public0 is ready, then Service Mid0 is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Service Mid0 is active, then Service Public0 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "deep-0",
+      "category": "five-to-eight-hop",
+      "checkpoints": [
+        {
+          "after_turn": 7,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Project Deep0H active?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Deep0A is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0A is active, then Project Deep0B is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0B is active, then Project Deep0C is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0C is active, then Project Deep0D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0D is active, then Project Deep0E is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0E is active, then Project Deep0F is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0F is active, then Project Deep0G is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0G is active, then Project Deep0H is active."
+        }
+      ]
+    },
+    {
+      "case_id": "conjunction-0",
+      "category": "conjunction",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "Test Public0 is passing."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved and Test Public0 is passing, then Release Public0 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "signed-0",
+      "category": "signed-rule",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "false",
+          "question": "Is Release Public0 delayed?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is not blocked."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is not blocked, then Release Public0 is not delayed."
+        }
+      ]
+    },
+    {
+      "case_id": "tension-0",
+      "category": "tension",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "tension",
+          "question": "Is Service Public0 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public0 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public0 is not available."
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-0",
+      "category": "missing-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        }
+      ]
+    },
+    {
+      "case_id": "checkpoint-0",
+      "category": "checkpoint",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "before-rule",
+          "expected": "unknown",
+          "question": "Is Release Public0 ready?"
+        },
+        {
+          "after_turn": 1,
+          "checkpoint_id": "after-rule",
+          "expected": "true",
+          "question": "Is Release Public0 ready?"
+        },
+        {
+          "after_turn": 2,
+          "checkpoint_id": "after-opposition",
+          "expected": "tension",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved, then Release Public0 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "Release Public0 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "session-0",
+      "category": "session",
+      "checkpoints": [
+        {
+          "after_turn": 3,
+          "checkpoint_id": "assistant-isolation",
+          "expected": "unknown",
+          "question": "Is Service Public0 available?"
+        },
+        {
+          "after_turn": 3,
+          "checkpoint_id": "valid-local",
+          "expected": "true",
+          "question": "Is Service Public0 stable?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Service Public0 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Hello."
+        },
+        {
+          "session_id": "other",
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public0 remains stable."
+        }
+      ]
+    },
+    {
+      "case_id": "direct-1",
+      "category": "direct",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "false",
+          "question": "Is Project Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "one-hop-1",
+      "category": "one-hop",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved, then Release Public1 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-hop-1",
+      "category": "two-to-four-hop",
+      "checkpoints": [
+        {
+          "after_turn": 3,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public1 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved, then Release Public1 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "If Release Public1 is ready, then Service Mid1 is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Service Mid1 is active, then Service Public1 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "deep-1",
+      "category": "five-to-eight-hop",
+      "checkpoints": [
+        {
+          "after_turn": 7,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Project Deep1H active?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Deep1A is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1A is active, then Project Deep1B is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1B is active, then Project Deep1C is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1C is active, then Project Deep1D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1D is active, then Project Deep1E is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1E is active, then Project Deep1F is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1F is active, then Project Deep1G is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1G is active, then Project Deep1H is active."
+        }
+      ]
+    },
+    {
+      "case_id": "conjunction-1",
+      "category": "conjunction",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "Test Public1 is passing."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved and Test Public1 is passing, then Release Public1 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "signed-1",
+      "category": "signed-rule",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "false",
+          "question": "Is Release Public1 delayed?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is not blocked."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is not blocked, then Release Public1 is not delayed."
+        }
+      ]
+    },
+    {
+      "case_id": "tension-1",
+      "category": "tension",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "tension",
+          "question": "Is Service Public1 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public1 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public1 is not available."
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-1",
+      "category": "missing-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        }
+      ]
+    },
+    {
+      "case_id": "checkpoint-1",
+      "category": "checkpoint",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "before-rule",
+          "expected": "unknown",
+          "question": "Is Release Public1 ready?"
+        },
+        {
+          "after_turn": 1,
+          "checkpoint_id": "after-rule",
+          "expected": "true",
+          "question": "Is Release Public1 ready?"
+        },
+        {
+          "after_turn": 2,
+          "checkpoint_id": "after-opposition",
+          "expected": "tension",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved, then Release Public1 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "Release Public1 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "session-1",
+      "category": "session",
+      "checkpoints": [
+        {
+          "after_turn": 3,
+          "checkpoint_id": "assistant-isolation",
+          "expected": "unknown",
+          "question": "Is Service Public1 available?"
+        },
+        {
+          "after_turn": 3,
+          "checkpoint_id": "valid-local",
+          "expected": "true",
+          "question": "Is Service Public1 stable?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Service Public1 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Hello."
+        },
+        {
+          "session_id": "other",
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public1 remains stable."
+        }
+      ]
+    },
+    {
+      "case_id": "direct-2",
+      "category": "direct",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Project Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "one-hop-2",
+      "category": "one-hop",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved, then Release Public2 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-hop-2",
+      "category": "two-to-four-hop",
+      "checkpoints": [
+        {
+          "after_turn": 3,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public2 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved, then Release Public2 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "If Release Public2 is ready, then Service Mid2 is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Service Mid2 is active, then Service Public2 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "deep-2",
+      "category": "five-to-eight-hop",
+      "checkpoints": [
+        {
+          "after_turn": 7,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Project Deep2H active?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Deep2A is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2A is active, then Project Deep2B is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2B is active, then Project Deep2C is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2C is active, then Project Deep2D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2D is active, then Project Deep2E is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2E is active, then Project Deep2F is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2F is active, then Project Deep2G is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2G is active, then Project Deep2H is active."
+        }
+      ]
+    },
+    {
+      "case_id": "conjunction-2",
+      "category": "conjunction",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "Test Public2 is passing."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved and Test Public2 is passing, then Release Public2 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "signed-2",
+      "category": "signed-rule",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "false",
+          "question": "Is Release Public2 delayed?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is not blocked."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is not blocked, then Release Public2 is not delayed."
+        }
+      ]
+    },
+    {
+      "case_id": "tension-2",
+      "category": "tension",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "tension",
+          "question": "Is Service Public2 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public2 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public2 is not available."
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-2",
+      "category": "missing-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        }
+      ]
+    },
+    {
+      "case_id": "checkpoint-2",
+      "category": "checkpoint",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "before-rule",
+          "expected": "unknown",
+          "question": "Is Release Public2 ready?"
+        },
+        {
+          "after_turn": 1,
+          "checkpoint_id": "after-rule",
+          "expected": "true",
+          "question": "Is Release Public2 ready?"
+        },
+        {
+          "after_turn": 2,
+          "checkpoint_id": "after-opposition",
+          "expected": "tension",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved, then Release Public2 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "Release Public2 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "session-2",
+      "category": "session",
+      "checkpoints": [
+        {
+          "after_turn": 3,
+          "checkpoint_id": "assistant-isolation",
+          "expected": "unknown",
+          "question": "Is Service Public2 available?"
+        },
+        {
+          "after_turn": 3,
+          "checkpoint_id": "valid-local",
+          "expected": "true",
+          "question": "Is Service Public2 stable?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Service Public2 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Hello."
+        },
+        {
+          "session_id": "other",
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public2 remains stable."
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "case_id": "direct-0-control",
+      "category": "negate-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "false",
+          "question": "Is Project Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "one-hop-0-control",
+      "category": "remove-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved, then Release Public0 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-hop-0-control",
+      "category": "remove-middle-rule",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Service Public0 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved, then Release Public0 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "If Service Mid0 is active, then Service Public0 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "deep-0-control",
+      "category": "reverse-rule",
+      "checkpoints": [
+        {
+          "after_turn": 7,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Project Deep0H active?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Deep0A is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0A is active, then Project Deep0B is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0B is active, then Project Deep0C is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0C is active, then Project Deep0D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0E is active, then Project Deep0D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0E is active, then Project Deep0F is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0F is active, then Project Deep0G is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep0G is active, then Project Deep0H is active."
+        }
+      ]
+    },
+    {
+      "case_id": "conjunction-0-control",
+      "category": "remove-conjunct",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved and Test Public0 is passing, then Release Public0 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "signed-0-control",
+      "category": "signed-premise-change",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public0 delayed?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is blocked."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is not blocked, then Release Public0 is not delayed."
+        }
+      ]
+    },
+    {
+      "case_id": "tension-0-control",
+      "category": "remove-opposition",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public0 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public0 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-0-control",
+      "category": "add-premise",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved, then Release Public0 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "checkpoint-0-control",
+      "category": "late-opposition",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "tension",
+          "question": "Is Release Public0 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public0 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public0 is approved, then Release Public0 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "Release Public0 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "session-0-control",
+      "category": "assistant-to-user",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public0 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public0 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public0 remains stable."
+        }
+      ]
+    },
+    {
+      "case_id": "direct-1-control",
+      "category": "negate-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Project Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "one-hop-1-control",
+      "category": "remove-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved, then Release Public1 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-hop-1-control",
+      "category": "remove-middle-rule",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Service Public1 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved, then Release Public1 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "If Service Mid1 is active, then Service Public1 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "deep-1-control",
+      "category": "reverse-rule",
+      "checkpoints": [
+        {
+          "after_turn": 7,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Project Deep1H active?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Deep1A is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1A is active, then Project Deep1B is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1B is active, then Project Deep1C is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1C is active, then Project Deep1D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1E is active, then Project Deep1D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1E is active, then Project Deep1F is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1F is active, then Project Deep1G is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep1G is active, then Project Deep1H is active."
+        }
+      ]
+    },
+    {
+      "case_id": "conjunction-1-control",
+      "category": "remove-conjunct",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved and Test Public1 is passing, then Release Public1 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "signed-1-control",
+      "category": "signed-premise-change",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public1 delayed?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is blocked."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is not blocked, then Release Public1 is not delayed."
+        }
+      ]
+    },
+    {
+      "case_id": "tension-1-control",
+      "category": "remove-opposition",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public1 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public1 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-1-control",
+      "category": "add-premise",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved, then Release Public1 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "checkpoint-1-control",
+      "category": "late-opposition",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "tension",
+          "question": "Is Release Public1 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public1 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public1 is approved, then Release Public1 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "Release Public1 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "session-1-control",
+      "category": "assistant-to-user",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public1 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public1 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public1 remains stable."
+        }
+      ]
+    },
+    {
+      "case_id": "direct-2-control",
+      "category": "negate-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "false",
+          "question": "Is Project Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "one-hop-2-control",
+      "category": "remove-premise",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved, then Release Public2 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-hop-2-control",
+      "category": "remove-middle-rule",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Service Public2 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved, then Release Public2 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "If Service Mid2 is active, then Service Public2 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "deep-2-control",
+      "category": "reverse-rule",
+      "checkpoints": [
+        {
+          "after_turn": 7,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Project Deep2H active?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Deep2A is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2A is active, then Project Deep2B is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2B is active, then Project Deep2C is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2C is active, then Project Deep2D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2E is active, then Project Deep2D is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2E is active, then Project Deep2F is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2F is active, then Project Deep2G is active."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Deep2G is active, then Project Deep2H is active."
+        }
+      ]
+    },
+    {
+      "case_id": "conjunction-2-control",
+      "category": "remove-conjunct",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved and Test Public2 is passing, then Release Public2 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "signed-2-control",
+      "category": "signed-premise-change",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "unknown",
+          "question": "Is Release Public2 delayed?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is blocked."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is not blocked, then Release Public2 is not delayed."
+        }
+      ]
+    },
+    {
+      "case_id": "tension-2-control",
+      "category": "remove-opposition",
+      "checkpoints": [
+        {
+          "after_turn": 0,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public2 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public2 is available."
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-2-control",
+      "category": "add-premise",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved, then Release Public2 is ready."
+        }
+      ]
+    },
+    {
+      "case_id": "checkpoint-2-control",
+      "category": "late-opposition",
+      "checkpoints": [
+        {
+          "after_turn": 2,
+          "checkpoint_id": "final",
+          "expected": "tension",
+          "question": "Is Release Public2 ready?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Project Public2 is approved."
+        },
+        {
+          "speaker": "user",
+          "text": "If Project Public2 is approved, then Release Public2 is ready."
+        },
+        {
+          "speaker": "user",
+          "text": "Release Public2 is not ready."
+        }
+      ]
+    },
+    {
+      "case_id": "session-2-control",
+      "category": "assistant-to-user",
+      "checkpoints": [
+        {
+          "after_turn": 1,
+          "checkpoint_id": "final",
+          "expected": "true",
+          "question": "Is Service Public2 available?"
+        }
+      ],
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Service Public2 is available."
+        },
+        {
+          "speaker": "user",
+          "text": "Service Public2 remains stable."
+        }
+      ]
+    }
+  ],
+  "lane": "preflight",
+  "revision": "moth-grq3-panel/1"
+}

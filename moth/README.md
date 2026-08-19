@@ -1,5 +1,15 @@
 # Moth
 
+Moth now ships side-by-side runtime commands:
+
+```text
+moth / moth-1.0   original software-review runtime
+moth-1.1          additive GRQ3 signed-proposition runtime
+```
+
+The default `moth` command remains 1.0. See `MOTH-RUNTIME-1.1.md` and `MOTH-1.1-CLI.md` for the
+version-pinned general-reasoning runtime.
+
 Moth is the bounded conversational runtime for Semantic-LTM Architecture 1.2. It compiles
 natural-language evidence into immutable, uncompressed contextual-token fields; grounds only
 registered runtime dimensions; sends every categorical decision candidate through unchanged
@@ -51,4 +61,3 @@ private free-form chain of thought.
 Moth v1 accepts only registered predicate and question constructions with explicit named objects.
 It does not resolve pronouns, aliases, implicit premises, arbitrary natural-language programs, or
 world knowledge. Moth remains experimental until a frozen `MOTH-Q1` blind qualification passes.
-

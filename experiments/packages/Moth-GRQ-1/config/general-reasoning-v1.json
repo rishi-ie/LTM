@@ -1,0 +1,20 @@
+{
+  "revision": "moth-grq-dimension/1",
+  "dimension_id": "general-reasoning-v1",
+  "description": "Signed propositions and acyclic one- or two-premise implications.",
+  "activation_threshold": 0.5,
+  "tension_threshold": 0.5,
+  "limits": {
+    "turns": 12,
+    "checkpoints": 3,
+    "statements": 16,
+    "objects": 12,
+    "states": 12,
+    "rules": 12,
+    "premises": 2,
+    "atoms": 128,
+    "factors": 256,
+    "depth": 8,
+    "sweeps": 64
+  }
+}

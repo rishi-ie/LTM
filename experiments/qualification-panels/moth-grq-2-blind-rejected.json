@@ -1,0 +1,4047 @@
+{
+  "revision": "moth-grq2-panel/1",
+  "lane": "blind",
+  "freeze_sha256": "765387696c7ce61b85dcd83306d95928f2e107cca01642c1bb5a1f6be85b9449",
+  "evaluator_identity": "independent-moth-grq2-evaluator-1",
+  "cases": [
+    {
+      "case_id": "blind-direct-01",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaaa is zaaa."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xaaa is zaaa?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-direct-02",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Xaab is zaab."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xaab being zaab?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-direct-03",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Xaac is zaac."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is Xaac zaac?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-direct-04",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaad is not zaad."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xaad is zaad?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-direct-05",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaae is zaae."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xaae being zaae?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-direct-06",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Xaaf is not zaaf."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is Xaaf zaaf?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-direct-07",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Xaag is zaag."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xaag is zaag?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-direct-08",
+      "category": "direct",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Xaah is zaah."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xaah being zaah?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-01",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaai is zaai."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaai is zaai, then Xaaj is zaaj."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaaj is zaaj?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-02",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaak is zaak."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaak is zaak, Xaal is zaal."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaal being zaal?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-03",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaam is zaam."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaam is zaam, then Xaan is not zaan."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xaan zaan?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-04",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaao is zaao."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaao is zaao, then Xaap is zaap."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaap is zaap?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-05",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaaq is zaaq."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaaq is zaaq, Xaar is zaar."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaar being zaar?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-06",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaas is zaas."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaas is zaas, then Xaat is not zaat."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xaat zaat?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-07",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaau is zaau."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaau is zaau, then Xaav is zaav."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaav is zaav?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-one-hop-08",
+      "category": "one-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaaw is zaaw."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaaw is zaaw, Xaax is zaax."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaax being zaax?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-01",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaay is zaay."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaay is zaay, then Xaaz is zaaz."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaaz is zaaz, Xaba is zaba."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaba is zaba?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-02",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xabb is zabb."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabb is zabb, then Xabc is zabc."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabc is zabc, Xabd is zabd."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabd is zabd, then Xabe is zabe."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 3,
+          "question": "What is the status of Xabe being zabe?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-03",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xabf is zabf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabf is zabf, then Xabg is zabg."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabg is zabg, Xabh is zabh."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabh is zabh, then Xabi is zabi."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabi is zabi, Xabj is zabj."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 4,
+          "question": "Is Xabj zabj?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-04",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xabk is zabk."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabk is zabk, then Xabl is zabl."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabl is zabl, Xabm is zabm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xabm is zabm?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-05",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xabn is zabn."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabn is zabn, then Xabo is zabo."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabo is zabo, Xabp is zabp."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabp is zabp, then Xabq is zabq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 3,
+          "question": "What is the status of Xabq being zabq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-06",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xabr is zabr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabr is zabr, then Xabs is zabs."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabs is zabs, Xabt is zabt."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabt is zabt, then Xabu is zabu."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabu is zabu, Xabv is zabv."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 4,
+          "question": "Is Xabv zabv?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-07",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xabw is zabw."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabw is zabw, then Xabx is zabx."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xabx is zabx, Xaby is zaby."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaby is zaby?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-two-to-four-hop-08",
+      "category": "two-to-four-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xabz is zabz."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xabz is zabz, then Xaca is zaca."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaca is zaca, Xacb is zacb."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacb is zacb, then Xacc is zacc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 3,
+          "question": "What is the status of Xacc being zacc?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-01",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xacd is zacd."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacd is zacd, then Xace is zace."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xace is zace, Xacf is zacf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacf is zacf, then Xacg is zacg."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xacg is zacg, Xach is zach."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xach is zach, then Xaci is zaci."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 5,
+          "question": "Is it established that Xaci is zaci?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-02",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xacj is zacj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacj is zacj, then Xack is zack."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xack is zack, Xacl is zacl."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacl is zacl, then Xacm is zacm."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xacm is zacm, Xacn is zacn."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacn is zacn, then Xaco is zaco."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaco is zaco, Xacp is zacp."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 6,
+          "question": "What is the status of Xacp being zacp?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-03",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xacq is zacq."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacq is zacq, then Xacr is zacr."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xacr is zacr, Xacs is zacs."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacs is zacs, then Xact is zact."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xact is zact, Xacu is zacu."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacu is zacu, then Xacv is zacv."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xacv is zacv, Xacw is zacw."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacw is zacw, then Xacx is zacx."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 7,
+          "question": "Is Xacx zacx?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-04",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xacy is zacy."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xacy is zacy, then Xacz is zacz."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xacz is zacz, Xada is zada."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xada is zada, then Xadb is zadb."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadb is zadb, Xadc is zadc."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadc is zadc, then Xadd is zadd."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadd is zadd, Xade is zade."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xade is zade, then Xadf is zadf."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadf is zadf, Xadg is zadg."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 8,
+          "question": "Is it established that Xadg is zadg?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-05",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xadh is zadh."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadh is zadh, then Xadi is zadi."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadi is zadi, Xadj is zadj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadj is zadj, then Xadk is zadk."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadk is zadk, Xadl is zadl."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadl is zadl, then Xadm is zadm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 5,
+          "question": "What is the status of Xadm being zadm?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-06",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xadn is zadn."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadn is zadn, then Xado is zado."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xado is zado, Xadp is zadp."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadp is zadp, then Xadq is zadq."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadq is zadq, Xadr is zadr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadr is zadr, then Xads is zads."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xads is zads, Xadt is zadt."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 6,
+          "question": "Is Xadt zadt?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-07",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xadu is zadu."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadu is zadu, then Xadv is zadv."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadv is zadv, Xadw is zadw."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xadw is zadw, then Xadx is zadx."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadx is zadx, Xady is zady."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xady is zady, then Xadz is zadz."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xadz is zadz, Xaea is zaea."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaea is zaea, then Xaeb is zaeb."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 7,
+          "question": "Is it established that Xaeb is zaeb?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-five-to-eight-hop-08",
+      "category": "five-to-eight-hop",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaec is zaec."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaec is zaec, then Xaed is zaed."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaed is zaed, Xaee is zaee."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaee is zaee, then Xaef is zaef."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaef is zaef, Xaeg is zaeg."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaeg is zaeg, then Xaeh is zaeh."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaeh is zaeh, Xaei is zaei."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaei is zaei, then Xaej is zaej."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaej is zaej, Xaek is zaek."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 8,
+          "question": "What is the status of Xaek being zaek?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-01",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xael is zael."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaem is zaem."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xael is zael and Xaem is zaem, then Xaen is zaen."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaen is zaen?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-02",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaeo is zaeo."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaep is zaep."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaeo is zaeo and Xaep is zaep, then Xaeq is zaeq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaeq being zaeq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-03",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaer is zaer."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaes is zaes."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaer is zaer and Xaes is zaes, then Xaet is zaet."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xaet zaet?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-04",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaeu is zaeu."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaev is zaev."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaeu is zaeu and Xaev is zaev, then Xaew is zaew."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaew is zaew?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-05",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaex is zaex."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaex is zaex and Xaey is zaey, then Xaez is zaez."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaez being zaez?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-06",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafa is zafa."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafa is zafa and Xafb is zafb, then Xafc is zafc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xafc zafc?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-07",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafd is zafd."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafd is zafd and Xafe is zafe, then Xaff is zaff."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaff is zaff?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-conjunction-08",
+      "category": "conjunction",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafg is zafg."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafg is zafg and Xafh is zafh, then Xafi is zafi."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xafi being zafi?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-01",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafj is zafj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafj is zafj, then Xafk is not zafk."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xafk is zafk?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-02",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafl is not zafl."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafl is not zafl, then Xafm is not zafm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xafm being zafm?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-03",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafn is zafn."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafn is zafn, then Xafo is zafo."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xafo zafo?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-04",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafp is not zafp."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafp is not zafp, then Xafq is not zafq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xafq is zafq?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-05",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafr is zafr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafr is zafr, then Xafs is not zafs."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xafs being zafs?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-06",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaft is not zaft."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaft is not zaft, then Xafu is zafu."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xafu zafu?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-07",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafv is zafv."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafv is zafv, then Xafw is not zafw."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xafw is zafw?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-signed-08",
+      "category": "signed",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafx is not zafx."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xafx is not zafx, then Xafy is not zafy."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xafy being zafy?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-01",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xafz is zafz."
+        },
+        {
+          "speaker": "user",
+          "text": "Xafz is not zafz."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xafz is zafz?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-02",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaga is zaga."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaga is not zaga."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaga being zaga?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-03",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagb is zagb."
+        },
+        {
+          "speaker": "user",
+          "text": "Xagb is not zagb."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xagb zagb?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-04",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagc is zagc."
+        },
+        {
+          "speaker": "user",
+          "text": "Xagc is not zagc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xagc is zagc?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-05",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagd is zagd."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagd is zagd, then Xage is zage."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagd is zagd, then Xage is not zage."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xage being zage?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-06",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagf is zagf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagf is zagf, then Xagg is zagg."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagf is zagf, then Xagg is not zagg."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xagg zagg?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-07",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagh is zagh."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagh is zagh, then Xagi is zagi."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagh is zagh, then Xagi is not zagi."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xagi is zagi?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-tension-08",
+      "category": "tension",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagj is zagj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagj is zagj, then Xagk is zagk."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagj is zagj, then Xagk is not zagk."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xagk being zagk?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-01",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xagl is zagl, then Xagm is zagm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xagm is zagm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-02",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagn is zagn."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xago is zago, then Xagp is zagp."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xagp being zagp?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-03",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xagq is zagq, then Xagr is zagr."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is Xagr zagr?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-04",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xags is zags."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagt is zagt, then Xagu is zagu."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xagu is zagu?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-05",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xagv is zagv, then Xagw is zagw."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xagw being zagw?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-06",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xagx is zagx."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xagy is zagy, then Xagz is zagz."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xagz zagz?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-07",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xaha is zaha, then Xahb is zahb."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xahb is zahb?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-missing-premise-08",
+      "category": "missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xahc is zahc."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahd is zahd, then Xahe is zahe."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xahe being zahe?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-01",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xahf is zahf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahf is zahf, then Xahg is zahg."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahg is zahg, then Xahh is zahh."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xahg is zahg?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xahg being zahg?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "Is Xahh zahh?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-02",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xahi is zahi."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahi is zahi, then Xahj is zahj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahj is zahj, then Xahk is zahk."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xahj being zahj?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "Is Xahj zahj?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xahk is zahk?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-03",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xahl is zahl."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahl is zahl, then Xahm is zahm."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahm is zahm, then Xahn is zahn."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is Xahm zahm?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xahm is zahm?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xahn being zahn?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-04",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaho is zaho."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaho is zaho, then Xahp is zahp."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahp is zahp, then Xahq is zahq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xahp is zahp?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xahp being zahp?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "Is Xahq zahq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-05",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xahr is zahr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahr is zahr, then Xahs is zahs."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahs is zahs, then Xaht is zaht."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xahs being zahs?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "Is Xahs zahs?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaht is zaht?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-06",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xahu is zahu."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahu is zahu, then Xahv is zahv."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahv is zahv, then Xahw is zahw."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is Xahv zahv?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xahv is zahv?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xahw being zahw?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-07",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xahx is zahx."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahx is zahx, then Xahy is zahy."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xahy is zahy, then Xahz is zahz."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xahy is zahy?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xahy being zahy?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "Is Xahz zahz?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-checkpoint-08",
+      "category": "checkpoint",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaia is zaia."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaia is zaia, then Xaib is zaib."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaib is zaib, then Xaic is zaic."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xaib being zaib?",
+          "expected": "unknown"
+        },
+        {
+          "turn_index": 1,
+          "question": "Is Xaib zaib?",
+          "expected": "true"
+        },
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaic is zaic?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-01",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaid is zaid."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaie is zaie."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaie is zaie, then Xaif is zaif."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaif is zaif?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-02",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaig is zaig."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaih is zaih."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaih is zaih, then Xaii is zaii."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaii being zaii?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-03",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaij is zaij."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaik is zaik."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaik is zaik, then Xail is zail."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xail zail?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-04",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaim is zaim."
+        },
+        {
+          "speaker": "user",
+          "text": "Xain is zain."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xain is zain, then Xaio is zaio."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaio is zaio?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-05",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaip is zaip."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaiq is zaiq."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaiq is zaiq, then Xair is zair."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xair being zair?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-06",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xais is zais."
+        },
+        {
+          "speaker": "user",
+          "text": "Xait is zait."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xait is zait, then Xaiu is zaiu."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xaiu zaiu?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-07",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaiv is zaiv."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaiw is zaiw."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaiw is zaiw, then Xaix is zaix."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaix is zaix?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "blind-session-08",
+      "category": "session",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaiy is zaiy."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaiz is zaiz."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaiz is zaiz, then Xaja is zaja."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaja being zaja?",
+          "expected": "true"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "case_id": "control-remove-initial-premise-01",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajb is zajb, then Xajc is zajc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xajc is zajc?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-02",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajd is zajd, then Xaje is zaje."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xaje being zaje?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-03",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajf is zajf, then Xajg is zajg."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is Xajg zajg?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-04",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajh is zajh, then Xaji is zaji."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xaji is zaji?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-05",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajj is zajj, then Xajk is zajk."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xajk being zajk?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-06",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajl is zajl, then Xajm is zajm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is Xajm zajm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-07",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajn is zajn, then Xajo is zajo."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "Is it established that Xajo is zajo?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-08",
+      "category": "remove-initial-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xajp is zajp, then Xajq is zajq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 0,
+          "question": "What is the status of Xajq being zajq?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-01",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xajr is not zajr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xajr is zajr, then Xajs is zajs."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xajs is zajs?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-02",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xajt is not zajt."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xajt is zajt, then Xaju is zaju."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaju being zaju?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-03",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xajv is not zajv."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xajv is zajv, then Xajw is zajw."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xajw zajw?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-04",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xajx is not zajx."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xajx is zajx, then Xajy is zajy."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xajy is zajy?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-05",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xajz is not zajz."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xajz is zajz, then Xaka is zaka."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaka being zaka?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-06",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakb is not zakb."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakb is zakb, then Xakc is zakc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xakc zakc?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-07",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakd is not zakd."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakd is zakd, then Xake is zake."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xake is zake?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-08",
+      "category": "negate-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakf is not zakf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakf is zakf, then Xakg is zakg."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xakg being zakg?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-01",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakh is zakh."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaki is zaki, then Xakh is zakh."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaki is zaki?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-02",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakj is zakj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakk is zakk, then Xakj is zakj."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xakk being zakk?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-03",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakl is zakl."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakm is zakm, then Xakl is zakl."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xakm zakm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-04",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakn is zakn."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xako is zako, then Xakn is zakn."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xako is zako?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-05",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakp is zakp."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakq is zakq, then Xakp is zakp."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xakq being zakq?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-06",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakr is zakr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaks is zaks, then Xakr is zakr."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xaks zaks?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-07",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakt is zakt."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaku is zaku, then Xakt is zakt."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaku is zaku?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-08",
+      "category": "reverse-implication",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakv is zakv."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakw is zakw, then Xakv is zakv."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xakw being zakw?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-01",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xakx is zakx."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakx is zakx, then Xaky is zaky."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xakz is zakz, then Xala is zala."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xala is zala?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-02",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xalb is zalb."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalb is zalb, then Xalc is zalc."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xald is zald, then Xale is zale."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xale being zale?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-03",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xalf is zalf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalf is zalf, then Xalg is zalg."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalh is zalh, then Xali is zali."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xali zali?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-04",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xalj is zalj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalj is zalj, then Xalk is zalk."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xall is zall, then Xalm is zalm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xalm is zalm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-05",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaln is zaln."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaln is zaln, then Xalo is zalo."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalp is zalp, then Xalq is zalq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xalq being zalq?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-06",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xalr is zalr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalr is zalr, then Xals is zals."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalt is zalt, then Xalu is zalu."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xalu zalu?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-07",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xalv is zalv."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalv is zalv, then Xalw is zalw."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalx is zalx, then Xaly is zaly."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaly is zaly?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-08",
+      "category": "remove-middle-rule",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xalz is zalz."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xalz is zalz, then Xama is zama."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamb is zamb, then Xamc is zamc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xamc being zamc?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-01",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xamd is zamd."
+        },
+        {
+          "speaker": "user",
+          "text": "Xame is zame."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamd is zamd and Xame is zame, then Xamf is zamf."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xamf is zamf?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-02",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xamg is zamg."
+        },
+        {
+          "speaker": "user",
+          "text": "Xamh is zamh."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamg is zamg and Xamh is zamh, then Xami is zami."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xami being zami?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-03",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xamj is zamj."
+        },
+        {
+          "speaker": "user",
+          "text": "Xamk is zamk."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamj is zamj and Xamk is zamk, then Xaml is zaml."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xaml zaml?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-04",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xamm is zamm."
+        },
+        {
+          "speaker": "user",
+          "text": "Xamn is zamn."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamm is zamm and Xamn is zamn, then Xamo is zamo."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xamo is zamo?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-05",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xamp is zamp."
+        },
+        {
+          "speaker": "user",
+          "text": "Xamq is zamq."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamp is zamp and Xamq is zamq, then Xamr is zamr."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xamr being zamr?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-06",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xams is zams."
+        },
+        {
+          "speaker": "user",
+          "text": "Xamt is zamt."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xams is zams and Xamt is zamt, then Xamu is zamu."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xamu zamu?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-07",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xamv is zamv."
+        },
+        {
+          "speaker": "user",
+          "text": "Xamw is zamw."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamv is zamv and Xamw is zamw, then Xamx is zamx."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xamx is zamx?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-08",
+      "category": "add-missing-premise",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xamy is zamy."
+        },
+        {
+          "speaker": "user",
+          "text": "Xamz is zamz."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xamy is zamy and Xamz is zamz, then Xana is zana."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xana being zana?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-01",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xanb is zanb."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xanb is zanb."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xanb is zanb?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-02",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xanc is zanc."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xanc is zanc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xanc being zanc?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-03",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xand is zand."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xand is zand."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xand zand?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-04",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xane is zane."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xane is zane."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xane is zane?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-05",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xanf is zanf."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xanf is zanf."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xanf being zanf?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-06",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xang is zang."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xang is zang."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xang zang?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-07",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xanh is zanh."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xanh is zanh."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xanh is zanh?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-08",
+      "category": "add-opposing-conclusion",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xani is zani."
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Xani is zani."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xani being zani?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-01",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xanj is zanj, then Xank is zank."
+        },
+        {
+          "speaker": "user",
+          "text": "Xanl is zanl."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanl is zanl, then Xanj is zanj."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xank is zank?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-02",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xanm is zanm, then Xann is zann."
+        },
+        {
+          "speaker": "user",
+          "text": "Xano is zano."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xano is zano, then Xanm is zanm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xann being zann?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-03",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xanp is zanp, then Xanq is zanq."
+        },
+        {
+          "speaker": "user",
+          "text": "Xanr is zanr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanr is zanr, then Xanp is zanp."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xanq zanq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-04",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xans is zans, then Xant is zant."
+        },
+        {
+          "speaker": "user",
+          "text": "Xanu is zanu."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanu is zanu, then Xans is zans."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xant is zant?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-05",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xanv is zanv, then Xanw is zanw."
+        },
+        {
+          "speaker": "user",
+          "text": "Xanx is zanx."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xanx is zanx, then Xanv is zanv."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xanw being zanw?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-06",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xany is zany, then Xanz is zanz."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaoa is zaoa."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaoa is zaoa, then Xany is zany."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xanz zanz?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-07",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xaob is zaob, then Xaoc is zaoc."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaod is zaod."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaod is zaod, then Xaob is zaob."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaoc is zaoc?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-08",
+      "category": "shuffle-turns",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Xaoe is zaoe, then Xaof is zaof."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaog is zaog."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaog is zaog, then Xaoe is zaoe."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaof being zaof?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-01",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaoh remains zaoh."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaoh is zaoh, Xaoi is zaoi."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaoi being zaoi implies that Xaoj is zaoj."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaoj is zaoj?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-02",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaok remains zaok."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaok is zaok, Xaol is zaol."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaol being zaol implies that Xaom is zaom."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaom being zaom?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-03",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaon remains zaon."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaon is zaon, Xaoo is zaoo."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaoo being zaoo implies that Xaop is zaop."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xaop zaop?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-04",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaoq remains zaoq."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaoq is zaoq, Xaor is zaor."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaor being zaor implies that Xaos is zaos."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaos is zaos?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-05",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaot remains zaot."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaot is zaot, Xaou is zaou."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaou being zaou implies that Xaov is zaov."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaov being zaov?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-06",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaow remains zaow."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaow is zaow, Xaox is zaox."
+        },
+        {
+          "speaker": "user",
+          "text": "Xaox being zaox implies that Xaoy is zaoy."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xaoy zaoy?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-07",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaoz remains zaoz."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xaoz is zaoz, Xapa is zapa."
+        },
+        {
+          "speaker": "user",
+          "text": "Xapa being zapa implies that Xapb is zapb."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xapb is zapb?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-08",
+      "category": "rename-all",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xapc remains zapc."
+        },
+        {
+          "speaker": "user",
+          "text": "Whenever Xapc is zapc, Xapd is zapd."
+        },
+        {
+          "speaker": "user",
+          "text": "Xapd being zapd implies that Xape is zape."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xape being zape?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-01",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xapf is zapf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapg is zapf, then Xaph is zapg."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaph is zapg, then Xapi is zaph."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xapi is zaph?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-02",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xapj is zapi."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapk is zapi, then Xapl is zapj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapl is zapj, then Xapm is zapk."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xapm being zapk?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-03",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xapn is zapl."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapo is zapl, then Xapp is zapm."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapp is zapm, then Xapq is zapn."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xapq zapn?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-04",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xapr is zapo."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaps is zapo, then Xapt is zapp."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapt is zapp, then Xapu is zapq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xapu is zapq?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-05",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xapv is zapr."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapw is zapr, then Xapx is zaps."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xapx is zaps, then Xapy is zapt."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xapy being zapt?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-06",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xapz is zapu."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqa is zapu, then Xaqb is zapv."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqb is zapv, then Xaqc is zapw."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xaqc zapw?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-07",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaqd is zapx."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqe is zapx, then Xaqf is zapy."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqf is zapy, then Xaqg is zapz."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaqg is zapz?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-08",
+      "category": "rename-one",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaqh is zaqa."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqi is zaqa, then Xaqj is zaqb."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqj is zaqb, then Xaqk is zaqc."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaqk being zaqc?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-01",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaql is zaqd."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaql is zaqd, then Xaqm is zaqe."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaqm is zaqe?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-02",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaqn is zaqf."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqn is zaqf, then Xaqo is zaqg."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "What is the status of Xaqo being zaqg?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-03",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaqp is zaqh."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqp is zaqh, then Xaqq is zaqi."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is Xaqq zaqi?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-04",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Xaqr is zaqj."
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqr is zaqj, then Xaqs is zaqk."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 1,
+          "question": "Is it established that Xaqs is zaqk?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-05",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaqt is zaql."
+        },
+        {
+          "speaker": "user",
+          "text": "Forget turn 0.",
+          "operation": "forget",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqt is zaql, then Xaqu is zaqm."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xaqu being zaqm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-06",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaqv is zaqn."
+        },
+        {
+          "speaker": "user",
+          "text": "Forget turn 0.",
+          "operation": "forget",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqv is zaqn, then Xaqw is zaqo."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is Xaqw zaqo?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-07",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaqx is zaqp."
+        },
+        {
+          "speaker": "user",
+          "text": "Forget turn 0.",
+          "operation": "forget",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqx is zaqp, then Xaqy is zaqq."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "Is it established that Xaqy is zaqq?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-08",
+      "category": "assistant-or-forget",
+      "session_id": "main",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Xaqz is zaqr."
+        },
+        {
+          "speaker": "user",
+          "text": "Forget turn 0.",
+          "operation": "forget",
+          "turn_index": 0
+        },
+        {
+          "speaker": "user",
+          "text": "If Xaqz is zaqr, then Xara is zaqs."
+        }
+      ],
+      "checkpoints": [
+        {
+          "turn_index": 2,
+          "question": "What is the status of Xara being zaqs?",
+          "expected": "unknown"
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "d519e6b59e472a0dc4f2f1ce27110fcc72115bda1bdfb0dc259cc086ded9c848"
+}

@@ -1,0 +1,10 @@
+{
+  "architecture_sha256": "778727f3e1cd9c548d832b497f7bb41425984e7cb5d7b9dc1bdf805f8a15c281",
+  "manifest_sha256": "295ee6fc98055cf3d427c8a96fbfa9b608b5adffde23e4bedf4d48e3e30cddb1",
+  "reasoning_engines": ["software-review-v1"],
+  "runtime_id": "moth-runtime/1.0",
+  "schema": "moth-runtime-manifest/1",
+  "source_baseline_sha256": "f831acf98d993915f1a7c72a88511db55b411107e3cdb600ac97785fbef5724e",
+  "version": "1.0",
+  "workspace_schema": "moth-root/1"
+}

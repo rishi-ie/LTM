@@ -1,0 +1,27 @@
+{
+  "revision": "moth-1.1-promotion/1",
+  "source_experiment": "MOTH-GRQ-3",
+  "source_classification": "MOTH-GRQ-3-A — CONVERSATIONAL OPTIMIZER REASONING PASS",
+  "source_report_sha256": "bbfd8e7032f41a2940e27358337dfbbf6d1ed16a5912e636ecf5470d73972977",
+  "architecture_sha256": "a6e111a7250236ae88971fb9daf8a9c39d47ce8d43e62f0292b11b4e583fc3bb",
+  "parasite_root_sha256": "45c852c465be0bef88af7aa6aba97d0c328954af6e5ead138897a4b6c3140242",
+  "moth_1_0_source_baseline_sha256": "f831acf98d993915f1a7c72a88511db55b411107e3cdb600ac97785fbef5724e",
+  "behavior_mapping": {
+    "immutable_contracts": "src/moth/versions/v1_1/contracts.py",
+    "controlled_grammar": "src/moth/versions/v1_1/grammar.py",
+    "grounding_and_lowering": "src/moth/versions/v1_1/engine.py",
+    "projection_verification": "src/moth/versions/v1_1/projection_verifier.py",
+    "fixed_point_oracle": "src/moth/versions/v1_1/semantic_oracle.py",
+    "versioned_workspace_and_dispatch": "src/moth/versions/v1_1/runtime.py",
+    "terminal_interface": "src/moth/versions/v1_1/cli.py",
+    "promotion_regression": "src/moth/versions/v1_1/qualification.py"
+  },
+  "semantic_regression": {
+    "cases": 80,
+    "controls": 80,
+    "checkpoints": 176,
+    "accuracy": 1.0,
+    "replay_accuracy": 1.0,
+    "three_run_semantic_sha256": "18bc7c2b2d4801a2444054154ca5f98857600e0c7bd87bdf1f68d96014bb68c0"
+  }
+}

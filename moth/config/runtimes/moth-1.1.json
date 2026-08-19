@@ -1,0 +1,72 @@
+{
+  "architecture_sha256": "a6e111a7250236ae88971fb9daf8a9c39d47ce8d43e62f0292b11b4e583fc3bb",
+  "default_dimension": "general-reasoning-v1",
+  "grq3_freeze_sha256": "abd890ec134abd6a0d6473987b7613425d4bc39644993f31d1ec7c35e0da34ef",
+  "grq3_report_file_sha256": "eb09452351419e051e342cb21c97c419504382564e264e3d9b368988f5f85bd7",
+  "grq3_report_sha256": "bbfd8e7032f41a2940e27358337dfbbf6d1ed16a5912e636ecf5470d73972977",
+  "limits": {
+    "atoms": 128,
+    "checkpoints": 3,
+    "depth": 8,
+    "factors": 256,
+    "objects": 12,
+    "premises": 2,
+    "rules": 12,
+    "statements": 16,
+    "states": 12,
+    "sweeps": 64,
+    "turns": 12
+  },
+  "manifest_sha256": "c3c3245371698ed1e732f4e679dbfa7bc361ee47fbb0863bcc3813974af88604",
+  "module_hashes": [
+    [
+      "src/moth/versions/v1_1/__init__.py",
+      "c4d2529baf77b99ed2318626d75c41e3ec94f2e69ab6bbce1291c891139b1fb0"
+    ],
+    [
+      "src/moth/versions/v1_1/__main__.py",
+      "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    ],
+    [
+      "src/moth/versions/v1_1/cli.py",
+      "e65450d5a521a9dbc29b1ce3bb6e8aa931f2b1d463359e89589708e1e35de694"
+    ],
+    [
+      "src/moth/versions/v1_1/contracts.py",
+      "62ff760ba557a502143558211e9b8c9dfc1a9e7800c125cc212ae0457b23466f"
+    ],
+    [
+      "src/moth/versions/v1_1/engine.py",
+      "d486b40f4fe57feea6d0f249452a76a9683a4439454707beae7f0ac66b59ada8"
+    ],
+    [
+      "src/moth/versions/v1_1/grammar.py",
+      "7695ee7cb58e38f652e4399f4c55131fc9d37820f6499238397f84f9ab698500"
+    ],
+    [
+      "src/moth/versions/v1_1/projection_verifier.py",
+      "fc8ff5b8f48fcd17eb9f7328a5cca2e56f1331c80ee3547f2fb59dcd03246cfd"
+    ],
+    [
+      "src/moth/versions/v1_1/qualification.py",
+      "c7d6b8f809cfee614f76ab70ae11cf57b8f89d13a6de85deda270286b566d28a"
+    ],
+    [
+      "src/moth/versions/v1_1/runtime.py",
+      "812b10b387a96cf7fd942416d76c64e9fc30e054ef5cec31b9638b956b2f9b11"
+    ],
+    [
+      "src/moth/versions/v1_1/semantic_oracle.py",
+      "26b05f1d1aecda8eb6493d29985067afb3a2ef80e3ea2e96455d51f9f72585e6"
+    ]
+  ],
+  "parasite_v19_root_sha256": "45c852c465be0bef88af7aa6aba97d0c328954af6e5ead138897a4b6c3140242",
+  "reasoning_engines": [
+    "general-reasoning-v1",
+    "software-review-v1"
+  ],
+  "runtime_id": "moth-runtime/1.1",
+  "schema": "moth-runtime-manifest/1",
+  "version": "1.1",
+  "workspace_schema": "moth-runtime-workspace/1"
+}

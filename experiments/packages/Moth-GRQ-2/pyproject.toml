@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moth-grq-2"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[project.scripts]
+moth-grq2 = "moth_grq2.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../Moth-GRQ-1/src", "../../../moth/src", "../../../runtime/src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

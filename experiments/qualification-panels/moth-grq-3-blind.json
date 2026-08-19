@@ -1,0 +1,4542 @@
+{
+  "revision": "moth-grq3-panel/1",
+  "lane": "blind",
+  "freeze_sha256": "abd890ec134abd6a0d6473987b7613425d4bc39644993f31d1ec7c35e0da34ef",
+  "evaluator_identity": "independent-moth-grq3-evaluator-1",
+  "cases": [
+    {
+      "case_id": "case-direct-01",
+      "category": "direct",
+      "session_id": "session-case-direct-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpia is szpi.",
+          "session_id": "session-case-direct-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-001",
+          "after_turn": 0,
+          "question": "Is Azpia szpi?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-direct-02",
+      "category": "direct",
+      "session_id": "session-case-direct-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpja remains szpj.",
+          "session_id": "session-case-direct-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-002",
+          "after_turn": 0,
+          "question": "Is it established that Azpja is szpj?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-direct-03",
+      "category": "direct",
+      "session_id": "session-case-direct-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azpka is szpk.",
+          "session_id": "session-case-direct-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-003",
+          "after_turn": 0,
+          "question": "What is the status of Azpka being szpk?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-direct-04",
+      "category": "direct",
+      "session_id": "session-case-direct-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azpla is szpl.",
+          "session_id": "session-case-direct-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-004",
+          "after_turn": 0,
+          "question": "Is Azpla szpl?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-direct-05",
+      "category": "direct",
+      "session_id": "session-case-direct-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpma is szpm.",
+          "session_id": "session-case-direct-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-005",
+          "after_turn": 0,
+          "question": "Is it established that Azpma is szpm?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-direct-06",
+      "category": "direct",
+      "session_id": "session-case-direct-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpna remains szpn.",
+          "session_id": "session-case-direct-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-006",
+          "after_turn": 0,
+          "question": "What is the status of Azpna being szpn?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-direct-07",
+      "category": "direct",
+      "session_id": "session-case-direct-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azpoa is szpo.",
+          "session_id": "session-case-direct-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-007",
+          "after_turn": 0,
+          "question": "Is Azpoa szpo?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-direct-08",
+      "category": "direct",
+      "session_id": "session-case-direct-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azppa is szpp.",
+          "session_id": "session-case-direct-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-008",
+          "after_turn": 0,
+          "question": "Is it established that Azppa is szpp?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-01",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpqa is szpq.",
+          "session_id": "session-case-one-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpqa is szpq, then Azpqb is szpq.",
+          "session_id": "session-case-one-hop-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-009",
+          "after_turn": 1,
+          "question": "Is Azpqb szpq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-02",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpra remains szpr.",
+          "session_id": "session-case-one-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpra is szpr, then Azprb is szpr.",
+          "session_id": "session-case-one-hop-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-010",
+          "after_turn": 1,
+          "question": "Is it established that Azprb is szpr?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-03",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azpsa is szps.",
+          "session_id": "session-case-one-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpsa is szps, then Azpsb is szps.",
+          "session_id": "session-case-one-hop-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-011",
+          "after_turn": 1,
+          "question": "What is the status of Azpsb being szps?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-04",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azpta is szpt.",
+          "session_id": "session-case-one-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpta is szpt, then Azptb is szpt.",
+          "session_id": "session-case-one-hop-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-012",
+          "after_turn": 1,
+          "question": "Is Azptb szpt?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-05",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpua is szpu.",
+          "session_id": "session-case-one-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpua is szpu, then Azpub is szpu.",
+          "session_id": "session-case-one-hop-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-013",
+          "after_turn": 1,
+          "question": "Is it established that Azpub is szpu?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-06",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpva remains szpv.",
+          "session_id": "session-case-one-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpva is szpv, then Azpvb is szpv.",
+          "session_id": "session-case-one-hop-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-014",
+          "after_turn": 1,
+          "question": "What is the status of Azpvb being szpv?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-07",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azpwa is szpw.",
+          "session_id": "session-case-one-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpwa is szpw, then Azpwb is szpw.",
+          "session_id": "session-case-one-hop-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-015",
+          "after_turn": 1,
+          "question": "Is Azpwb szpw?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-one-hop-08",
+      "category": "one-hop",
+      "session_id": "session-case-one-hop-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azpxa is szpx.",
+          "session_id": "session-case-one-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpxa is szpx, then Azpxb is szpx.",
+          "session_id": "session-case-one-hop-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-016",
+          "after_turn": 1,
+          "question": "Is it established that Azpxb is szpx?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-01",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpya is szpy.",
+          "session_id": "session-case-two-to-four-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpya is szpy, then Azpyb is szpy.",
+          "session_id": "session-case-two-to-four-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpyb is szpy, then Azpyc is szpy.",
+          "session_id": "session-case-two-to-four-hop-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-017",
+          "after_turn": 2,
+          "question": "Is Azpyc szpy?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-02",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azpza remains szpz.",
+          "session_id": "session-case-two-to-four-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpza is szpz, then Azpzb is szpz.",
+          "session_id": "session-case-two-to-four-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpzb is szpz, then Azpzc is szpz.",
+          "session_id": "session-case-two-to-four-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azpzc is szpz, then Azpzd is szpz.",
+          "session_id": "session-case-two-to-four-hop-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-018",
+          "after_turn": 3,
+          "question": "Is it established that Azpzd is szpz?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-03",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azqaa is szqa.",
+          "session_id": "session-case-two-to-four-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqaa is szqa, then Azqab is szqa.",
+          "session_id": "session-case-two-to-four-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqab is szqa, then Azqac is szqa.",
+          "session_id": "session-case-two-to-four-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqac is szqa, then Azqad is szqa.",
+          "session_id": "session-case-two-to-four-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqad is szqa, then Azqae is szqa.",
+          "session_id": "session-case-two-to-four-hop-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-019",
+          "after_turn": 4,
+          "question": "What is the status of Azqae being szqa?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-04",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqba is szqb.",
+          "session_id": "session-case-two-to-four-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqba is szqb, then Azqbb is szqb.",
+          "session_id": "session-case-two-to-four-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqbb is szqb, then Azqbc is szqb.",
+          "session_id": "session-case-two-to-four-hop-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-020",
+          "after_turn": 2,
+          "question": "Is Azqbc szqb?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-05",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqca is szqc.",
+          "session_id": "session-case-two-to-four-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqca is szqc, then Azqcb is szqc.",
+          "session_id": "session-case-two-to-four-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqcb is szqc, then Azqcc is szqc.",
+          "session_id": "session-case-two-to-four-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqcc is szqc, then Azqcd is szqc.",
+          "session_id": "session-case-two-to-four-hop-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-021",
+          "after_turn": 3,
+          "question": "Is it established that Azqcd is szqc?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-06",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqda remains szqd.",
+          "session_id": "session-case-two-to-four-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqda is szqd, then Azqdb is szqd.",
+          "session_id": "session-case-two-to-four-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqdb is szqd, then Azqdc is szqd.",
+          "session_id": "session-case-two-to-four-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqdc is szqd, then Azqdd is szqd.",
+          "session_id": "session-case-two-to-four-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqdd is szqd, then Azqde is szqd.",
+          "session_id": "session-case-two-to-four-hop-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-022",
+          "after_turn": 4,
+          "question": "What is the status of Azqde being szqd?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-07",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azqea is szqe.",
+          "session_id": "session-case-two-to-four-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqea is szqe, then Azqeb is szqe.",
+          "session_id": "session-case-two-to-four-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqeb is szqe, then Azqec is szqe.",
+          "session_id": "session-case-two-to-four-hop-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-023",
+          "after_turn": 2,
+          "question": "Is Azqec szqe?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-two-to-four-hop-08",
+      "category": "two-to-four-hop",
+      "session_id": "session-case-two-to-four-hop-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqfa is szqf.",
+          "session_id": "session-case-two-to-four-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqfa is szqf, then Azqfb is szqf.",
+          "session_id": "session-case-two-to-four-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqfb is szqf, then Azqfc is szqf.",
+          "session_id": "session-case-two-to-four-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqfc is szqf, then Azqfd is szqf.",
+          "session_id": "session-case-two-to-four-hop-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-024",
+          "after_turn": 3,
+          "question": "Is it established that Azqfd is szqf?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-01",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqga is szqg.",
+          "session_id": "session-case-five-to-eight-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqga is szqg, then Azqgb is szqg.",
+          "session_id": "session-case-five-to-eight-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqgb is szqg, then Azqgc is szqg.",
+          "session_id": "session-case-five-to-eight-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqgc is szqg, then Azqgd is szqg.",
+          "session_id": "session-case-five-to-eight-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqgd is szqg, then Azqge is szqg.",
+          "session_id": "session-case-five-to-eight-hop-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqge is szqg, then Azqgf is szqg.",
+          "session_id": "session-case-five-to-eight-hop-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-025",
+          "after_turn": 5,
+          "question": "Is Azqgf szqg?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-02",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqha remains szqh.",
+          "session_id": "session-case-five-to-eight-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqha is szqh, then Azqhb is szqh.",
+          "session_id": "session-case-five-to-eight-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqhb is szqh, then Azqhc is szqh.",
+          "session_id": "session-case-five-to-eight-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqhc is szqh, then Azqhd is szqh.",
+          "session_id": "session-case-five-to-eight-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqhd is szqh, then Azqhe is szqh.",
+          "session_id": "session-case-five-to-eight-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqhe is szqh, then Azqhf is szqh.",
+          "session_id": "session-case-five-to-eight-hop-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqhf is szqh, then Azqhg is szqh.",
+          "session_id": "session-case-five-to-eight-hop-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-026",
+          "after_turn": 6,
+          "question": "Is it established that Azqhg is szqh?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-03",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azqia is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqia is szqi, then Azqib is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqib is szqi, then Azqic is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqic is szqi, then Azqid is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqid is szqi, then Azqie is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqie is szqi, then Azqif is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqif is szqi, then Azqig is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqig is szqi, then Azqih is szqi.",
+          "session_id": "session-case-five-to-eight-hop-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-027",
+          "after_turn": 7,
+          "question": "What is the status of Azqih being szqi?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-04",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqja is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqja is szqj, then Azqjb is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqjb is szqj, then Azqjc is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqjc is szqj, then Azqjd is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqjd is szqj, then Azqje is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqje is szqj, then Azqjf is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqjf is szqj, then Azqjg is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqjg is szqj, then Azqjh is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqjh is szqj, then Azqji is szqj.",
+          "session_id": "session-case-five-to-eight-hop-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-028",
+          "after_turn": 8,
+          "question": "Is Azqji szqj?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-05",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqka is szqk.",
+          "session_id": "session-case-five-to-eight-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqka is szqk, then Azqkb is szqk.",
+          "session_id": "session-case-five-to-eight-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqkb is szqk, then Azqkc is szqk.",
+          "session_id": "session-case-five-to-eight-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqkc is szqk, then Azqkd is szqk.",
+          "session_id": "session-case-five-to-eight-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqkd is szqk, then Azqke is szqk.",
+          "session_id": "session-case-five-to-eight-hop-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqke is szqk, then Azqkf is szqk.",
+          "session_id": "session-case-five-to-eight-hop-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-029",
+          "after_turn": 5,
+          "question": "Is it established that Azqkf is szqk?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-06",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqla remains szql.",
+          "session_id": "session-case-five-to-eight-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqla is szql, then Azqlb is szql.",
+          "session_id": "session-case-five-to-eight-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqlb is szql, then Azqlc is szql.",
+          "session_id": "session-case-five-to-eight-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqlc is szql, then Azqld is szql.",
+          "session_id": "session-case-five-to-eight-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqld is szql, then Azqle is szql.",
+          "session_id": "session-case-five-to-eight-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqle is szql, then Azqlf is szql.",
+          "session_id": "session-case-five-to-eight-hop-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqlf is szql, then Azqlg is szql.",
+          "session_id": "session-case-five-to-eight-hop-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-030",
+          "after_turn": 6,
+          "question": "What is the status of Azqlg being szql?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-07",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azqma is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqma is szqm, then Azqmb is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqmb is szqm, then Azqmc is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqmc is szqm, then Azqmd is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqmd is szqm, then Azqme is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqme is szqm, then Azqmf is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqmf is szqm, then Azqmg is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqmg is szqm, then Azqmh is szqm.",
+          "session_id": "session-case-five-to-eight-hop-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-031",
+          "after_turn": 7,
+          "question": "Is Azqmh szqm?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-five-to-eight-hop-08",
+      "category": "five-to-eight-hop",
+      "session_id": "session-case-five-to-eight-hop-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqna is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqna is szqn, then Azqnb is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqnb is szqn, then Azqnc is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqnc is szqn, then Azqnd is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqnd is szqn, then Azqne is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqne is szqn, then Azqnf is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqnf is szqn, then Azqng is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqng is szqn, then Azqnh is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqnh is szqn, then Azqni is szqn.",
+          "session_id": "session-case-five-to-eight-hop-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-032",
+          "after_turn": 8,
+          "question": "Is it established that Azqni is szqn?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-01",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqoa is szqo.",
+          "session_id": "session-case-conjunction-01"
+        },
+        {
+          "speaker": "user",
+          "text": "Azqob remains szqo.",
+          "session_id": "session-case-conjunction-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqoa is szqo and Azqob is szqo, then Azqoc is szqo.",
+          "session_id": "session-case-conjunction-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-033",
+          "after_turn": 2,
+          "question": "Is Azqoc szqo?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-02",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqpa remains szqp.",
+          "session_id": "session-case-conjunction-02"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Azqpb is szqp.",
+          "session_id": "session-case-conjunction-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqpa is szqp and Azqpb is szqp, then Azqpc is szqp.",
+          "session_id": "session-case-conjunction-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-034",
+          "after_turn": 2,
+          "question": "Is it established that Azqpc is szqp?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-03",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azqqa is szqq.",
+          "session_id": "session-case-conjunction-03"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqqb is szqq.",
+          "session_id": "session-case-conjunction-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqqa is szqq and Azqqb is szqq, then Azqqc is szqq.",
+          "session_id": "session-case-conjunction-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-035",
+          "after_turn": 2,
+          "question": "What is the status of Azqqc being szqq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-04",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqra is szqr.",
+          "session_id": "session-case-conjunction-04"
+        },
+        {
+          "speaker": "user",
+          "text": "Azqrb is szqr.",
+          "session_id": "session-case-conjunction-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqra is szqr and Azqrb is szqr, then Azqrc is szqr.",
+          "session_id": "session-case-conjunction-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-036",
+          "after_turn": 2,
+          "question": "Is Azqrc szqr?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-05",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqsa is szqs.",
+          "session_id": "session-case-conjunction-05"
+        },
+        {
+          "speaker": "user",
+          "text": "Azqsb remains szqs.",
+          "session_id": "session-case-conjunction-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqsa is szqs and Azqsb is szqs, then Azqsc is szqs.",
+          "session_id": "session-case-conjunction-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-037",
+          "after_turn": 2,
+          "question": "Is it established that Azqsc is szqs?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-06",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqta remains szqt.",
+          "session_id": "session-case-conjunction-06"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Azqtb is szqt.",
+          "session_id": "session-case-conjunction-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqta is szqt and Azqtb is szqt, then Azqtc is szqt.",
+          "session_id": "session-case-conjunction-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-038",
+          "after_turn": 2,
+          "question": "What is the status of Azqtc being szqt?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-07",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azqua is szqu.",
+          "session_id": "session-case-conjunction-07"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqub is szqu.",
+          "session_id": "session-case-conjunction-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqua is szqu and Azqub is szqu, then Azquc is szqu.",
+          "session_id": "session-case-conjunction-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-039",
+          "after_turn": 2,
+          "question": "Is Azquc szqu?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-conjunction-08",
+      "category": "conjunction",
+      "session_id": "session-case-conjunction-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqva is szqv.",
+          "session_id": "session-case-conjunction-08"
+        },
+        {
+          "speaker": "user",
+          "text": "Azqvb is szqv.",
+          "session_id": "session-case-conjunction-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqva is szqv and Azqvb is szqv, then Azqvc is szqv.",
+          "session_id": "session-case-conjunction-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-040",
+          "after_turn": 2,
+          "question": "Is it established that Azqvc is szqv?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-01",
+      "category": "signed",
+      "session_id": "session-case-signed-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqwa is not szqw.",
+          "session_id": "session-case-signed-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqwa is not szqw, then Azqwb is szqw.",
+          "session_id": "session-case-signed-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-041",
+          "after_turn": 1,
+          "question": "Is Azqwb szqw?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-02",
+      "category": "signed",
+      "session_id": "session-case-signed-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Azqxa is szqx.",
+          "session_id": "session-case-signed-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqxa is not szqx, then Azqxb is not szqx.",
+          "session_id": "session-case-signed-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-042",
+          "after_turn": 1,
+          "question": "Is it established that Azqxb is szqx?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-03",
+      "category": "signed",
+      "session_id": "session-case-signed-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azqya is not szqy.",
+          "session_id": "session-case-signed-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqya is not szqy, then Azqyb is szqy.",
+          "session_id": "session-case-signed-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-043",
+          "after_turn": 1,
+          "question": "What is the status of Azqyb being szqy?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-04",
+      "category": "signed",
+      "session_id": "session-case-signed-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azqza is not szqz.",
+          "session_id": "session-case-signed-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azqza is not szqz, then Azqzb is not szqz.",
+          "session_id": "session-case-signed-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-044",
+          "after_turn": 1,
+          "question": "Is Azqzb szqz?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-05",
+      "category": "signed",
+      "session_id": "session-case-signed-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Azraa is szra.",
+          "session_id": "session-case-signed-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azraa is not szra, then Azrab is szra.",
+          "session_id": "session-case-signed-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-045",
+          "after_turn": 1,
+          "question": "Is it established that Azrab is szra?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-06",
+      "category": "signed",
+      "session_id": "session-case-signed-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrba is not szrb.",
+          "session_id": "session-case-signed-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrba is not szrb, then Azrbb is not szrb.",
+          "session_id": "session-case-signed-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-046",
+          "after_turn": 1,
+          "question": "What is the status of Azrbb being szrb?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-07",
+      "category": "signed",
+      "session_id": "session-case-signed-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrca is not szrc.",
+          "session_id": "session-case-signed-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrca is not szrc, then Azrcb is szrc.",
+          "session_id": "session-case-signed-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-047",
+          "after_turn": 1,
+          "question": "Is Azrcb szrc?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-signed-08",
+      "category": "signed",
+      "session_id": "session-case-signed-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Azrda is szrd.",
+          "session_id": "session-case-signed-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrda is not szrd, then Azrdb is not szrd.",
+          "session_id": "session-case-signed-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-048",
+          "after_turn": 1,
+          "question": "Is it established that Azrdb is szrd?",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-01",
+      "category": "tension",
+      "session_id": "session-case-tension-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrea is szre.",
+          "session_id": "session-case-tension-01"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrea is not szre.",
+          "session_id": "session-case-tension-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-049",
+          "after_turn": 1,
+          "question": "Is Azrea szre?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-02",
+      "category": "tension",
+      "session_id": "session-case-tension-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrfa remains szrf.",
+          "session_id": "session-case-tension-02"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azrfa is szrf.",
+          "session_id": "session-case-tension-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-050",
+          "after_turn": 1,
+          "question": "Is it established that Azrfa is szrf?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-03",
+      "category": "tension",
+      "session_id": "session-case-tension-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azrga is szrg.",
+          "session_id": "session-case-tension-03"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrga is not szrg.",
+          "session_id": "session-case-tension-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-051",
+          "after_turn": 1,
+          "question": "What is the status of Azrga being szrg?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-04",
+      "category": "tension",
+      "session_id": "session-case-tension-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrha is szrh.",
+          "session_id": "session-case-tension-04"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrha is not szrh.",
+          "session_id": "session-case-tension-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-052",
+          "after_turn": 1,
+          "question": "Is Azrha szrh?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-05",
+      "category": "tension",
+      "session_id": "session-case-tension-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azria is szri.",
+          "session_id": "session-case-tension-05"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azria is szri.",
+          "session_id": "session-case-tension-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-053",
+          "after_turn": 1,
+          "question": "Is it established that Azria is szri?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-06",
+      "category": "tension",
+      "session_id": "session-case-tension-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrja remains szrj.",
+          "session_id": "session-case-tension-06"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrja is not szrj.",
+          "session_id": "session-case-tension-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-054",
+          "after_turn": 1,
+          "question": "What is the status of Azrja being szrj?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-07",
+      "category": "tension",
+      "session_id": "session-case-tension-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azrka is szrk.",
+          "session_id": "session-case-tension-07"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrka is not szrk.",
+          "session_id": "session-case-tension-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-055",
+          "after_turn": 1,
+          "question": "Is Azrka szrk?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-tension-08",
+      "category": "tension",
+      "session_id": "session-case-tension-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrla is szrl.",
+          "session_id": "session-case-tension-08"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azrla is szrl.",
+          "session_id": "session-case-tension-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-056",
+          "after_turn": 1,
+          "question": "Is it established that Azrla is szrl?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-01",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrma is szrm.",
+          "session_id": "session-case-missing-premise-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrma is szrm and Azrmb is szrm, then Azrmc is szrm.",
+          "session_id": "session-case-missing-premise-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-057",
+          "after_turn": 1,
+          "question": "Is Azrmc szrm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-02",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrna remains szrn.",
+          "session_id": "session-case-missing-premise-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrna is szrn and Azrnb is szrn, then Azrnc is szrn.",
+          "session_id": "session-case-missing-premise-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-058",
+          "after_turn": 1,
+          "question": "Is it established that Azrnc is szrn?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-03",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azroa is szro.",
+          "session_id": "session-case-missing-premise-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azroa is szro and Azrob is szro, then Azroc is szro.",
+          "session_id": "session-case-missing-premise-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-059",
+          "after_turn": 1,
+          "question": "What is the status of Azroc being szro?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-04",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrpa is szrp.",
+          "session_id": "session-case-missing-premise-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrpa is szrp and Azrpb is szrp, then Azrpc is szrp.",
+          "session_id": "session-case-missing-premise-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-060",
+          "after_turn": 1,
+          "question": "Is Azrpc szrp?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-05",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrqa is szrq.",
+          "session_id": "session-case-missing-premise-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrqa is szrq and Azrqb is szrq, then Azrqc is szrq.",
+          "session_id": "session-case-missing-premise-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-061",
+          "after_turn": 1,
+          "question": "Is it established that Azrqc is szrq?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-06",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azrra remains szrr.",
+          "session_id": "session-case-missing-premise-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrra is szrr and Azrrb is szrr, then Azrrc is szrr.",
+          "session_id": "session-case-missing-premise-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-062",
+          "after_turn": 1,
+          "question": "What is the status of Azrrc being szrr?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-07",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azrsa is szrs.",
+          "session_id": "session-case-missing-premise-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrsa is szrs and Azrsb is szrs, then Azrsc is szrs.",
+          "session_id": "session-case-missing-premise-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-063",
+          "after_turn": 1,
+          "question": "Is Azrsc szrs?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-missing-premise-08",
+      "category": "missing-premise",
+      "session_id": "session-case-missing-premise-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrta is szrt.",
+          "session_id": "session-case-missing-premise-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azrta is szrt and Azrtb is szrt, then Azrtc is szrt.",
+          "session_id": "session-case-missing-premise-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-064",
+          "after_turn": 1,
+          "question": "Is it established that Azrtc is szrt?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-01",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azrua is szru, then Azrub is szru.",
+          "session_id": "session-case-checkpoint-01"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrua is szru.",
+          "session_id": "session-case-checkpoint-01"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrub is not szru.",
+          "session_id": "session-case-checkpoint-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-065",
+          "after_turn": 0,
+          "question": "Is Azrub szru?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-066",
+          "after_turn": 1,
+          "question": "Is it established that Azrub is szru?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-067",
+          "after_turn": 2,
+          "question": "What is the status of Azrub being szru?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-02",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azrva is szrv, then Azrvb is szrv.",
+          "session_id": "session-case-checkpoint-02"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrva remains szrv.",
+          "session_id": "session-case-checkpoint-02"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azrvb is szrv.",
+          "session_id": "session-case-checkpoint-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-068",
+          "after_turn": 0,
+          "question": "Is it established that Azrvb is szrv?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-069",
+          "after_turn": 1,
+          "question": "What is the status of Azrvb being szrv?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-070",
+          "after_turn": 2,
+          "question": "Is Azrvb szrv?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-03",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azrwa is szrw, then Azrwb is szrw.",
+          "session_id": "session-case-checkpoint-03"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Azrwa is szrw.",
+          "session_id": "session-case-checkpoint-03"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrwb is not szrw.",
+          "session_id": "session-case-checkpoint-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-071",
+          "after_turn": 0,
+          "question": "What is the status of Azrwb being szrw?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-072",
+          "after_turn": 1,
+          "question": "Is Azrwb szrw?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-073",
+          "after_turn": 2,
+          "question": "Is it established that Azrwb is szrw?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-04",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azrxa is szrx, then Azrxb is szrx.",
+          "session_id": "session-case-checkpoint-04"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrxa is szrx.",
+          "session_id": "session-case-checkpoint-04"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrxb is not szrx.",
+          "session_id": "session-case-checkpoint-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-074",
+          "after_turn": 0,
+          "question": "Is Azrxb szrx?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-075",
+          "after_turn": 1,
+          "question": "Is it established that Azrxb is szrx?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-076",
+          "after_turn": 2,
+          "question": "What is the status of Azrxb being szrx?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-05",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azrya is szry, then Azryb is szry.",
+          "session_id": "session-case-checkpoint-05"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrya is szry.",
+          "session_id": "session-case-checkpoint-05"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azryb is szry.",
+          "session_id": "session-case-checkpoint-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-077",
+          "after_turn": 0,
+          "question": "Is it established that Azryb is szry?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-078",
+          "after_turn": 1,
+          "question": "What is the status of Azryb being szry?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-079",
+          "after_turn": 2,
+          "question": "Is Azryb szry?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-06",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azrza is szrz, then Azrzb is szrz.",
+          "session_id": "session-case-checkpoint-06"
+        },
+        {
+          "speaker": "user",
+          "text": "Azrza remains szrz.",
+          "session_id": "session-case-checkpoint-06"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azrzb is not szrz.",
+          "session_id": "session-case-checkpoint-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-080",
+          "after_turn": 0,
+          "question": "What is the status of Azrzb being szrz?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-081",
+          "after_turn": 1,
+          "question": "Is Azrzb szrz?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-082",
+          "after_turn": 2,
+          "question": "Is it established that Azrzb is szrz?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-07",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsaa is szsa, then Azsab is szsa.",
+          "session_id": "session-case-checkpoint-07"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Azsaa is szsa.",
+          "session_id": "session-case-checkpoint-07"
+        },
+        {
+          "speaker": "user",
+          "text": "Azsab is not szsa.",
+          "session_id": "session-case-checkpoint-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-083",
+          "after_turn": 0,
+          "question": "Is Azsab szsa?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-084",
+          "after_turn": 1,
+          "question": "Is it established that Azsab is szsa?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-085",
+          "after_turn": 2,
+          "question": "What is the status of Azsab being szsa?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-checkpoint-08",
+      "category": "checkpoint",
+      "session_id": "session-case-checkpoint-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsba is szsb, then Azsbb is szsb.",
+          "session_id": "session-case-checkpoint-08"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azsba is szsb.",
+          "session_id": "session-case-checkpoint-08"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azsbb is szsb.",
+          "session_id": "session-case-checkpoint-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-086",
+          "after_turn": 0,
+          "question": "Is it established that Azsbb is szsb?",
+          "expected": "unknown"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-087",
+          "after_turn": 1,
+          "question": "What is the status of Azsbb being szsb?",
+          "expected": "true"
+        },
+        {
+          "checkpoint_id": "blind-checkpoint-088",
+          "after_turn": 2,
+          "question": "Is Azsbb szsb?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-01",
+      "category": "session",
+      "session_id": "session-case-session-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azsca is szsc.",
+          "session_id": "session-case-session-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsca is szsc, then Azscb is szsc.",
+          "session_id": "session-case-session-01"
+        },
+        {
+          "speaker": "user",
+          "text": "Azscb is not szsc.",
+          "session_id": "session-case-session-01-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-089",
+          "after_turn": 2,
+          "question": "Is Azscb szsc?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-02",
+      "category": "session",
+      "session_id": "session-case-session-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azsda remains szsd.",
+          "session_id": "session-case-session-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsda is szsd, then Azsdb is szsd.",
+          "session_id": "session-case-session-02"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azsdb is szsd.",
+          "session_id": "session-case-session-02-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-090",
+          "after_turn": 2,
+          "question": "Is it established that Azsdb is szsd?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-03",
+      "category": "session",
+      "session_id": "session-case-session-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azsea is szse.",
+          "session_id": "session-case-session-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsea is szse, then Azseb is szse.",
+          "session_id": "session-case-session-03"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azseb is not szse.",
+          "session_id": "session-case-session-03-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-091",
+          "after_turn": 2,
+          "question": "What is the status of Azseb being szse?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-04",
+      "category": "session",
+      "session_id": "session-case-session-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azsfa is szsf.",
+          "session_id": "session-case-session-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsfa is szsf, then Azsfb is szsf.",
+          "session_id": "session-case-session-04"
+        },
+        {
+          "speaker": "user",
+          "text": "Azsfb is not szsf.",
+          "session_id": "session-case-session-04-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-092",
+          "after_turn": 2,
+          "question": "Is Azsfb szsf?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-05",
+      "category": "session",
+      "session_id": "session-case-session-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azsga is szsg.",
+          "session_id": "session-case-session-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsga is szsg, then Azsgb is szsg.",
+          "session_id": "session-case-session-05"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azsgb is szsg.",
+          "session_id": "session-case-session-05-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-093",
+          "after_turn": 2,
+          "question": "Is it established that Azsgb is szsg?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-06",
+      "category": "session",
+      "session_id": "session-case-session-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azsha remains szsh.",
+          "session_id": "session-case-session-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsha is szsh, then Azshb is szsh.",
+          "session_id": "session-case-session-06"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azshb is not szsh.",
+          "session_id": "session-case-session-06-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-094",
+          "after_turn": 2,
+          "question": "What is the status of Azshb being szsh?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-07",
+      "category": "session",
+      "session_id": "session-case-session-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azsia is szsi.",
+          "session_id": "session-case-session-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsia is szsi, then Azsib is szsi.",
+          "session_id": "session-case-session-07"
+        },
+        {
+          "speaker": "user",
+          "text": "Azsib is not szsi.",
+          "session_id": "session-case-session-07-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-095",
+          "after_turn": 2,
+          "question": "Is Azsib szsi?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "case-session-08",
+      "category": "session",
+      "session_id": "session-case-session-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azsja is szsj.",
+          "session_id": "session-case-session-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsja is szsj, then Azsjb is szsj.",
+          "session_id": "session-case-session-08"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azsjb is szsj.",
+          "session_id": "session-case-session-08-other"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-096",
+          "after_turn": 2,
+          "question": "Is it established that Azsjb is szsj?",
+          "expected": "true"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "case_id": "control-remove-initial-premise-01",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azska is szsk, then Azskb is szsk.",
+          "session_id": "session-control-remove-initial-premise-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-097",
+          "after_turn": 0,
+          "question": "Is Azskb szsk?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-02",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsla is szsl, then Azslb is szsl.",
+          "session_id": "session-control-remove-initial-premise-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-098",
+          "after_turn": 0,
+          "question": "Is it established that Azslb is szsl?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-03",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsma is szsm, then Azsmb is szsm.",
+          "session_id": "session-control-remove-initial-premise-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-099",
+          "after_turn": 0,
+          "question": "What is the status of Azsmb being szsm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-04",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsna is szsn, then Azsnb is szsn.",
+          "session_id": "session-control-remove-initial-premise-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-100",
+          "after_turn": 0,
+          "question": "Is Azsnb szsn?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-05",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsoa is szso, then Azsob is szso.",
+          "session_id": "session-control-remove-initial-premise-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-101",
+          "after_turn": 0,
+          "question": "Is it established that Azsob is szso?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-06",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azspa is szsp, then Azspb is szsp.",
+          "session_id": "session-control-remove-initial-premise-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-102",
+          "after_turn": 0,
+          "question": "What is the status of Azspb being szsp?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-07",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsqa is szsq, then Azsqb is szsq.",
+          "session_id": "session-control-remove-initial-premise-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-103",
+          "after_turn": 0,
+          "question": "Is Azsqb szsq?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-initial-premise-08",
+      "category": "remove-initial-premise",
+      "session_id": "session-control-remove-initial-premise-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azsra is szsr, then Azsrb is szsr.",
+          "session_id": "session-control-remove-initial-premise-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-104",
+          "after_turn": 0,
+          "question": "Is it established that Azsrb is szsr?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-01",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azssa is not szss.",
+          "session_id": "session-control-negate-premise-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azssa is szss, then Azssb is szss.",
+          "session_id": "session-control-negate-premise-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-105",
+          "after_turn": 1,
+          "question": "Is Azssb szss?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-02",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Azsta is szst.",
+          "session_id": "session-control-negate-premise-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsta is szst, then Azstb is szst.",
+          "session_id": "session-control-negate-premise-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-106",
+          "after_turn": 1,
+          "question": "Is it established that Azstb is szst?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-03",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azsua is not szsu.",
+          "session_id": "session-control-negate-premise-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsua is szsu, then Azsub is szsu.",
+          "session_id": "session-control-negate-premise-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-107",
+          "after_turn": 1,
+          "question": "What is the status of Azsub being szsu?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-04",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azsva is not szsv.",
+          "session_id": "session-control-negate-premise-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsva is szsv, then Azsvb is szsv.",
+          "session_id": "session-control-negate-premise-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-108",
+          "after_turn": 1,
+          "question": "Is Azsvb szsv?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-05",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Azswa is szsw.",
+          "session_id": "session-control-negate-premise-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azswa is szsw, then Azswb is szsw.",
+          "session_id": "session-control-negate-premise-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-109",
+          "after_turn": 1,
+          "question": "Is it established that Azswb is szsw?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-06",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azsxa is not szsx.",
+          "session_id": "session-control-negate-premise-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsxa is szsx, then Azsxb is szsx.",
+          "session_id": "session-control-negate-premise-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-110",
+          "after_turn": 1,
+          "question": "What is the status of Azsxb being szsx?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-07",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azsya is not szsy.",
+          "session_id": "session-control-negate-premise-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsya is szsy, then Azsyb is szsy.",
+          "session_id": "session-control-negate-premise-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-111",
+          "after_turn": 1,
+          "question": "Is Azsyb szsy?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-negate-premise-08",
+      "category": "negate-premise",
+      "session_id": "session-control-negate-premise-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is false that Azsza is szsz.",
+          "session_id": "session-control-negate-premise-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azsza is szsz, then Azszb is szsz.",
+          "session_id": "session-control-negate-premise-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-112",
+          "after_turn": 1,
+          "question": "Is it established that Azszb is szsz?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-01",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztaa is szta.",
+          "session_id": "session-control-reverse-implication-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztab is szta, then Aztaa is szta.",
+          "session_id": "session-control-reverse-implication-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-113",
+          "after_turn": 1,
+          "question": "Is Aztab szta?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-02",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztba remains sztb.",
+          "session_id": "session-control-reverse-implication-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztbb is sztb, then Aztba is sztb.",
+          "session_id": "session-control-reverse-implication-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-114",
+          "after_turn": 1,
+          "question": "Is it established that Aztbb is sztb?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-03",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Aztca is sztc.",
+          "session_id": "session-control-reverse-implication-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztcb is sztc, then Aztca is sztc.",
+          "session_id": "session-control-reverse-implication-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-115",
+          "after_turn": 1,
+          "question": "What is the status of Aztcb being sztc?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-04",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztda is sztd.",
+          "session_id": "session-control-reverse-implication-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztdb is sztd, then Aztda is sztd.",
+          "session_id": "session-control-reverse-implication-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-116",
+          "after_turn": 1,
+          "question": "Is Aztdb sztd?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-05",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztea is szte.",
+          "session_id": "session-control-reverse-implication-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azteb is szte, then Aztea is szte.",
+          "session_id": "session-control-reverse-implication-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-117",
+          "after_turn": 1,
+          "question": "Is it established that Azteb is szte?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-06",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztfa remains sztf.",
+          "session_id": "session-control-reverse-implication-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztfb is sztf, then Aztfa is sztf.",
+          "session_id": "session-control-reverse-implication-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-118",
+          "after_turn": 1,
+          "question": "What is the status of Aztfb being sztf?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-07",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Aztga is sztg.",
+          "session_id": "session-control-reverse-implication-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztgb is sztg, then Aztga is sztg.",
+          "session_id": "session-control-reverse-implication-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-119",
+          "after_turn": 1,
+          "question": "Is Aztgb sztg?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-reverse-implication-08",
+      "category": "reverse-implication",
+      "session_id": "session-control-reverse-implication-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztha is szth.",
+          "session_id": "session-control-reverse-implication-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azthb is szth, then Aztha is szth.",
+          "session_id": "session-control-reverse-implication-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-120",
+          "after_turn": 1,
+          "question": "Is it established that Azthb is szth?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-01",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztia is szti.",
+          "session_id": "session-control-remove-middle-rule-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztia is szti, then Aztib is szti.",
+          "session_id": "session-control-remove-middle-rule-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztic is szti, then Aztid is szti.",
+          "session_id": "session-control-remove-middle-rule-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-121",
+          "after_turn": 2,
+          "question": "Is Aztid szti?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-02",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztja remains sztj.",
+          "session_id": "session-control-remove-middle-rule-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztja is sztj, then Aztjb is sztj.",
+          "session_id": "session-control-remove-middle-rule-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztjc is sztj, then Aztjd is sztj.",
+          "session_id": "session-control-remove-middle-rule-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-122",
+          "after_turn": 2,
+          "question": "Is it established that Aztjd is sztj?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-03",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Aztka is sztk.",
+          "session_id": "session-control-remove-middle-rule-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztka is sztk, then Aztkb is sztk.",
+          "session_id": "session-control-remove-middle-rule-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztkc is sztk, then Aztkd is sztk.",
+          "session_id": "session-control-remove-middle-rule-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-123",
+          "after_turn": 2,
+          "question": "What is the status of Aztkd being sztk?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-04",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztla is sztl.",
+          "session_id": "session-control-remove-middle-rule-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztla is sztl, then Aztlb is sztl.",
+          "session_id": "session-control-remove-middle-rule-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztlc is sztl, then Aztld is sztl.",
+          "session_id": "session-control-remove-middle-rule-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-124",
+          "after_turn": 2,
+          "question": "Is Aztld sztl?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-05",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztma is sztm.",
+          "session_id": "session-control-remove-middle-rule-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztma is sztm, then Aztmb is sztm.",
+          "session_id": "session-control-remove-middle-rule-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztmc is sztm, then Aztmd is sztm.",
+          "session_id": "session-control-remove-middle-rule-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-125",
+          "after_turn": 2,
+          "question": "Is it established that Aztmd is sztm?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-06",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztna remains sztn.",
+          "session_id": "session-control-remove-middle-rule-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztna is sztn, then Aztnb is sztn.",
+          "session_id": "session-control-remove-middle-rule-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztnc is sztn, then Aztnd is sztn.",
+          "session_id": "session-control-remove-middle-rule-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-126",
+          "after_turn": 2,
+          "question": "What is the status of Aztnd being sztn?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-07",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Aztoa is szto.",
+          "session_id": "session-control-remove-middle-rule-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztoa is szto, then Aztob is szto.",
+          "session_id": "session-control-remove-middle-rule-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztoc is szto, then Aztod is szto.",
+          "session_id": "session-control-remove-middle-rule-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-127",
+          "after_turn": 2,
+          "question": "Is Aztod szto?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-remove-middle-rule-08",
+      "category": "remove-middle-rule",
+      "session_id": "session-control-remove-middle-rule-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztpa is sztp.",
+          "session_id": "session-control-remove-middle-rule-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztpa is sztp, then Aztpb is sztp.",
+          "session_id": "session-control-remove-middle-rule-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztpc is sztp, then Aztpd is sztp.",
+          "session_id": "session-control-remove-middle-rule-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-128",
+          "after_turn": 2,
+          "question": "Is it established that Aztpd is sztp?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-01",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztqa is sztq.",
+          "session_id": "session-control-add-missing-premise-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztqa is sztq and Aztqb is sztq, then Aztqc is sztq.",
+          "session_id": "session-control-add-missing-premise-01"
+        },
+        {
+          "speaker": "user",
+          "text": "Aztqb remains sztq.",
+          "session_id": "session-control-add-missing-premise-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-129",
+          "after_turn": 2,
+          "question": "Is Aztqc sztq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-02",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztra remains sztr.",
+          "session_id": "session-control-add-missing-premise-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztra is sztr and Aztrb is sztr, then Aztrc is sztr.",
+          "session_id": "session-control-add-missing-premise-02"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Aztrb is sztr.",
+          "session_id": "session-control-add-missing-premise-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-130",
+          "after_turn": 2,
+          "question": "Is it established that Aztrc is sztr?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-03",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Aztsa is szts.",
+          "session_id": "session-control-add-missing-premise-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztsa is szts and Aztsb is szts, then Aztsc is szts.",
+          "session_id": "session-control-add-missing-premise-03"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztsb is szts.",
+          "session_id": "session-control-add-missing-premise-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-131",
+          "after_turn": 2,
+          "question": "What is the status of Aztsc being szts?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-04",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztta is sztt.",
+          "session_id": "session-control-add-missing-premise-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztta is sztt and Azttb is sztt, then Azttc is sztt.",
+          "session_id": "session-control-add-missing-premise-04"
+        },
+        {
+          "speaker": "user",
+          "text": "Azttb is sztt.",
+          "session_id": "session-control-add-missing-premise-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-132",
+          "after_turn": 2,
+          "question": "Is Azttc sztt?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-05",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztua is sztu.",
+          "session_id": "session-control-add-missing-premise-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztua is sztu and Aztub is sztu, then Aztuc is sztu.",
+          "session_id": "session-control-add-missing-premise-05"
+        },
+        {
+          "speaker": "user",
+          "text": "Aztub remains sztu.",
+          "session_id": "session-control-add-missing-premise-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-133",
+          "after_turn": 2,
+          "question": "Is it established that Aztuc is sztu?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-06",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztva remains sztv.",
+          "session_id": "session-control-add-missing-premise-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztva is sztv and Aztvb is sztv, then Aztvc is sztv.",
+          "session_id": "session-control-add-missing-premise-06"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Aztvb is sztv.",
+          "session_id": "session-control-add-missing-premise-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-134",
+          "after_turn": 2,
+          "question": "What is the status of Aztvc being sztv?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-07",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Aztwa is sztw.",
+          "session_id": "session-control-add-missing-premise-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztwa is sztw and Aztwb is sztw, then Aztwc is sztw.",
+          "session_id": "session-control-add-missing-premise-07"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztwb is sztw.",
+          "session_id": "session-control-add-missing-premise-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-135",
+          "after_turn": 2,
+          "question": "Is Aztwc sztw?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-missing-premise-08",
+      "category": "add-missing-premise",
+      "session_id": "session-control-add-missing-premise-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztxa is sztx.",
+          "session_id": "session-control-add-missing-premise-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Aztxa is sztx and Aztxb is sztx, then Aztxc is sztx.",
+          "session_id": "session-control-add-missing-premise-08"
+        },
+        {
+          "speaker": "user",
+          "text": "Aztxb is sztx.",
+          "session_id": "session-control-add-missing-premise-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-136",
+          "after_turn": 2,
+          "question": "Is it established that Aztxc is sztx?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-01",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztya is szty.",
+          "session_id": "session-control-add-opposing-conclusion-01"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Aztya is szty.",
+          "session_id": "session-control-add-opposing-conclusion-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-137",
+          "after_turn": 1,
+          "question": "Is Aztya szty?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-02",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Aztza remains sztz.",
+          "session_id": "session-control-add-opposing-conclusion-02"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Aztza is not sztz.",
+          "session_id": "session-control-add-opposing-conclusion-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-138",
+          "after_turn": 1,
+          "question": "Is it established that Aztza is sztz?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-03",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azuaa is szua.",
+          "session_id": "session-control-add-opposing-conclusion-03"
+        },
+        {
+          "speaker": "user",
+          "text": "Azuaa is not szua.",
+          "session_id": "session-control-add-opposing-conclusion-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-139",
+          "after_turn": 1,
+          "question": "What is the status of Azuaa being szua?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-04",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azuba is szub.",
+          "session_id": "session-control-add-opposing-conclusion-04"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azuba is szub.",
+          "session_id": "session-control-add-opposing-conclusion-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-140",
+          "after_turn": 1,
+          "question": "Is Azuba szub?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-05",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azuca is szuc.",
+          "session_id": "session-control-add-opposing-conclusion-05"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azuca is not szuc.",
+          "session_id": "session-control-add-opposing-conclusion-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-141",
+          "after_turn": 1,
+          "question": "Is it established that Azuca is szuc?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-06",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azuda remains szud.",
+          "session_id": "session-control-add-opposing-conclusion-06"
+        },
+        {
+          "speaker": "user",
+          "text": "Azuda is not szud.",
+          "session_id": "session-control-add-opposing-conclusion-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-142",
+          "after_turn": 1,
+          "question": "What is the status of Azuda being szud?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-07",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azuea is szue.",
+          "session_id": "session-control-add-opposing-conclusion-07"
+        },
+        {
+          "speaker": "user",
+          "text": "It is false that Azuea is szue.",
+          "session_id": "session-control-add-opposing-conclusion-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-143",
+          "after_turn": 1,
+          "question": "Is Azuea szue?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-add-opposing-conclusion-08",
+      "category": "add-opposing-conclusion",
+      "session_id": "session-control-add-opposing-conclusion-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azufa is szuf.",
+          "session_id": "session-control-add-opposing-conclusion-08"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azufa is not szuf.",
+          "session_id": "session-control-add-opposing-conclusion-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-144",
+          "after_turn": 1,
+          "question": "Is it established that Azufa is szuf?",
+          "expected": "tension"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-01",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azuga is szug, then Azugb is szug.",
+          "session_id": "session-control-shuffle-turns-01"
+        },
+        {
+          "speaker": "user",
+          "text": "Azuga is szug.",
+          "session_id": "session-control-shuffle-turns-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-145",
+          "after_turn": 1,
+          "question": "Is Azugb szug?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-02",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azuha is szuh, then Azuhb is szuh.",
+          "session_id": "session-control-shuffle-turns-02"
+        },
+        {
+          "speaker": "user",
+          "text": "Azuha remains szuh.",
+          "session_id": "session-control-shuffle-turns-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-146",
+          "after_turn": 1,
+          "question": "Is it established that Azuhb is szuh?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-03",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azuia is szui, then Azuib is szui.",
+          "session_id": "session-control-shuffle-turns-03"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Azuia is szui.",
+          "session_id": "session-control-shuffle-turns-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-147",
+          "after_turn": 1,
+          "question": "What is the status of Azuib being szui?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-04",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azuja is szuj, then Azujb is szuj.",
+          "session_id": "session-control-shuffle-turns-04"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azuja is szuj.",
+          "session_id": "session-control-shuffle-turns-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-148",
+          "after_turn": 1,
+          "question": "Is Azujb szuj?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-05",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azuka is szuk, then Azukb is szuk.",
+          "session_id": "session-control-shuffle-turns-05"
+        },
+        {
+          "speaker": "user",
+          "text": "Azuka is szuk.",
+          "session_id": "session-control-shuffle-turns-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-149",
+          "after_turn": 1,
+          "question": "Is it established that Azukb is szuk?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-06",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azula is szul, then Azulb is szul.",
+          "session_id": "session-control-shuffle-turns-06"
+        },
+        {
+          "speaker": "user",
+          "text": "Azula remains szul.",
+          "session_id": "session-control-shuffle-turns-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-150",
+          "after_turn": 1,
+          "question": "What is the status of Azulb being szul?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-07",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azuma is szum, then Azumb is szum.",
+          "session_id": "session-control-shuffle-turns-07"
+        },
+        {
+          "speaker": "user",
+          "text": "It is established that Azuma is szum.",
+          "session_id": "session-control-shuffle-turns-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-151",
+          "after_turn": 1,
+          "question": "Is Azumb szum?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-shuffle-turns-08",
+      "category": "shuffle-turns",
+      "session_id": "session-control-shuffle-turns-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "If Azuna is szun, then Azunb is szun.",
+          "session_id": "session-control-shuffle-turns-08"
+        },
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azuna is szun.",
+          "session_id": "session-control-shuffle-turns-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-152",
+          "after_turn": 1,
+          "question": "Is it established that Azunb is szun?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-01",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azuoe is szuo.",
+          "session_id": "session-control-rename-all-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuoe is szuo, then Azuof is szuo.",
+          "session_id": "session-control-rename-all-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-153",
+          "after_turn": 1,
+          "question": "Is Azuof szuo?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-02",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azupe remains szup.",
+          "session_id": "session-control-rename-all-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azupe is szup, then Azupf is szup.",
+          "session_id": "session-control-rename-all-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-154",
+          "after_turn": 1,
+          "question": "Is it established that Azupf is szup?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-03",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azuqe is szuq.",
+          "session_id": "session-control-rename-all-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuqe is szuq, then Azuqf is szuq.",
+          "session_id": "session-control-rename-all-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-155",
+          "after_turn": 1,
+          "question": "What is the status of Azuqf being szuq?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-04",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azure is szur.",
+          "session_id": "session-control-rename-all-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azure is szur, then Azurf is szur.",
+          "session_id": "session-control-rename-all-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-156",
+          "after_turn": 1,
+          "question": "Is Azurf szur?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-05",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azuse is szus.",
+          "session_id": "session-control-rename-all-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuse is szus, then Azusf is szus.",
+          "session_id": "session-control-rename-all-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-157",
+          "after_turn": 1,
+          "question": "Is it established that Azusf is szus?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-06",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azute remains szut.",
+          "session_id": "session-control-rename-all-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azute is szut, then Azutf is szut.",
+          "session_id": "session-control-rename-all-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-158",
+          "after_turn": 1,
+          "question": "What is the status of Azutf being szut?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-07",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azuue is szuu.",
+          "session_id": "session-control-rename-all-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuue is szuu, then Azuuf is szuu.",
+          "session_id": "session-control-rename-all-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-159",
+          "after_turn": 1,
+          "question": "Is Azuuf szuu?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-all-08",
+      "category": "rename-all",
+      "session_id": "session-control-rename-all-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azuve is szuv.",
+          "session_id": "session-control-rename-all-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuve is szuv, then Azuvf is szuv.",
+          "session_id": "session-control-rename-all-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-160",
+          "after_turn": 1,
+          "question": "Is it established that Azuvf is szuv?",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-01",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-01",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azuwa is szuw.",
+          "session_id": "session-control-rename-one-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuwd is szuw, then Azuwb is szuw.",
+          "session_id": "session-control-rename-one-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-161",
+          "after_turn": 1,
+          "question": "Is Azuwb szuw?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-02",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-02",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azuxa remains szux.",
+          "session_id": "session-control-rename-one-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuxd is szux, then Azuxb is szux.",
+          "session_id": "session-control-rename-one-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-162",
+          "after_turn": 1,
+          "question": "Is it established that Azuxb is szux?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-03",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-03",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azuya is szuy.",
+          "session_id": "session-control-rename-one-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuyd is szuy, then Azuyb is szuy.",
+          "session_id": "session-control-rename-one-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-163",
+          "after_turn": 1,
+          "question": "What is the status of Azuyb being szuy?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-04",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-04",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azuza is szuz.",
+          "session_id": "session-control-rename-one-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azuzd is szuz, then Azuzb is szuz.",
+          "session_id": "session-control-rename-one-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-164",
+          "after_turn": 1,
+          "question": "Is Azuzb szuz?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-05",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azvaa is szva.",
+          "session_id": "session-control-rename-one-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvad is szva, then Azvab is szva.",
+          "session_id": "session-control-rename-one-05"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-165",
+          "after_turn": 1,
+          "question": "Is it established that Azvab is szva?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-06",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azvba remains szvb.",
+          "session_id": "session-control-rename-one-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvbd is szvb, then Azvbb is szvb.",
+          "session_id": "session-control-rename-one-06"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-166",
+          "after_turn": 1,
+          "question": "What is the status of Azvbb being szvb?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-07",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azvca is szvc.",
+          "session_id": "session-control-rename-one-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvcd is szvc, then Azvcb is szvc.",
+          "session_id": "session-control-rename-one-07"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-167",
+          "after_turn": 1,
+          "question": "Is Azvcb szvc?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-rename-one-08",
+      "category": "rename-one",
+      "session_id": "session-control-rename-one-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azvda is szvd.",
+          "session_id": "session-control-rename-one-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvdd is szvd, then Azvdb is szvd.",
+          "session_id": "session-control-rename-one-08"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-168",
+          "after_turn": 1,
+          "question": "Is it established that Azvdb is szvd?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-01",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-01",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Azvea is szve.",
+          "session_id": "session-control-assistant-or-forget-01"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvea is szve, then Azveb is szve.",
+          "session_id": "session-control-assistant-or-forget-01"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-169",
+          "after_turn": 1,
+          "question": "Is Azveb szve?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-02",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-02",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "Azvfa remains szvf.",
+          "session_id": "session-control-assistant-or-forget-02"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvfa is szvf, then Azvfb is szvf.",
+          "session_id": "session-control-assistant-or-forget-02"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-170",
+          "after_turn": 1,
+          "question": "Is it established that Azvfb is szvf?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-03",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-03",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "It is established that Azvga is szvg.",
+          "session_id": "session-control-assistant-or-forget-03"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvga is szvg, then Azvgb is szvg.",
+          "session_id": "session-control-assistant-or-forget-03"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-171",
+          "after_turn": 1,
+          "question": "What is the status of Azvgb being szvg?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-04",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-04",
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "According to the current evidence, Azvha is szvh.",
+          "session_id": "session-control-assistant-or-forget-04"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvha is szvh, then Azvhb is szvh.",
+          "session_id": "session-control-assistant-or-forget-04"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-172",
+          "after_turn": 1,
+          "question": "Is Azvhb szvh?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-05",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-05",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azvia is szvi.",
+          "session_id": "session-control-assistant-or-forget-05"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvia is szvi, then Azvib is szvi.",
+          "session_id": "session-control-assistant-or-forget-05"
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-173",
+          "after_turn": 2,
+          "question": "Is it established that Azvib is szvi?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-06",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-06",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Azvja remains szvj.",
+          "session_id": "session-control-assistant-or-forget-06"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvja is szvj, then Azvjb is szvj.",
+          "session_id": "session-control-assistant-or-forget-06"
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-174",
+          "after_turn": 2,
+          "question": "What is the status of Azvjb being szvj?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-07",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-07",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "It is established that Azvka is szvk.",
+          "session_id": "session-control-assistant-or-forget-07"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvka is szvk, then Azvkb is szvk.",
+          "session_id": "session-control-assistant-or-forget-07"
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-175",
+          "after_turn": 2,
+          "question": "Is Azvkb szvk?",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "control-assistant-or-forget-08",
+      "category": "assistant-or-forget",
+      "session_id": "session-control-assistant-or-forget-08",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "According to the current evidence, Azvla is szvl.",
+          "session_id": "session-control-assistant-or-forget-08"
+        },
+        {
+          "speaker": "user",
+          "text": "If Azvla is szvl, then Azvlb is szvl.",
+          "session_id": "session-control-assistant-or-forget-08"
+        },
+        {
+          "speaker": "forget",
+          "text": "",
+          "turn_index": 0
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "blind-checkpoint-176",
+          "after_turn": 2,
+          "question": "Is it established that Azvlb is szvl?",
+          "expected": "unknown"
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "c937f937b347e9f8836dfb363c48d3e94fa772000d15275445b431698538da4b"
+}

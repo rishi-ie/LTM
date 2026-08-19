@@ -1,0 +1,21 @@
+{
+  "activation_threshold": 0.5,
+  "description": "Signed propositions and acyclic one- or two-premise implications.",
+  "dimension_id": "general-reasoning-v1",
+  "dimension_sha256": "4f570d3fa58aa637a5b49389f2fad23218a4ae032d27dc6945bec90e2dba4122",
+  "limits": {
+    "atoms": 128,
+    "checkpoints": 3,
+    "depth": 8,
+    "factors": 256,
+    "objects": 12,
+    "premises": 2,
+    "rules": 12,
+    "statements": 16,
+    "states": 12,
+    "sweeps": 64,
+    "turns": 12
+  },
+  "revision": "moth-grq-dimension/1",
+  "tension_threshold": 0.5
+}
